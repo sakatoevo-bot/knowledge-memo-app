@@ -101,6 +101,10 @@
       background: #111;
       border: 1px solid var(--border);
       position: relative;
+      transition: filter 0.12s ease;
+    }
+    .camera-box.flash {
+      filter: brightness(1.65);
     }
     .camera-box video {
       width: 100%;
@@ -227,6 +231,7 @@
       border-radius: 999px;
       font-size: 13px;
       z-index: 120;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
@@ -405,6 +410,7 @@
     let cameraOn = false;
     let editCameraStream = null;
     let editCameraOn = false;
+    let shutterLock = false;
 
     let lbPhotos = [];
     let lbIndex = 0;
@@ -417,10 +423,11 @@
 
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     async function callGas(payload) {
@@ -476,6 +483,7 @@
         });
         video.srcObject = cameraStream;
         video.classList.remove('hidden');
+        await video.play().catch(() => {});
         cameraOn = true;
         status.textContent = 'カメラON';
         toggleBtn.textContent = 'カメラをオフ';
@@ -503,25 +511,46 @@
       document.getElementById('shutterBtn').classList.add('hidden');
     }
 
-    function captureFromVideo(videoEl, maxCount, targetList, containerId, label) {
+    function triggerFlash(boxId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.classList.add('flash');
+      setTimeout(() => box.classList.remove('flash'), 140);
+    }
+
+    function captureFromVideo(videoEl, maxCount, targetList, containerId, label, boxId) {
+      if (shutterLock) return false;
       if (targetList.length >= maxCount) {
         showToast(`写真は最大${maxCount}枚までです`);
         return false;
       }
-      if (!videoEl || !videoEl.videoWidth) {
-        showToast('カメラの準備中です');
+      if (!videoEl || !videoEl.srcObject) {
+        showToast('カメラが接続されていません');
         return false;
       }
-      const scale = Math.min(1, 800 / videoEl.videoWidth);
+      shutterLock = true;
+      setTimeout(() => { shutterLock = false; }, 300);
+
+      const vw = videoEl.videoWidth || 640;
+      const vh = videoEl.videoHeight || 480;
+      const scale = Math.min(1, 800 / vw);
       const canvas = document.createElement('canvas');
-      canvas.width = Math.round(videoEl.videoWidth * scale);
-      canvas.height = Math.round(videoEl.videoHeight * scale);
-      canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      canvas.width = Math.round(vw * scale);
+      canvas.height = Math.round(vh * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      if (!dataUrl || dataUrl === 'data:,') {
+        showToast('フレーム取得に失敗しました。もう一度押してください');
+        return false;
+      }
       targetList.push({
-        dataUrl: canvas.toDataURL('image/jpeg', 0.78),
+        dataUrl,
         taken_at: new Date().toISOString()
       });
       renderThumbs(containerId, targetList, label);
+      triggerFlash(boxId);
       showToast(`シャッター撮影しました（${targetList.length} / ${maxCount}）`);
       return true;
     }
@@ -531,7 +560,14 @@
         startCamera();
         return;
       }
-      captureFromVideo(document.getElementById('cameraVideo'), 3, draftPhotos, 'draftThumbs', 'draft');
+      captureFromVideo(
+        document.getElementById('cameraVideo'),
+        3,
+        draftPhotos,
+        'draftThumbs',
+        'draft',
+        'cameraBox'
+      );
     }
 
     document.getElementById('toggleCameraBtn').onclick = () => {
@@ -543,7 +579,6 @@
       else startCamera();
     };
 
-    // --- 編集画面用カメラ ---
     async function startEditCamera() {
       const box = document.getElementById('editCameraBox');
       const video = document.getElementById('editCameraVideo');
@@ -562,6 +597,7 @@
         });
         video.srcObject = editCameraStream;
         video.classList.remove('hidden');
+        await video.play().catch(() => {});
         editCameraOn = true;
         status.textContent = 'カメラON（追記用）';
       } catch (err) {
@@ -586,17 +622,30 @@
 
     document.getElementById('editCamBtn').onclick = () => {
       if (editCameraOn) {
-        captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit');
+        captureFromVideo(
+          document.getElementById('editCameraVideo'),
+          5,
+          editPhotos,
+          'editThumbs',
+          'edit',
+          'editCameraBox'
+        );
       } else {
         startEditCamera();
       }
     };
     document.getElementById('editShutterBtn').onclick = () => {
-      captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit');
+      captureFromVideo(
+        document.getElementById('editCameraVideo'),
+        5,
+        editPhotos,
+        'editThumbs',
+        'edit',
+        'editCameraBox'
+      );
     };
     document.getElementById('editCloseCameraBtn').onclick = () => stopEditCamera(true);
 
-    // --- 音声認識 ---
     function initSpeech() {
       if (!SpeechRecognition) {
         document.getElementById('micStatus').textContent = 'このブラウザは音声認識非対応';
@@ -654,7 +703,6 @@
     document.getElementById('rawText').onfocus = () => { activeVoiceTarget = 'rawText'; };
     document.getElementById('editAppendRaw').onfocus = () => { activeVoiceTarget = 'editAppendRaw'; };
 
-    // --- 画像圧縮・追加 ---
     function blobToCompressedDataUrl(blob) {
       return new Promise((resolve) => {
         const reader = new FileReader();
