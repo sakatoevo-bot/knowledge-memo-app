@@ -662,9 +662,21 @@
           for (let i = event.resultIndex; i < event.results.length; i++) {
             if (event.results[i].isFinal) transcript += event.results[i][0].transcript;
           }
-          if (!transcript) return;
+          const clean = transcript.trim();
+          if (!clean) return;
+
+          // 「シャッター」「撮って」「撮影」でカメラ撮影を発火
+          if (/シャッター|撮影して|写真撮って/.test(clean) && cameraOn) {
+            captureFromCamera();
+            const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim();
+            if (!rest) return;
+            const target = document.getElementById(activeVoiceTarget);
+            target.value = (target.value ? target.value + ' ' : '') + rest;
+            return;
+          }
+
           const target = document.getElementById(activeVoiceTarget);
-          target.value = (target.value ? target.value + ' ' : '') + transcript.trim();
+          target.value = (target.value ? target.value + ' ' : '') + clean;
         };
         recognition.onerror = () => {
           micEnabled = false;
