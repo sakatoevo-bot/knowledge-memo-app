@@ -991,3 +991,26 @@
           text: document.getElementById('editText').value,
           append_raw_text: document.getElementById('editAppendRaw').value,
           photos: editPhotos
+        });
+        document.getElementById('editCard').classList.add('hidden');
+        showToast('上書き保存しました');
+        loadRecords();
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/"/g, '&quot;');
+    }
+
+    populateGenreSelects();
+    applyQueryParams();
+    initSpeech();
+    startCamera();
+  </script>
+</body>
+</html>
