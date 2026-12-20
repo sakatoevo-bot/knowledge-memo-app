@@ -263,7 +263,7 @@
           <div class="camera-bar">
             <span id="cameraStatus">カメラ起動中...</span>
             <div style="display:flex;gap:6px;">
-              <button type="button" class="primary" id="shutterBtn" style="padding:6px 12px;font-size:13px;">📷 撮影する</button>
+              <button type="button" class="primary" id="shutterBtn" style="padding:6px 12px;font-size:13px;">📷 シャッター</button>
               <button type="button" id="toggleCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオフ</button>
             </div>
           </div>
@@ -272,7 +272,7 @@
         <label>音声メモ（起動時から自動反映・手入力可）</label>
         <textarea id="rawText" placeholder="話した内容がここに入ります（誤変換のままでOK）"></textarea>
 
-        <label>画像を追加（最大3枚）</label>
+        <label>画像を追加（1回の入力で最大3枚・追記でさらに増やせます）</label>
         <div class="row" style="margin-top:4px;">
           <button type="button" class="soft" id="camActionBtn">📷 カメラを使う</button>
           <button type="button" id="pickPhotoBtn">🖼️ 写真を選択</button>
@@ -337,10 +337,25 @@
         <label>追記する言葉（音声入力／手入力）</label>
         <textarea id="editAppendRaw" placeholder="追加したい内容を入力または発話"></textarea>
 
-        <div class="row">
-          <button type="button" id="editPhotoBtn">🖼️ 写真を追加</button>
+        <div class="camera-box hidden" id="editCameraBox">
+          <video id="editCameraVideo" autoplay playsinline muted></video>
+          <div class="camera-bar">
+            <span id="editCameraStatus">カメラ待機中</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="primary" id="editShutterBtn" style="padding:6px 12px;font-size:13px;">📷 シャッター</button>
+              <button type="button" id="editCloseCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオフ</button>
+            </div>
+          </div>
+        </div>
+
+        <label>写真を追加（1回の追記で最大5枚）</label>
+        <div class="row" style="margin-top:4px;">
+          <button type="button" class="soft" id="editCamBtn">📷 カメラを使う</button>
+          <button type="button" id="editPhotoBtn">🖼️ 写真を選択</button>
+          <button type="button" id="editPastePhotoBtn">📋 クリップボード貼付</button>
           <input type="file" id="editPhotoInput" accept="image/*" multiple class="hidden" />
         </div>
+        <div class="status" style="margin-top:4px;">編集・追記モードでも Ctrl+V で画像を貼り付けられます。</div>
         <div class="thumbs" id="editThumbs"></div>
 
         <div class="row">
@@ -388,6 +403,8 @@
 
     let cameraStream = null;
     let cameraOn = false;
+    let editCameraStream = null;
+    let editCameraOn = false;
 
     let lbPhotos = [];
     let lbIndex = 0;
@@ -486,31 +503,35 @@
       document.getElementById('shutterBtn').classList.add('hidden');
     }
 
+    function captureFromVideo(videoEl, maxCount, targetList, containerId, label) {
+      if (targetList.length >= maxCount) {
+        showToast(`写真は最大${maxCount}枚までです`);
+        return false;
+      }
+      if (!videoEl || !videoEl.videoWidth) {
+        showToast('カメラの準備中です');
+        return false;
+      }
+      const scale = Math.min(1, 800 / videoEl.videoWidth);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(videoEl.videoWidth * scale);
+      canvas.height = Math.round(videoEl.videoHeight * scale);
+      canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      targetList.push({
+        dataUrl: canvas.toDataURL('image/jpeg', 0.78),
+        taken_at: new Date().toISOString()
+      });
+      renderThumbs(containerId, targetList, label);
+      showToast(`シャッター撮影しました（${targetList.length} / ${maxCount}）`);
+      return true;
+    }
+
     function captureFromCamera() {
       if (!cameraOn || !cameraStream) {
         startCamera();
         return;
       }
-      if (draftPhotos.length >= 3) {
-        showToast('写真は最大3枚までです');
-        return;
-      }
-      const video = document.getElementById('cameraVideo');
-      if (!video.videoWidth) {
-        showToast('カメラの準備中です');
-        return;
-      }
-      const scale = Math.min(1, 800 / video.videoWidth);
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(video.videoWidth * scale);
-      canvas.height = Math.round(video.videoHeight * scale);
-      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-      draftPhotos.push({
-        dataUrl: canvas.toDataURL('image/jpeg', 0.78),
-        taken_at: new Date().toISOString()
-      });
-      renderThumbs('draftThumbs', draftPhotos, 'draft');
-      showToast(`撮影しました（${draftPhotos.length} / 3）`);
+      captureFromVideo(document.getElementById('cameraVideo'), 3, draftPhotos, 'draftThumbs', 'draft');
     }
 
     document.getElementById('toggleCameraBtn').onclick = () => {
@@ -522,6 +543,60 @@
       else startCamera();
     };
 
+    // --- 編集画面用カメラ ---
+    async function startEditCamera() {
+      const box = document.getElementById('editCameraBox');
+      const video = document.getElementById('editCameraVideo');
+      const status = document.getElementById('editCameraStatus');
+      box.classList.remove('hidden');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'この環境ではカメラ非対応';
+        return;
+      }
+      try {
+        if (editCameraStream) stopEditCamera(false);
+        editCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        video.srcObject = editCameraStream;
+        video.classList.remove('hidden');
+        editCameraOn = true;
+        status.textContent = 'カメラON（追記用）';
+      } catch (err) {
+        editCameraOn = false;
+        video.classList.add('hidden');
+        status.textContent = 'カメラOFF（未許可または未接続）';
+      }
+    }
+
+    function stopEditCamera(hideBox = true) {
+      const video = document.getElementById('editCameraVideo');
+      if (editCameraStream) {
+        editCameraStream.getTracks().forEach(t => t.stop());
+        editCameraStream = null;
+      }
+      video.srcObject = null;
+      video.classList.add('hidden');
+      editCameraOn = false;
+      document.getElementById('editCameraStatus').textContent = 'カメラOFF';
+      if (hideBox) document.getElementById('editCameraBox').classList.add('hidden');
+    }
+
+    document.getElementById('editCamBtn').onclick = () => {
+      if (editCameraOn) {
+        captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit');
+      } else {
+        startEditCamera();
+      }
+    };
+    document.getElementById('editShutterBtn').onclick = () => {
+      captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit');
+    };
+    document.getElementById('editCloseCameraBtn').onclick = () => stopEditCamera(true);
+
+    // --- 音声認識 ---
     function initSpeech() {
       if (!SpeechRecognition) {
         document.getElementById('micStatus').textContent = 'このブラウザは音声認識非対応';
@@ -579,6 +654,7 @@
     document.getElementById('rawText').onfocus = () => { activeVoiceTarget = 'rawText'; };
     document.getElementById('editAppendRaw').onfocus = () => { activeVoiceTarget = 'editAppendRaw'; };
 
+    // --- 画像圧縮・追加 ---
     function blobToCompressedDataUrl(blob) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -634,18 +710,8 @@
       }
     }
 
-    document.getElementById('pickPhotoBtn').onclick = () => document.getElementById('photoInput').click();
-    document.getElementById('photoInput').onchange = async (e) => {
-      const remain = 3 - draftPhotos.length;
-      if (remain <= 0) { showToast('写真は最大3枚までです'); return; }
-      const added = await filesToCompressedDataUrls(e.target.files, remain);
-      draftPhotos = draftPhotos.concat(added).slice(0, 3);
-      renderThumbs('draftThumbs', draftPhotos, 'draft');
-      e.target.value = '';
-    };
-
-    document.getElementById('pastePhotoBtn').onclick = async () => {
-      if (draftPhotos.length >= 3) { showToast('写真は最大3枚までです'); return; }
+    async function pasteImagesIntoList(targetList, maxCount, containerId, kind) {
+      if (targetList.length >= maxCount) { showToast(`写真は最大${maxCount}枚までです`); return; }
       if (!navigator.clipboard || !navigator.clipboard.read) {
         showToast('このブラウザでは Ctrl+V で貼り付けてください');
         return;
@@ -656,14 +722,14 @@
         for (const item of items) {
           const imgType = item.types.find(t => t.startsWith('image/'));
           if (!imgType) continue;
-          if (draftPhotos.length >= 3) break;
+          if (targetList.length >= maxCount) break;
           const blob = await item.getType(imgType);
           const photo = await blobToCompressedDataUrl(blob);
-          draftPhotos.push(photo);
+          targetList.push(photo);
           addedCount++;
         }
         if (addedCount > 0) {
-          renderThumbs('draftThumbs', draftPhotos, 'draft');
+          renderThumbs(containerId, targetList, kind);
           showToast(`クリップボードから${addedCount}枚追加しました`);
         } else {
           showToast('クリップボードに画像がありません');
@@ -671,34 +737,59 @@
       } catch (err) {
         showToast('貼付に失敗しました（Ctrl+Vも試してください）');
       }
+    }
+
+    document.getElementById('pickPhotoBtn').onclick = () => document.getElementById('photoInput').click();
+    document.getElementById('photoInput').onchange = async (e) => {
+      const remain = 3 - draftPhotos.length;
+      if (remain <= 0) { showToast('写真は最大3枚までです'); return; }
+      const added = await filesToCompressedDataUrls(e.target.files, remain);
+      draftPhotos = draftPhotos.concat(added).slice(0, 3);
+      renderThumbs('draftThumbs', draftPhotos, 'draft');
+      e.target.value = '';
     };
 
+    document.getElementById('pastePhotoBtn').onclick = () =>
+      pasteImagesIntoList(draftPhotos, 3, 'draftThumbs', 'draft');
+
     window.addEventListener('paste', async (e) => {
-      if (document.getElementById('inputView').classList.contains('hidden')) return;
+      const isInputVisible = !document.getElementById('inputView').classList.contains('hidden');
+      const isEditVisible = !document.getElementById('editCard').classList.contains('hidden');
+      if (!isInputVisible && !isEditVisible) return;
+
       const items = (e.clipboardData && e.clipboardData.items) || [];
+      const targetList = isEditVisible ? editPhotos : draftPhotos;
+      const maxCount = isEditVisible ? 5 : 3;
+      const containerId = isEditVisible ? 'editThumbs' : 'draftThumbs';
+      const kind = isEditVisible ? 'edit' : 'draft';
+
       let addedCount = 0;
       for (const item of items) {
         if (!item.type || !item.type.startsWith('image/')) continue;
-        if (draftPhotos.length >= 3) break;
+        if (targetList.length >= maxCount) break;
         const blob = item.getAsFile();
         if (!blob) continue;
         const photo = await blobToCompressedDataUrl(blob);
-        draftPhotos.push(photo);
+        targetList.push(photo);
         addedCount++;
       }
       if (addedCount > 0) {
-        renderThumbs('draftThumbs', draftPhotos, 'draft');
+        renderThumbs(containerId, targetList, kind);
         showToast(`画像を${addedCount}枚貼り付けました`);
       }
     });
 
     document.getElementById('editPhotoBtn').onclick = () => document.getElementById('editPhotoInput').click();
     document.getElementById('editPhotoInput').onchange = async (e) => {
-      const added = await filesToCompressedDataUrls(e.target.files, 5);
-      editPhotos = editPhotos.concat(added);
+      const remain = 5 - editPhotos.length;
+      if (remain <= 0) { showToast('1回の追記は最大5枚までです'); return; }
+      const added = await filesToCompressedDataUrls(e.target.files, remain);
+      editPhotos = editPhotos.concat(added).slice(0, 5);
       renderThumbs('editThumbs', editPhotos, 'edit');
       e.target.value = '';
     };
+    document.getElementById('editPastePhotoBtn').onclick = () =>
+      pasteImagesIntoList(editPhotos, 5, 'editThumbs', 'edit');
 
     function switchTab(tab) {
       const isInput = tab === 'input';
@@ -710,6 +801,7 @@
         stopCamera();
         loadRecords();
       } else {
+        stopEditCamera(true);
         startCamera();
       }
     }
@@ -954,6 +1046,7 @@
       if (!r) return;
       editPhotos = [];
       renderThumbs('editThumbs', editPhotos, 'edit');
+      stopEditCamera(true);
       document.getElementById('editRecordId').value = r.record_id;
       document.getElementById('editGenre').value = r.genre;
       document.getElementById('editText').value = r.text || '';
@@ -962,7 +1055,10 @@
       document.getElementById('editCard').scrollIntoView({ behavior: 'smooth' });
     };
 
-    document.getElementById('closeEditBtn').onclick = () => document.getElementById('editCard').classList.add('hidden');
+    document.getElementById('closeEditBtn').onclick = () => {
+      stopEditCamera(true);
+      document.getElementById('editCard').classList.add('hidden');
+    };
 
     async function runEditAi(mode) {
       try {
@@ -992,6 +1088,7 @@
           append_raw_text: document.getElementById('editAppendRaw').value,
           photos: editPhotos
         });
+        stopEditCamera(true);
         document.getElementById('editCard').classList.add('hidden');
         showToast('上書き保存しました');
         loadRecords();
