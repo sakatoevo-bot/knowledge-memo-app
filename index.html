@@ -56,12 +56,13 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--muted);
+      cursor: pointer;
     }
     .tabs button.active {
       color: var(--accent);
       background: var(--accent-soft);
     }
-    main { max-width: 760px; margin: 0 auto; padding: 12px; }
+    main { max-width: 820px; margin: 0 auto; padding: 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -79,8 +80,8 @@
       background: #fff;
       color: var(--ink);
     }
-    textarea { min-height: 96px; resize: vertical; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    textarea { min-height: 92px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
     button {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -100,12 +101,9 @@
       overflow: hidden;
       background: #111;
       border: 1px solid var(--border);
-      position: relative;
       transition: filter 0.12s ease;
     }
-    .camera-box.flash {
-      filter: brightness(1.65);
-    }
+    .camera-box.flash { filter: brightness(1.65); }
     .camera-box video {
       width: 100%;
       max-height: 280px;
@@ -124,7 +122,7 @@
     }
     .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .thumb-wrap { position: relative; }
-    .thumbs img, .card-img {
+    .thumbs img {
       width: 96px;
       height: 96px;
       object-fit: cover;
@@ -147,27 +145,6 @@
       color: #fff;
       border: 0;
     }
-    .hero-img {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin: 8px 0;
-      cursor: pointer;
-    }
-    .frames-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .frames-strip img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 6px;
-      cursor: pointer;
-    }
     .pill {
       display: inline-block;
       font-size: 11px;
@@ -176,6 +153,7 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 700;
+      white-space: nowrap;
     }
     .genre-bar {
       display: flex;
@@ -185,6 +163,85 @@
       margin-bottom: 10px;
     }
     .genre-bar button { white-space: nowrap; font-size: 13px; padding: 7px 12px; }
+
+    /* 1行ギャラリー表（約7件/画面目安） */
+    .gallery-table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: 78px 104px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      height: 56px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .gallery-row:last-child { border-bottom: 0; }
+    .gallery-row:hover { background: #f3f8f5; }
+    .g-date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .g-genre { overflow: hidden; text-overflow: ellipsis; }
+    .g-text {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+    }
+    .g-thumbs { display: flex; gap: 3px; align-items: center; }
+    .g-thumbs img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .g-more {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 0 3px;
+    }
+
+    /* 詳細ビュー（平等な写真グリッド＋追記セットが縦に並ぶ） */
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .entry-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .entry-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fafcfb;
+    }
+    .entry-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .entry-text { white-space: pre-wrap; font-size: 15px; line-height: 1.55; }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .equal-grid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
+
     .candidate {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -193,33 +250,76 @@
       background: #fafcfb;
     }
     .hidden { display: none !important; }
+
+    /* スライドアニメーション付き全画面ライトボックス */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.94);
+      background: rgba(0, 0, 0, 0.96);
       color: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 14px;
+      user-select: none;
     }
-    .lightbox-top { display: flex; justify-content: space-between; align-items: center; }
-    .lightbox-stage {
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+    .lb-viewport {
       flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      touch-action: pan-y;
+    }
+    .lb-track {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
+    .lb-track.dragging { transition: none; }
+    .lb-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      touch-action: pan-y;
+      padding: 8px;
     }
-    .lightbox-stage img {
+    .lb-slide img {
       max-width: 100%;
       max-height: 78vh;
       object-fit: contain;
       border-radius: 6px;
+      pointer-events: none;
     }
-    .lightbox-caption { font-size: 14px; text-align: center; color: #e5ece8; min-height: 24px; }
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+      z-index: 3;
+    }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .lightbox-caption { font-size: 13px; text-align: center; color: #e5ece8; min-height: 24px; }
+
     .toast {
       position: fixed;
       top: 62px;
@@ -232,6 +332,14 @@
       font-size: 13px;
       z-index: 120;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    @media (max-width: 600px) {
+      .gallery-row {
+        grid-template-columns: 62px 84px 1fr auto;
+        gap: 6px;
+        padding: 6px 8px;
+      }
+      .g-thumbs img { width: 36px; height: 36px; }
     }
   </style>
 </head>
@@ -274,7 +382,7 @@
           </div>
         </div>
 
-        <label>音声メモ（起動時から自動反映・手入力可）</label>
+        <label>音声メモ（起動時から自動反映・「シャッター」で撮影）</label>
         <textarea id="rawText" placeholder="話した内容がここに入ります（誤変換のままでOK）"></textarea>
 
         <label>画像を追加（1回の入力で最大3枚・追記でさらに増やせます）</label>
@@ -298,23 +406,17 @@
         <span class="pill">AI下書き確認</span>
         <label>ジャンル</label>
         <select id="aiGenre"></select>
-
         <label>サブジャンル（任意）</label>
         <input type="text" id="aiSubGenre" placeholder="例：動画からの情報" />
-
         <label>短文要約（1〜2行）</label>
         <input type="text" id="aiSummary" />
-
         <label>整形済み本文</label>
         <textarea id="aiText"></textarea>
-
         <div class="row">
           <button type="button" class="primary" id="saveNewBtn">新規で保存</button>
           <button type="button" class="soft" id="findSimilarBtn">🔍 似た記録を探す</button>
         </div>
-
         <div id="similarBox"></div>
-
         <div class="card hidden" id="mergePreviewCard" style="margin-top:12px;background:#f2f8f5;">
           <strong>AI統合案プレビュー</strong>
           <textarea id="mergedText" style="margin-top:8px;"></textarea>
@@ -328,18 +430,32 @@
 
     <section id="browseView" class="hidden">
       <div class="genre-bar" id="genreBar"></div>
-      <div id="recordsList"></div>
 
+      <!-- 1. ギャラリー表一覧 -->
+      <div id="galleryListView">
+        <div class="gallery-table-wrap" id="recordsGallery"></div>
+      </div>
+
+      <!-- 2. クリックで開く詳細ビュー（テキスト＋写真がセットで縦に並ぶ） -->
+      <div id="detailView" class="hidden">
+        <div class="detail-top">
+          <button type="button" id="backToGalleryBtn">← 一覧表へ戻る</button>
+          <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
+        </div>
+        <div class="card" id="detailCard"></div>
+      </div>
+
+      <!-- 3. 編集・追記モード -->
       <div class="card hidden" id="editCard">
         <span class="pill">編集・追記モード</span>
         <input type="hidden" id="editRecordId" />
         <label>ジャンル</label>
         <select id="editGenre"></select>
 
-        <label>現在の本文</label>
+        <label>現在の本文（上書き保存時も保持されます）</label>
         <textarea id="editText"></textarea>
 
-        <label>追記する言葉（音声入力／手入力）</label>
+        <label>追記する言葉（音声入力／手入力・保存時に末尾へ追加）</label>
         <textarea id="editAppendRaw" placeholder="追加したい内容を入力または発話"></textarea>
 
         <div class="camera-box hidden" id="editCameraBox">
@@ -353,7 +469,7 @@
           </div>
         </div>
 
-        <label>写真を追加（1回の追記で最大5枚）</label>
+        <label>写真を追加（1回の追記で最大5枚・既存と合わせて下に並びます）</label>
         <div class="row" style="margin-top:4px;">
           <button type="button" class="soft" id="editCamBtn">📷 カメラを使う</button>
           <button type="button" id="editPhotoBtn">🖼️ 写真を選択</button>
@@ -380,8 +496,10 @@
       <span id="lbCounter">1 / 1</span>
       <button type="button" id="lbClose">✕ 閉じる</button>
     </div>
-    <div class="lightbox-stage" id="lbStage">
-      <img id="lbImg" alt="" />
+    <div class="lb-viewport" id="lbViewport">
+      <button type="button" class="lb-nav-btn lb-prev" id="lbPrev" aria-label="前へ">‹</button>
+      <div class="lb-track" id="lbTrack"></div>
+      <button type="button" class="lb-nav-btn lb-next" id="lbNext" aria-label="次へ">›</button>
     </div>
     <div class="lightbox-caption" id="lbCaption"></div>
   </div>
@@ -402,6 +520,7 @@
     let genres = [...DEFAULT_GENRES];
     let recordsCache = [];
     let activeGenre = '';
+    let activeDetailId = '';
     let draftPhotos = [];
     let editPhotos = [];
     let selectedMergeTarget = null;
@@ -412,9 +531,12 @@
     let editCameraOn = false;
     let shutterLock = false;
 
+    // ライトボックス（スライド用）
     let lbPhotos = [];
     let lbIndex = 0;
-    let touchStartX = 0;
+    let lbStartX = 0;
+    let lbDeltaX = 0;
+    let lbDragging = false;
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
@@ -441,40 +563,52 @@
       return data;
     }
 
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${mm}/${dd} ${hh}:${mi}`;
+    }
+
     function populateGenreSelects() {
-      const options = genres.map(g => `<option value="${g}">${g}</option>`).join('');
+      const options = genres.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join('');
       document.getElementById('aiGenre').innerHTML = options;
       document.getElementById('editGenre').innerHTML = options;
 
       const bar = document.getElementById('genreBar');
       const allBtn = `<button type="button" class="${activeGenre === '' ? 'primary' : ''}" data-genre="">すべて</button>`;
       const gBtns = genres.map(g =>
-        `<button type="button" class="${activeGenre === g ? 'primary' : ''}" data-genre="${g}">${g}</button>`
+        `<button type="button" class="${activeGenre === g ? 'primary' : ''}" data-genre="${escapeAttr(g)}">${escapeHtml(g)}</button>`
       ).join('');
       bar.innerHTML = allBtn + gBtns;
       bar.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
           activeGenre = btn.dataset.genre;
+          activeDetailId = '';
+          document.getElementById('detailView').classList.add('hidden');
+          document.getElementById('editCard').classList.add('hidden');
+          document.getElementById('galleryListView').classList.remove('hidden');
           populateGenreSelects();
-          renderRecords();
+          renderGallery();
         };
       });
     }
 
+    // --- カメラ＆シャッター ---
     async function startCamera() {
       const video = document.getElementById('cameraVideo');
       const status = document.getElementById('cameraStatus');
       const toggleBtn = document.getElementById('toggleCameraBtn');
       const shutterBtn = document.getElementById('shutterBtn');
-
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         status.textContent = 'この環境ではカメラ非対応';
-        cameraOn = false;
-        toggleBtn.textContent = 'カメラをオン';
         shutterBtn.classList.add('hidden');
         return;
       }
-
       try {
         if (cameraStream) stopCamera();
         cameraStream = await navigator.mediaDevices.getUserMedia({
@@ -488,10 +622,10 @@
         status.textContent = 'カメラON';
         toggleBtn.textContent = 'カメラをオフ';
         shutterBtn.classList.remove('hidden');
-      } catch (err) {
+      } catch (_) {
         cameraOn = false;
         video.classList.add('hidden');
-        status.textContent = 'カメラOFF（未許可または未接続）';
+        status.textContent = 'カメラOFF（音声のみモード）';
         toggleBtn.textContent = 'カメラをオン';
         shutterBtn.classList.add('hidden');
       }
@@ -499,10 +633,7 @@
 
     function stopCamera() {
       const video = document.getElementById('cameraVideo');
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(t => t.stop());
-        cameraStream = null;
-      }
+      if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
       video.srcObject = null;
       video.classList.add('hidden');
       cameraOn = false;
@@ -520,35 +651,23 @@
 
     function captureFromVideo(videoEl, maxCount, targetList, containerId, label, boxId) {
       if (shutterLock) return false;
-      if (targetList.length >= maxCount) {
-        showToast(`写真は最大${maxCount}枚までです`);
-        return false;
-      }
-      if (!videoEl || !videoEl.srcObject) {
-        showToast('カメラが接続されていません');
-        return false;
-      }
+      if (targetList.length >= maxCount) { showToast(`写真は最大${maxCount}枚までです`); return false; }
+      if (!videoEl || !videoEl.srcObject) { showToast('カメラが接続されていません'); return false; }
       shutterLock = true;
       setTimeout(() => { shutterLock = false; }, 300);
 
-      const vw = videoEl.videoWidth || 640;
-      const vh = videoEl.videoHeight || 480;
+      const vw = videoEl.videoWidth || 1280;
+      const vh = videoEl.videoHeight || 720;
       const scale = Math.min(1, 800 / vw);
       const canvas = document.createElement('canvas');
       canvas.width = Math.round(vw * scale);
       canvas.height = Math.round(vh * scale);
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
 
       const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-      if (!dataUrl || dataUrl === 'data:,') {
-        showToast('フレーム取得に失敗しました。もう一度押してください');
-        return false;
-      }
-      targetList.push({
-        dataUrl,
-        taken_at: new Date().toISOString()
-      });
+      if (!dataUrl || dataUrl === 'data:,') { showToast('撮影データの取得に失敗しました'); return false; }
+
+      targetList.push({ dataUrl, taken_at: new Date().toISOString() });
       renderThumbs(containerId, targetList, label);
       triggerFlash(boxId);
       showToast(`シャッター撮影しました（${targetList.length} / ${maxCount}）`);
@@ -556,99 +675,59 @@
     }
 
     function captureFromCamera() {
-      if (!cameraOn || !cameraStream) {
-        startCamera();
+      const isEditVisible = !document.getElementById('editCard').classList.contains('hidden');
+      if (isEditVisible && editCameraOn) {
+        captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox');
         return;
       }
-      captureFromVideo(
-        document.getElementById('cameraVideo'),
-        3,
-        draftPhotos,
-        'draftThumbs',
-        'draft',
-        'cameraBox'
-      );
+      if (!cameraOn || !cameraStream) { startCamera(); return; }
+      captureFromVideo(document.getElementById('cameraVideo'), 3, draftPhotos, 'draftThumbs', 'draft', 'cameraBox');
     }
 
-    document.getElementById('toggleCameraBtn').onclick = () => {
-      if (cameraOn) stopCamera(); else startCamera();
-    };
+    document.getElementById('toggleCameraBtn').onclick = () => (cameraOn ? stopCamera() : startCamera());
     document.getElementById('shutterBtn').onclick = captureFromCamera;
-    document.getElementById('camActionBtn').onclick = () => {
-      if (cameraOn) captureFromCamera();
-      else startCamera();
-    };
+    document.getElementById('camActionBtn').onclick = captureFromCamera;
 
     async function startEditCamera() {
       const box = document.getElementById('editCameraBox');
       const video = document.getElementById('editCameraVideo');
       const status = document.getElementById('editCameraStatus');
       box.classList.remove('hidden');
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        status.textContent = 'この環境ではカメラ非対応';
-        return;
-      }
       try {
         if (editCameraStream) stopEditCamera(false);
-        editCameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' } },
-          audio: false
-        });
+        editCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
         video.srcObject = editCameraStream;
         video.classList.remove('hidden');
         await video.play().catch(() => {});
         editCameraOn = true;
         status.textContent = 'カメラON（追記用）';
-      } catch (err) {
+      } catch (_) {
         editCameraOn = false;
-        video.classList.add('hidden');
-        status.textContent = 'カメラOFF（未許可または未接続）';
+        status.textContent = 'カメラOFF';
       }
     }
 
     function stopEditCamera(hideBox = true) {
       const video = document.getElementById('editCameraVideo');
-      if (editCameraStream) {
-        editCameraStream.getTracks().forEach(t => t.stop());
-        editCameraStream = null;
-      }
+      if (editCameraStream) { editCameraStream.getTracks().forEach(t => t.stop()); editCameraStream = null; }
       video.srcObject = null;
       video.classList.add('hidden');
       editCameraOn = false;
-      document.getElementById('editCameraStatus').textContent = 'カメラOFF';
       if (hideBox) document.getElementById('editCameraBox').classList.add('hidden');
     }
 
     document.getElementById('editCamBtn').onclick = () => {
-      if (editCameraOn) {
-        captureFromVideo(
-          document.getElementById('editCameraVideo'),
-          5,
-          editPhotos,
-          'editThumbs',
-          'edit',
-          'editCameraBox'
-        );
-      } else {
-        startEditCamera();
-      }
+      if (editCameraOn) captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox');
+      else startEditCamera();
     };
-    document.getElementById('editShutterBtn').onclick = () => {
-      captureFromVideo(
-        document.getElementById('editCameraVideo'),
-        5,
-        editPhotos,
-        'editThumbs',
-        'edit',
-        'editCameraBox'
-      );
-    };
+    document.getElementById('editShutterBtn').onclick = () =>
+      captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox');
     document.getElementById('editCloseCameraBtn').onclick = () => stopEditCamera(true);
 
+    // --- 音声認識＋音声シャッター ---
     function initSpeech() {
       if (!SpeechRecognition) {
-        document.getElementById('micStatus').textContent = 'このブラウザは音声認識非対応';
+        document.getElementById('micStatus').textContent = '音声認識非対応';
         return;
       }
       try {
@@ -665,8 +744,7 @@
           const clean = transcript.trim();
           if (!clean) return;
 
-          // 「シャッター」「撮って」「撮影」でカメラ撮影を発火
-          if (/シャッター|撮影して|写真撮って/.test(clean) && cameraOn) {
+          if (/シャッター|撮影して|写真撮って/.test(clean)) {
             captureFromCamera();
             const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim();
             if (!rest) return;
@@ -683,16 +761,11 @@
           document.getElementById('micStatus').textContent = '音声停止中（ボタンを押して再開）';
         };
         recognition.onend = () => {
-          if (micEnabled) {
-            try { recognition.start(); } catch (_) {}
-          } else {
-            document.getElementById('micStatus').textContent = '録音停止中';
-          }
+          if (micEnabled) { try { recognition.start(); } catch (_) {} }
+          else document.getElementById('micStatus').textContent = '録音停止中';
         };
         startMic();
-      } catch (_) {
-        document.getElementById('micStatus').textContent = '音声初期化スキップ';
-      }
+      } catch (_) {}
     }
 
     function startMic() {
@@ -701,20 +774,16 @@
       document.getElementById('micStatus').textContent = '録音中（そのまま話せます）';
       try { recognition.start(); } catch (_) {}
     }
-
     function stopMic() {
       micEnabled = false;
       document.getElementById('micStatus').textContent = '録音停止中';
       try { recognition.stop(); } catch (_) {}
     }
-
-    document.getElementById('toggleMicBtn').onclick = () => {
-      if (!recognition) { showToast('音声認識は未対応です'); return; }
-      if (micEnabled) stopMic(); else startMic();
-    };
+    document.getElementById('toggleMicBtn').onclick = () => (micEnabled ? stopMic() : startMic());
     document.getElementById('rawText').onfocus = () => { activeVoiceTarget = 'rawText'; };
     document.getElementById('editAppendRaw').onfocus = () => { activeVoiceTarget = 'editAppendRaw'; };
 
+    // --- 画像圧縮・追加 ---
     function blobToCompressedDataUrl(blob) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -735,8 +804,7 @@
     }
 
     function filesToCompressedDataUrls(files, maxCount) {
-      const list = Array.from(files).slice(0, maxCount);
-      return Promise.all(list.map(file => blobToCompressedDataUrl(file)));
+      return Promise.all(Array.from(files).slice(0, maxCount).map(f => blobToCompressedDataUrl(f)));
     }
 
     function renderThumbs(containerId, list, kind) {
@@ -747,110 +815,78 @@
         wrap.className = 'thumb-wrap';
         const img = document.createElement('img');
         img.src = p.dataUrl;
-        img.alt = `写真${i + 1}`;
         img.onclick = () => openLightbox(list.map(x => ({ image_url: x.dataUrl, caption: '' })), i);
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'thumb-del';
         del.textContent = '×';
-        del.onclick = () => removePhoto(kind, i);
+        del.onclick = () => {
+          list.splice(i, 1);
+          renderThumbs(containerId, list, kind);
+        };
         wrap.appendChild(img);
         wrap.appendChild(del);
         el.appendChild(wrap);
       });
     }
 
-    function removePhoto(kind, idx) {
-      if (kind === 'draft') {
-        draftPhotos.splice(idx, 1);
-        renderThumbs('draftThumbs', draftPhotos, 'draft');
-      } else {
-        editPhotos.splice(idx, 1);
-        renderThumbs('editThumbs', editPhotos, 'edit');
-      }
-    }
-
     async function pasteImagesIntoList(targetList, maxCount, containerId, kind) {
       if (targetList.length >= maxCount) { showToast(`写真は最大${maxCount}枚までです`); return; }
-      if (!navigator.clipboard || !navigator.clipboard.read) {
-        showToast('このブラウザでは Ctrl+V で貼り付けてください');
-        return;
-      }
+      if (!navigator.clipboard || !navigator.clipboard.read) { showToast('Ctrl+V で貼り付けてください'); return; }
       try {
         const items = await navigator.clipboard.read();
-        let addedCount = 0;
+        let added = 0;
         for (const item of items) {
-          const imgType = item.types.find(t => t.startsWith('image/'));
-          if (!imgType) continue;
-          if (targetList.length >= maxCount) break;
-          const blob = await item.getType(imgType);
-          const photo = await blobToCompressedDataUrl(blob);
+          const t = item.types.find(x => x.startsWith('image/'));
+          if (!t || targetList.length >= maxCount) continue;
+          const photo = await blobToCompressedDataUrl(await item.getType(t));
           targetList.push(photo);
-          addedCount++;
+          added++;
         }
-        if (addedCount > 0) {
-          renderThumbs(containerId, targetList, kind);
-          showToast(`クリップボードから${addedCount}枚追加しました`);
-        } else {
-          showToast('クリップボードに画像がありません');
-        }
-      } catch (err) {
-        showToast('貼付に失敗しました（Ctrl+Vも試してください）');
-      }
+        if (added) { renderThumbs(containerId, targetList, kind); showToast(`${added}枚追加しました`); }
+        else showToast('クリップボードに画像がありません');
+      } catch (_) { showToast('Ctrl+V も試してください'); }
     }
 
     document.getElementById('pickPhotoBtn').onclick = () => document.getElementById('photoInput').click();
     document.getElementById('photoInput').onchange = async (e) => {
-      const remain = 3 - draftPhotos.length;
-      if (remain <= 0) { showToast('写真は最大3枚までです'); return; }
-      const added = await filesToCompressedDataUrls(e.target.files, remain);
+      const added = await filesToCompressedDataUrls(e.target.files, 3 - draftPhotos.length);
       draftPhotos = draftPhotos.concat(added).slice(0, 3);
       renderThumbs('draftThumbs', draftPhotos, 'draft');
       e.target.value = '';
     };
+    document.getElementById('pastePhotoBtn').onclick = () => pasteImagesIntoList(draftPhotos, 3, 'draftThumbs', 'draft');
 
-    document.getElementById('pastePhotoBtn').onclick = () =>
-      pasteImagesIntoList(draftPhotos, 3, 'draftThumbs', 'draft');
+    document.getElementById('editPhotoBtn').onclick = () => document.getElementById('editPhotoInput').click();
+    document.getElementById('editPhotoInput').onchange = async (e) => {
+      const added = await filesToCompressedDataUrls(e.target.files, 5 - editPhotos.length);
+      editPhotos = editPhotos.concat(added).slice(0, 5);
+      renderThumbs('editThumbs', editPhotos, 'edit');
+      e.target.value = '';
+    };
+    document.getElementById('editPastePhotoBtn').onclick = () => pasteImagesIntoList(editPhotos, 5, 'editThumbs', 'edit');
 
     window.addEventListener('paste', async (e) => {
       const isInputVisible = !document.getElementById('inputView').classList.contains('hidden');
       const isEditVisible = !document.getElementById('editCard').classList.contains('hidden');
       if (!isInputVisible && !isEditVisible) return;
-
       const items = (e.clipboardData && e.clipboardData.items) || [];
       const targetList = isEditVisible ? editPhotos : draftPhotos;
       const maxCount = isEditVisible ? 5 : 3;
       const containerId = isEditVisible ? 'editThumbs' : 'draftThumbs';
       const kind = isEditVisible ? 'edit' : 'draft';
-
-      let addedCount = 0;
+      let added = 0;
       for (const item of items) {
-        if (!item.type || !item.type.startsWith('image/')) continue;
-        if (targetList.length >= maxCount) break;
+        if (!item.type || !item.type.startsWith('image/') || targetList.length >= maxCount) continue;
         const blob = item.getAsFile();
         if (!blob) continue;
-        const photo = await blobToCompressedDataUrl(blob);
-        targetList.push(photo);
-        addedCount++;
+        targetList.push(await blobToCompressedDataUrl(blob));
+        added++;
       }
-      if (addedCount > 0) {
-        renderThumbs(containerId, targetList, kind);
-        showToast(`画像を${addedCount}枚貼り付けました`);
-      }
+      if (added) { renderThumbs(containerId, targetList, kind); showToast(`${added}枚貼り付けました`); }
     });
 
-    document.getElementById('editPhotoBtn').onclick = () => document.getElementById('editPhotoInput').click();
-    document.getElementById('editPhotoInput').onchange = async (e) => {
-      const remain = 5 - editPhotos.length;
-      if (remain <= 0) { showToast('1回の追記は最大5枚までです'); return; }
-      const added = await filesToCompressedDataUrls(e.target.files, remain);
-      editPhotos = editPhotos.concat(added).slice(0, 5);
-      renderThumbs('editThumbs', editPhotos, 'edit');
-      e.target.value = '';
-    };
-    document.getElementById('editPastePhotoBtn').onclick = () =>
-      pasteImagesIntoList(editPhotos, 5, 'editThumbs', 'edit');
-
+    // --- タブ切替 ---
     function switchTab(tab) {
       const isInput = tab === 'input';
       document.getElementById('inputView').classList.toggle('hidden', !isInput);
@@ -859,6 +895,10 @@
       document.getElementById('tabBrowse').classList.toggle('active', !isInput);
       if (!isInput) {
         stopCamera();
+        activeDetailId = '';
+        document.getElementById('detailView').classList.add('hidden');
+        document.getElementById('editCard').classList.add('hidden');
+        document.getElementById('galleryListView').classList.remove('hidden');
         loadRecords();
       } else {
         stopEditCamera(true);
@@ -868,6 +908,7 @@
     document.getElementById('tabInput').onclick = () => switchTab('input');
     document.getElementById('tabBrowse').onclick = () => switchTab('browse');
 
+    // --- 入力・AI整形・保存 ---
     function applyQueryParams() {
       const params = new URLSearchParams(location.search);
       const type = params.get('type');
@@ -886,32 +927,26 @@
     document.getElementById('aiFormatBtn').onclick = async () => {
       try {
         showToast('AIで整形中...');
-        const payload = {
+        const { result } = await callGas({
           action: 'ai_format_new',
           record_type: document.getElementById('recordType').value,
           source_url: document.getElementById('sourceUrl').value.trim(),
           raw_text: document.getElementById('rawText').value.trim(),
           photos: draftPhotos
-        };
-        const { result } = await callGas(payload);
+        });
         if (genres.includes(result.genre)) document.getElementById('aiGenre').value = result.genre;
         document.getElementById('aiSubGenre').value = result.sub_genre || '';
         document.getElementById('aiSummary').value = result.summary_short || '';
         document.getElementById('aiText').value = result.text || document.getElementById('rawText').value;
         document.getElementById('aiReviewCard').classList.remove('hidden');
         showToast('整形完了');
-      } catch (err) {
-        showToast('エラー: ' + err.message);
-      }
+      } catch (err) { showToast('エラー: ' + err.message); }
     };
 
     async function saveNewRecord(useAiFields) {
       const recordType = document.getElementById('recordType').value;
-      const sourceUrl = document.getElementById('sourceUrl').value.trim();
-      const sourceTitle = document.getElementById('sourceTitle').value.trim();
       const rawText = document.getElementById('rawText').value.trim();
-
-      const payload = {
+      await callGas({
         action: 'create',
         record_type: recordType,
         genre: useAiFields ? document.getElementById('aiGenre').value : (recordType === 'video_lesson' ? 'デジタル教訓' : 'その他・未分類'),
@@ -919,29 +954,22 @@
         summary_short: useAiFields ? document.getElementById('aiSummary').value.trim() : '',
         text: useAiFields ? document.getElementById('aiText').value.trim() : rawText,
         raw_text: rawText,
-        source_url: sourceUrl,
-        source_title: sourceTitle,
+        source_url: document.getElementById('sourceUrl').value.trim(),
+        source_title: document.getElementById('sourceTitle').value.trim(),
         photos: draftPhotos.map((p, i) => ({
           ...p,
           role: recordType === 'video_lesson' && i === 0 ? 'hero' : 'frame',
           group_id: recordType === 'video_lesson' && i > 0 ? 'GRP-1' : ''
         }))
-      };
-
-      await callGas(payload);
+      });
       clearDraft();
       showToast('保存しました');
     }
-
     document.getElementById('saveNewBtn').onclick = () => saveNewRecord(true).catch(e => showToast(e.message));
     document.getElementById('directSaveBtn').onclick = () => saveNewRecord(false).catch(e => showToast(e.message));
 
     function clearDraft() {
-      document.getElementById('rawText').value = '';
-      document.getElementById('sourceUrl').value = '';
-      document.getElementById('sourceTitle').value = '';
-      document.getElementById('aiText').value = '';
-      document.getElementById('aiSummary').value = '';
+      ['rawText', 'sourceUrl', 'sourceTitle', 'aiText', 'aiSummary'].forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('similarBox').innerHTML = '';
       document.getElementById('mergePreviewCard').classList.add('hidden');
       document.getElementById('aiReviewCard').classList.add('hidden');
@@ -958,24 +986,17 @@
           genre: document.getElementById('aiGenre').value,
           text: document.getElementById('aiText').value
         });
+        window._similarCandidates = candidates || [];
         const box = document.getElementById('similarBox');
-        if (!candidates || candidates.length === 0) {
-          box.innerHTML = '<p class="status">近い記録は見つかりませんでした。</p>';
-          return;
-        }
-        box.innerHTML = candidates.map((c, idx) => `
+        if (!window._similarCandidates.length) { box.innerHTML = '<p class="status">近い記録はありません。</p>'; return; }
+        box.innerHTML = window._similarCandidates.map((c, idx) => `
           <div class="candidate">
-            <div><span class="pill">${escapeHtml(c.record.genre)}</span> <strong>${escapeHtml(c.reason || '内容が近い候補')}</strong></div>
+            <div><span class="pill">${escapeHtml(c.record.genre)}</span> <strong>${escapeHtml(c.reason || '候補')}</strong></div>
             <div style="margin-top:6px;font-size:14px;">${escapeHtml(c.record.text || '')}</div>
-            <div class="row">
-              <button type="button" class="soft" onclick="proposeMerge(${idx})">AIで統合案を作る</button>
-            </div>
+            <div class="row"><button type="button" class="soft" onclick="proposeMerge(${idx})">AIで統合案を作る</button></div>
           </div>
         `).join('');
-        window._similarCandidates = candidates;
-      } catch (err) {
-        showToast(err.message);
-      }
+      } catch (err) { showToast(err.message); }
     };
 
     window.proposeMerge = async (idx) => {
@@ -983,24 +1004,12 @@
       if (!cand) return;
       selectedMergeTarget = cand.record;
       try {
-        showToast('統合案を作成中...');
-        const { merged } = await callGas({
-          action: 'ai_merge',
-          existing: selectedMergeTarget,
-          incoming: { text: document.getElementById('aiText').value }
-        });
+        const { merged } = await callGas({ action: 'ai_merge', existing: selectedMergeTarget, incoming: { text: document.getElementById('aiText').value } });
         document.getElementById('mergedText').value = merged.merged_text || '';
         document.getElementById('mergePreviewCard').classList.remove('hidden');
-      } catch (err) {
-        showToast(err.message);
-      }
+      } catch (err) { showToast(err.message); }
     };
-
-    document.getElementById('cancelMergeBtn').onclick = () => {
-      selectedMergeTarget = null;
-      document.getElementById('mergePreviewCard').classList.add('hidden');
-    };
-
+    document.getElementById('cancelMergeBtn').onclick = () => { selectedMergeTarget = null; document.getElementById('mergePreviewCard').classList.add('hidden'); };
     document.getElementById('confirmMergeBtn').onclick = async () => {
       if (!selectedMergeTarget) return;
       try {
@@ -1013,94 +1022,196 @@
         });
         clearDraft();
         showToast('統合して更新しました');
-      } catch (err) {
-        showToast(err.message);
-      }
+      } catch (err) { showToast(err.message); }
     };
 
+    // --- ギャラリー表＆詳細ビュー ---
     async function loadRecords() {
       try {
         const data = await callGas({ action: 'list', genre: activeGenre });
         if (data.genres) genres = data.genres;
         recordsCache = data.records || [];
         populateGenreSelects();
-        renderRecords();
-      } catch (err) {
-        showToast('読み込み失敗: ' + err.message);
-      }
+        renderGallery();
+        if (activeDetailId) openDetail(activeDetailId, false);
+      } catch (err) { showToast('読み込み失敗: ' + err.message); }
     }
 
-    function renderRecords() {
-      const listEl = document.getElementById('recordsList');
+    function renderGallery() {
+      const el = document.getElementById('recordsGallery');
       if (!recordsCache.length) {
-        listEl.innerHTML = '<div class="card">まだ記録がありません。</div>';
+        el.innerHTML = '<div class="card" style="margin:0;border:0;">まだ記録がありません。</div>';
         return;
       }
-      listEl.innerHTML = recordsCache.map((r, rIdx) => {
+      el.innerHTML = recordsCache.map((r) => {
         const photos = r.photos || [];
-        const hero = photos.find(p => p.role === 'hero') || photos[0];
-        const frames = photos.filter(p => p !== hero);
-        const videoBlock = r.record_type === 'video_lesson' ? `
-          <div style="margin:6px 0;">
-            ${r.source_url ? `<a href="${escapeAttr(r.source_url)}" target="_blank" rel="noopener">▶ 動画を開く</a>` : ''}
-            ${r.summary_short ? `<div style="font-weight:700;margin-top:4px;">${escapeHtml(r.summary_short)}</div>` : ''}
-          </div>
-        ` : '';
-
-        const photoBlock = photos.length ? `
-          ${hero ? `<img class="hero-img" src="${escapeAttr(hero.image_url)}" onclick="openRecordLightbox(${rIdx}, 0)" />` : ''}
-          ${frames.length ? `
-            <div class="frames-strip">
-              ${frames.map(f => `<img src="${escapeAttr(f.image_url)}" onclick="openRecordLightbox(${rIdx}, ${photos.indexOf(f)})" />`).join('')}
-            </div>
-          ` : ''}
-        ` : '';
-
+        const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
+        const extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
+        const textLine = (r.summary_short || r.text || '').replace(/\s+/g, ' ');
         return `
-          <div class="card">
-            <span class="pill">${escapeHtml(r.genre)}</span>
-            ${r.sub_genre ? `<span class="status"> / ${escapeHtml(r.sub_genre)}</span>` : ''}
-            ${videoBlock}
-            <div style="white-space:pre-wrap;margin-top:6px;">${escapeHtml(r.text || '')}</div>
-            ${photoBlock}
-            <div class="row">
-              <button type="button" onclick="openEdit('${escapeAttr(r.record_id)}')">編集・追記</button>
-            </div>
+          <div class="gallery-row" onclick="openDetail('${escapeAttr(r.record_id)}')">
+            <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
+            <div class="g-genre"><span class="pill">${escapeHtml(r.genre)}</span></div>
+            <div class="g-text">${escapeHtml(textLine)}</div>
+            <div class="g-thumbs">${mini}${extra}</div>
           </div>
         `;
       }).join('');
     }
 
-    window.openRecordLightbox = (rIdx, startIdx) => {
-      const r = recordsCache[rIdx];
+    function parseEntries(text) {
+      const raw = String(text || '').trim();
+      if (!raw) return [];
+      const markerRegex = /(?=\n?\[追記\s+[^\]]+\])/g;
+      const parts = raw.split(markerRegex).map(s => s.trim()).filter(Boolean);
+      return parts.map((part, i) => {
+        const m = part.match(/^\[追記\s+([^\]]+)\]\s*\n?([\s\S]*)$/);
+        if (m) return { label: `追記 (${m[1]})`, body: m[2] };
+        return { label: i === 0 ? '本文' : `ブロック ${i + 1}`, body: part };
+      });
+    }
+
+    window.openDetail = (recordId, scrollTop = true) => {
+      const r = recordsCache.find(x => x.record_id === recordId);
+      if (!r) return;
+      activeDetailId = recordId;
+      document.getElementById('galleryListView').classList.add('hidden');
+      document.getElementById('editCard').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
+
+      const photos = r.photos || [];
+      const entries = parseEntries(r.text || '');
+
+      // 追記分ごとに写真群を配分（初回は先頭群、追記がある場合は末尾にセット表示）
+      const entryBlocksHtml = entries.length ? entries.map((en, idx) => {
+        const blockPhotos = idx === 0 && entries.length === 1
+          ? photos
+          : (idx === 0 ? [] : (idx === entries.length - 1 ? photos : []));
+        const gridHtml = blockPhotos.length ? `
+          <div class="equal-grid">
+            ${blockPhotos.map((p) => {
+              const pIdx = photos.indexOf(p);
+              return `<img src="${escapeAttr(p.image_url)}" onclick="openLightboxByRecord('${escapeAttr(r.record_id)}', ${pIdx})" alt="" />`;
+            }).join('')}
+          </div>
+        ` : '';
+        return `
+          <div class="entry-block">
+            <div class="entry-meta">${escapeHtml(en.label)}</div>
+            <div class="entry-text">${escapeHtml(en.body)}</div>
+            ${gridHtml}
+          </div>
+        `;
+      }).join('') : '';
+
+      // テキストなしで写真のみの場合、または追記ブロック外に残った写真
+      const hasAnyRenderedPhoto = entries.length === 1 || entries.length > 1;
+      const fallbackPhotosHtml = (!entries.length && photos.length) || (!hasAnyRenderedPhoto && photos.length) ? `
+        <div class="entry-block">
+          <div class="entry-meta">写真</div>
+          <div class="equal-grid">
+            ${photos.map((p, i) => `<img src="${escapeAttr(p.image_url)}" onclick="openLightboxByRecord('${escapeAttr(r.record_id)}', ${i})" alt="" />`).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const videoHtml = r.record_type === 'video_lesson' && r.source_url
+        ? `<div style="margin:6px 0;"><a href="${escapeAttr(r.source_url)}" target="_blank" rel="noopener">▶ 動画を開く</a></div>` : '';
+
+      document.getElementById('detailCard').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="pill">${escapeHtml(r.genre)}</span>
+            ${r.sub_genre ? `<span class="status"> / ${escapeHtml(r.sub_genre)}</span>` : ''}
+          </div>
+          <span class="status">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</span>
+        </div>
+        ${r.summary_short ? `<div style="font-weight:700;margin-top:8px;">${escapeHtml(r.summary_short)}</div>` : ''}
+        ${videoHtml}
+        <div class="entry-stack">${entryBlocksHtml}${fallbackPhotosHtml}</div>
+      `;
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('backToGalleryBtn').onclick = () => {
+      activeDetailId = '';
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('editCard').classList.add('hidden');
+      document.getElementById('galleryListView').classList.remove('hidden');
+    };
+    document.getElementById('detailEditBtn').onclick = () => {
+      if (activeDetailId) openEdit(activeDetailId);
+    };
+
+    // --- スライドアニメーション付き全画面ライトボックス ---
+    window.openLightboxByRecord = (recordId, startIdx) => {
+      const r = recordsCache.find(x => x.record_id === recordId);
       if (!r || !r.photos || !r.photos.length) return;
       openLightbox(r.photos, startIdx);
     };
 
     function openLightbox(photos, startIdx) {
       lbPhotos = photos || [];
-      lbIndex = startIdx || 0;
+      lbIndex = Math.max(0, Math.min(startIdx || 0, lbPhotos.length - 1));
       if (!lbPhotos.length) return;
+
+      const track = document.getElementById('lbTrack');
+      track.classList.remove('dragging');
+      track.innerHTML = lbPhotos.map((p, i) => `
+        <div class="lb-slide"><img src="${escapeAttr(p.image_url)}" alt="写真${i + 1}" /></div>
+      `).join('');
       document.getElementById('lightbox').classList.remove('hidden');
-      renderLightbox();
+      updateLightboxSlide(false);
     }
 
-    function renderLightbox() {
-      const p = lbPhotos[lbIndex];
-      document.getElementById('lbImg').src = p.image_url;
+    function updateLightboxSlide(animate = true) {
+      const track = document.getElementById('lbTrack');
+      track.classList.toggle('dragging', !animate);
+      track.style.transform = `translateX(${-lbIndex * 100}%)`;
       document.getElementById('lbCounter').textContent = `${lbIndex + 1} / ${lbPhotos.length}`;
-      document.getElementById('lbCaption').textContent = p.caption || '';
+      document.getElementById('lbCaption').textContent = (lbPhotos[lbIndex] && lbPhotos[lbIndex].caption) || '';
+      document.getElementById('lbPrev').classList.toggle('hidden', lbIndex <= 0);
+      document.getElementById('lbNext').classList.toggle('hidden', lbIndex >= lbPhotos.length - 1);
     }
 
     document.getElementById('lbClose').onclick = () => document.getElementById('lightbox').classList.add('hidden');
-    const lbStage = document.getElementById('lbStage');
-    lbStage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-    lbStage.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (dx < -40 && lbIndex < lbPhotos.length - 1) { lbIndex++; renderLightbox(); }
-      if (dx > 40 && lbIndex > 0) { lbIndex--; renderLightbox(); }
+    document.getElementById('lbPrev').onclick = () => { if (lbIndex > 0) { lbIndex--; updateLightboxSlide(true); } };
+    document.getElementById('lbNext').onclick = () => { if (lbIndex < lbPhotos.length - 1) { lbIndex++; updateLightboxSlide(true); } };
+
+    const lbViewport = document.getElementById('lbViewport');
+    lbViewport.addEventListener('touchstart', (e) => {
+      if (lbPhotos.length <= 1) return;
+      lbDragging = true;
+      lbStartX = e.changedTouches[0].clientX;
+      lbDeltaX = 0;
+      document.getElementById('lbTrack').classList.add('dragging');
     }, { passive: true });
 
+    lbViewport.addEventListener('touchmove', (e) => {
+      if (!lbDragging) return;
+      lbDeltaX = e.changedTouches[0].clientX - lbStartX;
+      const width = lbViewport.clientWidth || 1;
+      const offsetPct = (-lbIndex * 100) + (lbDeltaX / width) * 100;
+      document.getElementById('lbTrack').style.transform = `translateX(${offsetPct}%)`;
+    }, { passive: true });
+
+    lbViewport.addEventListener('touchend', () => {
+      if (!lbDragging) return;
+      lbDragging = false;
+      const threshold = 55;
+      if (lbDeltaX < -threshold && lbIndex < lbPhotos.length - 1) lbIndex++;
+      else if (lbDeltaX > threshold && lbIndex > 0) lbIndex--;
+      updateLightboxSlide(true);
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightbox').classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight' && lbIndex < lbPhotos.length - 1) { lbIndex++; updateLightboxSlide(true); }
+      if (e.key === 'ArrowLeft' && lbIndex > 0) { lbIndex--; updateLightboxSlide(true); }
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.add('hidden');
+    });
+
+    // --- 編集・追記保存（既存テキストを保持して追記を末尾へ結合） ---
     window.openEdit = (recordId) => {
       const r = recordsCache.find(x => x.record_id === recordId);
       if (!r) return;
@@ -1131,37 +1242,42 @@
         });
         if (result.text) document.getElementById('editText').value = result.text;
         showToast('整形を反映しました');
-      } catch (err) {
-        showToast(err.message);
-      }
+      } catch (err) { showToast(err.message); }
     }
     document.getElementById('aiAppendLightBtn').onclick = () => runEditAi('append_light');
     document.getElementById('aiRewriteAllBtn').onclick = () => runEditAi('rewrite_all');
 
     document.getElementById('saveEditBtn').onclick = async () => {
+      const recordId = document.getElementById('editRecordId').value;
+      const existingText = document.getElementById('editText').value || '';
+      const appendRaw = (document.getElementById('editAppendRaw').value || '').trim();
+      const stamp = formatShortDate(new Date().toISOString());
+      const finalText = appendRaw
+        ? `${existingText.trim()}${existingText.trim() ? '\n\n' : ''}[追記 ${stamp}]\n${appendRaw}`
+        : existingText;
+
       try {
         await callGas({
           action: 'update',
-          record_id: document.getElementById('editRecordId').value,
+          record_id: recordId,
           genre: document.getElementById('editGenre').value,
-          text: document.getElementById('editText').value,
-          append_raw_text: document.getElementById('editAppendRaw').value,
+          text: finalText,
+          append_raw_text: appendRaw,
           photos: editPhotos
         });
         stopEditCamera(true);
         document.getElementById('editCard').classList.add('hidden');
-        showToast('上書き保存しました');
-        loadRecords();
-      } catch (err) {
-        showToast(err.message);
-      }
+        showToast('追記を含めて上書き保存しました');
+        await loadRecords();
+        openDetail(recordId, false);
+      } catch (err) { showToast(err.message); }
     };
 
     function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
     function escapeAttr(s) {
-      return String(s).replace(/"/g, '&quot;');
+      return String(s || '').replace(/"/g, '&quot;');
     }
 
     populateGenreSelects();
