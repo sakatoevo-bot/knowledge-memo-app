@@ -173,16 +173,23 @@
       white-space: nowrap;
       text-align: center;
     }
-    .child-count-badge {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 1px 7px;
+    .child-count-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 7px;
+      padding: 1px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid #b9d7c9;
       vertical-align: middle;
+    }
+    .child-count-btn.open {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
     .toolbar {
       display: flex;
@@ -220,20 +227,28 @@
     }
     .gallery-row {
       display: grid;
-      grid-template-columns: 24px 78px 52px 116px minmax(180px, 300px) 1fr auto;
+      grid-template-columns: 24px 78px 52px 116px minmax(180px, 320px) 1fr auto;
       align-items: center;
       gap: 10px;
       padding: 6px 12px;
       height: 56px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.12s ease, box-shadow 0.12s ease;
+      transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
     }
     .gallery-row:last-child { border-bottom: 0; }
     .gallery-row:hover { background: #f3f8f5; }
+    .gallery-row.is-child {
+      background: #f7faf8;
+      padding-left: 36px;
+    }
     .gallery-row.drag-over {
       background: #e6f2ec;
       box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    .gallery-row.detach-ready {
+      background: #fff3f3;
+      box-shadow: inset 0 0 0 2px var(--danger);
     }
     .drag-handle {
       color: var(--muted);
@@ -242,6 +257,7 @@
       user-select: none;
       text-align: center;
     }
+    .child-mark { color: var(--accent); font-weight: 700; margin-right: 5px; }
     .g-date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .g-genre { overflow: hidden; text-overflow: ellipsis; }
     .g-subject { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -252,23 +268,25 @@
 
     /* 詳細ビュー */
     .detail-top { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .parent-ref-bar {
+    .parent-collapse-bar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
+      gap: 10px;
+      padding: 11px 14px;
       border-radius: 10px;
       background: #eef4f1;
       border: 1px solid #c9dbd2;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
+    }
+    .parent-collapse-bar:hover { background: #e2efe8; }
+    .parent-collapse-title {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .parent-ref-bar:hover { background: #e2efe8; }
     .detail-subject { font-size: 19px; font-weight: 700; margin-top: 8px; }
     .entry-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
     .entry-block {
@@ -305,18 +323,22 @@
       margin-bottom: 8px;
       overflow: hidden;
     }
+    .sibling-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
     .sibling-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       cursor: pointer;
       font-weight: 700;
     }
     .sibling-header:hover { background: #f4f8f6; }
     .sibling-body {
-      padding: 0 14px 12px;
+      padding: 12px 14px 14px;
       border-top: 1px solid var(--border);
       background: #fafcfb;
     }
@@ -515,7 +537,7 @@
 
       <div id="detailView" class="hidden">
         <div class="detail-top">
-          <button type="button" class="danger hidden" id="detachParentBtn">親から切り離す</button>
+          <button type="button" class="danger hidden" id="detachParentBtn">親から解除</button>
           <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
           <button type="button" id="backToGalleryBtn">← 一覧表へ戻る</button>
         </div>
@@ -608,10 +630,13 @@
     let activeGenre = '';
     let sortMode = 'importance'; // 'importance' | 'date'
     let viewMode = 'tree'; // 'tree' | 'flat'
+    let expandedListParents = new Set(); // 一覧で +1 を押して展開中の親ID
     let activeDetailId = '';
+    let detailParentCollapsed = false; // 詳細画面で親を題名1行に収縮中か
+    let detailActiveChildId = ''; // 詳細画面で展開中の子ID
     let lastSavedRecord = null;
     let draggedRecordId = '';
-    let expandedSiblingIds = new Set();
+    let dragStartX = 0;
 
     let draftPhotos = [];
     let existingEditPhotos = [];
@@ -1146,7 +1171,7 @@
       } catch (err) { showToast(err.message); }
     };
 
-    // --- 一覧（親子モード／並列モード＋1階層ドラッグ親子化） ---
+    // --- 一覧（+1 インライン展開・左ドラッグ解除・1階層親子化） ---
     async function loadRecords() {
       try {
         const data = await callGas({ action: 'list', genre: '' });
@@ -1176,30 +1201,37 @@
       return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
     }
 
-    function renderGalleryRowHtml(r, childCount) {
+    function renderGalleryRowHtml(r, isChild, childCount) {
       const photos = r.photos || [];
       const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
       const extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
       const textLine = String(r.text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
-      const childBadge = (viewMode === 'tree' && childCount > 0)
-        ? `<span class="child-count-badge">+${childCount}</span>`
+      const isOpen = expandedListParents.has(r.record_id);
+      const childBtn = (!isChild && viewMode === 'tree' && childCount > 0)
+        ? `<button type="button" class="child-count-btn ${isOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleListChildren('${escapeAttr(r.record_id)}')">+${childCount}</button>`
         : '';
 
       return `
-        <div class="gallery-row"
+        <div class="gallery-row ${isChild ? 'is-child' : ''}"
              draggable="true"
              data-id="${escapeAttr(r.record_id)}"
              onclick="openDetail('${escapeAttr(r.record_id)}')">
-          <div class="drag-handle" title="ドラッグして親に重ねると子登録（1階層のみ）">⋮⋮</div>
+          <div class="drag-handle" title="ドラッグ：親に重ねて子化 / 左へ引き抜いて解除">⋮⋮</div>
           <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
           <div class="imp-badge">★${getImportance(r)}</div>
           <div class="g-genre"><span class="pill">${escapeHtml(r.genre)}</span></div>
-          <div class="g-subject">${escapeHtml(deriveSubject(r))}${childBadge}</div>
+          <div class="g-subject">${isChild ? '<span class="child-mark">└</span>' : ''}${escapeHtml(deriveSubject(r))}${childBtn}</div>
           <div class="g-text">${escapeHtml(textLine)}</div>
           <div class="g-thumbs">${mini}${extra}</div>
         </div>
       `;
     }
+
+    window.toggleListChildren = (parentId) => {
+      if (expandedListParents.has(parentId)) expandedListParents.delete(parentId);
+      else expandedListParents.add(parentId);
+      renderGallery();
+    };
 
     function renderGallery() {
       const el = document.getElementById('recordsGallery');
@@ -1214,10 +1246,18 @@
 
       if (viewMode === 'flat') {
         const sorted = filtered.slice().sort(compareRecords);
-        el.innerHTML = sorted.map(r => renderGalleryRowHtml(r, 0)).join('');
+        el.innerHTML = sorted.map(r => renderGalleryRowHtml(r, false, 0)).join('');
       } else {
         const parents = filtered.filter(r => !isChildRecord(r)).sort(compareRecords);
-        el.innerHTML = parents.map(p => renderGalleryRowHtml(p, getChildrenOf(p.record_id).length)).join('');
+        let html = '';
+        parents.forEach(p => {
+          const kids = getChildrenOf(p.record_id).sort(compareRecords);
+          html += renderGalleryRowHtml(p, false, kids.length);
+          if (expandedListParents.has(p.record_id)) {
+            kids.forEach(k => { html += renderGalleryRowHtml(k, true, 0); });
+          }
+        });
+        el.innerHTML = html;
       }
       bindRowDragEvents();
     }
@@ -1233,14 +1273,24 @@
     }
 
     function bindRowDragEvents() {
-      const rows = document.querySelectorAll('#recordsGallery .gallery-row');
+      const wrap = document.getElementById('recordsGallery');
+      const rows = wrap.querySelectorAll('.gallery-row');
+
       rows.forEach(row => {
         row.addEventListener('dragstart', (e) => {
           draggedRecordId = row.dataset.id || '';
+          dragStartX = e.clientX || 0;
           if (e.dataTransfer) {
             e.dataTransfer.effectAllowed = 'move';
             e.dataTransfer.setData('text/plain', draggedRecordId);
           }
+        });
+        row.addEventListener('drag', (e) => {
+          if (!draggedRecordId || !e.clientX) return;
+          const rec = recordsCache.find(r => r.record_id === draggedRecordId);
+          const wrapRect = wrap.getBoundingClientRect();
+          const pulledLeft = (e.clientX < wrapRect.left + 80) || ((dragStartX - e.clientX) > 140);
+          row.classList.toggle('detach-ready', !!(rec && isChildRecord(rec) && pulledLeft));
         });
         row.addEventListener('dragover', (e) => {
           const targetId = row.dataset.id || '';
@@ -1253,11 +1303,23 @@
           const targetId = row.dataset.id || '';
           const childId = draggedRecordId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || '';
           row.classList.remove('drag-over');
+          row.classList.remove('detach-ready');
           draggedRecordId = '';
           if (!canAttachAsChild(childId, targetId)) return;
           e.preventDefault();
           e.stopPropagation();
           await attachChildToParent(childId, targetId);
+        });
+        row.addEventListener('dragend', async (e) => {
+          const id = draggedRecordId || row.dataset.id || '';
+          const rec = recordsCache.find(r => r.record_id === id);
+          const wrapRect = wrap.getBoundingClientRect();
+          const pulledLeft = e.clientX > 0 && ((e.clientX < wrapRect.left + 80) || ((dragStartX - e.clientX) > 140));
+          rows.forEach(r => r.classList.remove('drag-over', 'detach-ready'));
+          draggedRecordId = '';
+          if (rec && isChildRecord(rec) && pulledLeft) {
+            await detachChild(id);
+          }
         });
       });
     }
@@ -1269,6 +1331,7 @@
 
       saveParentLink(childId, parentId);
       child.parent_record_id = parentId;
+      expandedListParents.add(parentId);
       renderGallery();
       showToast(`「${deriveSubject(parent)}」の子として登録しました`);
 
@@ -1285,7 +1348,20 @@
       } catch (_) {}
     }
 
-    // --- 詳細表示（親1行表示・兄弟リストの個別展開） ---
+    async function detachChild(childId) {
+      const child = recordsCache.find(r => r.record_id === childId);
+      if (!child) return;
+      saveParentLink(childId, '');
+      child.parent_record_id = '';
+      if (detailActiveChildId === childId) detailActiveChildId = '';
+      renderGallery();
+      showToast('親から解除しました');
+      try {
+        await callGas({ action: 'update', record_id: childId, parent_record_id: '' });
+      } catch (_) {}
+    }
+
+    // --- 詳細表示（親の展開/収縮・子の展開＆親1行収縮） ---
     function parseBlocks(text, fallbackDate) {
       const raw = String(text || '').trim();
       const markerRe = /\[追記\s+([^\]]+?)(?:\s*\|\s*写真:(\d+)枚)?\]/g;
@@ -1348,62 +1424,78 @@
       `;
     }
 
-    window.toggleSiblingExpand = (id) => {
-      if (expandedSiblingIds.has(id)) expandedSiblingIds.delete(id);
-      else expandedSiblingIds.add(id);
+    window.toggleDetailParentCollapse = () => {
+      detailParentCollapsed = !detailParentCollapsed;
+      if (activeDetailId) openDetail(activeDetailId, false);
+    };
+
+    window.selectDetailChild = (childId) => {
+      if (detailActiveChildId === childId) {
+        detailActiveChildId = '';
+        detailParentCollapsed = false;
+      } else {
+        detailActiveChildId = childId;
+        detailParentCollapsed = true;
+      }
       if (activeDetailId) openDetail(activeDetailId, false);
     };
 
     window.openDetail = (recordId, scrollTop = true) => {
       const r = recordsCache.find(x => x.record_id === recordId);
       if (!r) return;
+
+      const isFirstOpen = activeDetailId !== recordId;
       activeDetailId = recordId;
+
+      const pid = getParentId(r);
+      const parentRec = pid ? recordsCache.find(x => x.record_id === pid) : null;
+      const rootParent = parentRec || r;
+
+      if (isFirstOpen) {
+        if (parentRec) {
+          detailParentCollapsed = true;
+          detailActiveChildId = r.record_id;
+        } else {
+          detailParentCollapsed = false;
+          detailActiveChildId = '';
+        }
+      }
+
       document.getElementById('galleryListView').classList.add('hidden');
       document.getElementById('editCard').classList.add('hidden');
       document.getElementById('detailView').classList.remove('hidden');
 
-      const pid = getParentId(r);
-      const parentRec = pid ? recordsCache.find(x => x.record_id === pid) : null;
-
+      const targetForDetachId = detailActiveChildId || (parentRec ? r.record_id : '');
       const detachBtn = document.getElementById('detachParentBtn');
-      detachBtn.classList.toggle('hidden', !parentRec);
+      detachBtn.classList.toggle('hidden', !targetForDetachId);
       detachBtn.onclick = async () => {
-        saveParentLink(recordId, '');
-        r.parent_record_id = '';
-        detachBtn.classList.add('hidden');
-        renderGallery();
-        showToast('親から切り離しました');
-        openDetail(recordId, false);
-        try { await callGas({ action: 'update', record_id: recordId, parent_record_id: '' }); } catch (_) {}
+        await detachChild(targetForDetachId);
+        openDetail(rootParent.record_id, false);
       };
 
-      const parentRefHtml = parentRec
-        ? `<div class="parent-ref-bar" onclick="openDetail('${escapeAttr(parentRec.record_id)}')">親：${escapeHtml(deriveSubject(parentRec))}</div>`
-        : '';
+      const parentBarHtml = `
+        <div class="parent-collapse-bar" onclick="toggleDetailParentCollapse()">
+          <span class="parent-collapse-title">${detailParentCollapsed ? '▶ ' : '▼ '}親：${escapeHtml(deriveSubject(rootParent))}</span>
+          <span class="imp-badge">★${getImportance(rootParent)}</span>
+        </div>
+      `;
 
-      document.getElementById('detailCard').innerHTML = parentRefHtml + renderRecordBodyHtml(r);
+      document.getElementById('detailCard').innerHTML =
+        parentBarHtml + (detailParentCollapsed ? '' : `<div style="margin-top:10px;">${renderRecordBodyHtml(rootParent)}</div>`);
 
-      const listOwnerId = parentRec ? parentRec.record_id : recordId;
-      const related = getChildrenOf(listOwnerId)
-        .filter(item => item.record_id !== recordId)
-        .sort(compareRecords);
-
+      const kids = getChildrenOf(rootParent.record_id).sort(compareRecords);
       const panel = document.getElementById('detailChildrenPanel');
-      if (related.length) {
-        const heading = parentRec ? `兄弟レコード（${related.length}件）` : `子レコード（${related.length}件）`;
+      if (kids.length) {
         panel.classList.remove('hidden');
-        panel.innerHTML = `<div class="status" style="margin-bottom:6px;font-weight:700;">${heading}</div>` + related.map(item => {
-          const isOpen = expandedSiblingIds.has(item.record_id);
+        panel.innerHTML = `<div class="status" style="margin-bottom:6px;font-weight:700;">子レコード（${kids.length}件）</div>` + kids.map(k => {
+          const isActive = detailActiveChildId === k.record_id;
           return `
-            <div class="sibling-item">
-              <div class="sibling-header" onclick="toggleSiblingExpand('${escapeAttr(item.record_id)}')">
-                <span>${escapeHtml(deriveSubject(item))}</span>
-                <div style="display:flex;gap:6px;align-items:center;">
-                  <span class="imp-badge">★${getImportance(item)}</span>
-                  <button type="button" style="padding:2px 8px;font-size:12px;" onclick="event.stopPropagation();openDetail('${escapeAttr(item.record_id)}')">開く</button>
-                </div>
+            <div class="sibling-item ${isActive ? 'active' : ''}">
+              <div class="sibling-header" onclick="selectDetailChild('${escapeAttr(k.record_id)}')">
+                <span>${isActive ? '▼ ' : '▶ '}${escapeHtml(deriveSubject(k))}</span>
+                <span class="imp-badge">★${getImportance(k)}</span>
               </div>
-              ${isOpen ? `<div class="sibling-body">${renderRecordBodyHtml(item)}</div>` : ''}
+              ${isActive ? `<div class="sibling-body">${renderRecordBodyHtml(k)}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -1417,11 +1509,16 @@
 
     document.getElementById('backToGalleryBtn').onclick = () => {
       activeDetailId = '';
+      detailActiveChildId = '';
+      detailParentCollapsed = false;
       document.getElementById('detailView').classList.add('hidden');
       document.getElementById('editCard').classList.add('hidden');
       document.getElementById('galleryListView').classList.remove('hidden');
     };
-    document.getElementById('detailEditBtn').onclick = () => { if (activeDetailId) openEdit(activeDetailId); };
+    document.getElementById('detailEditBtn').onclick = () => {
+      const targetId = detailActiveChildId || activeDetailId;
+      if (targetId) openEdit(targetId);
+    };
 
     // --- 編集・追記 ---
     window.openEdit = (recordId) => {
