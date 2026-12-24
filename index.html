@@ -207,7 +207,7 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding: 6px 2px 10px;
       flex: 1;
       min-width: 240px;
       align-items: center;
@@ -225,7 +225,7 @@
       white-space: nowrap;
       cursor: grab;
       flex-shrink: 0;
-      transition: background 0.12s ease, box-shadow 0.12s ease;
+      transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
     }
     .genre-chip:active { cursor: grabbing; }
     .genre-chip.active {
@@ -241,6 +241,7 @@
       box-shadow: inset 0 0 0 2px var(--danger);
       background: #fff3f3;
       color: var(--danger);
+      transform: translateY(-8px);
     }
     .genre-grip { opacity: 0.55; font-size: 11px; }
     .genre-detach-x {
@@ -503,7 +504,7 @@
 
     <section id="browseView" class="hidden">
       <div class="toolbar">
-        <div class="genre-bar" id="genreBar" title="ドラッグで順番入替／重ねて子化／左へ引き抜いて解除"></div>
+        <div class="genre-bar" id="genreBar" title="ドラッグで順番入替／重ねて子化／上へ長くドラッグまたは×で親解除"></div>
         <div class="controls-right">
           <button type="button" class="primary hidden" id="createFromGenreBtn">＋ 新規作成</button>
           <button type="button" class="soft" id="toggleGenreMgrBtn">分類の追加・階層化</button>
@@ -521,7 +522,7 @@
       <div class="genre-manager hidden" id="genreManager">
         <input type="text" id="newCatName" placeholder="新しい分類名（例：米づくり）" />
         <button type="button" class="primary" id="addCatBtn">追加</button>
-        <span class="status">※ 分類チップを別のチップに重ねると子化、左へ引き抜くか「×」で親から解除</span>
+        <span class="status">※ 分類チップを別のチップに重ねると子化、上へ長くドラッグまたは「×」で親から解除</span>
       </div>
 
       <div id="galleryListView">
@@ -645,6 +646,7 @@
     let dragStartX = 0;
     let draggedCatId = '';
     let catDragStartX = 0;
+    let catDragStartY = 0;
 
     let draftPhotos = [];
     let existingEditPhotos = [];
@@ -768,7 +770,45 @@
       } else { btn.disabled = true; hint.textContent = '直前レコード：なし'; }
     }
 
-    // --- 分類バー（ドラッグで順番入替＆重ねて子化＆左へ引き抜いて解除） ---
+    // --- 分類バー（親子のまとまり維持・重ねて子化・上へ長くドラッグで親解除） ---
+    function getOrderedCategories(source = categories) {
+      const roots = source.filter(c => !c.parentId);
+      const ordered = [];
+      const used = new Set();
+
+      roots.forEach(root => {
+        if (used.has(root.id)) return;
+        ordered.push(root);
+        used.add(root.id);
+        source
+          .filter(c => c.parentId === root.id && !used.has(c.id))
+          .forEach(child => {
+            ordered.push(child);
+            used.add(child.id);
+          });
+      });
+
+      source.forEach(c => {
+        if (!used.has(c.id)) {
+          ordered.push(c);
+          used.add(c.id);
+        }
+      });
+      return ordered;
+    }
+    function isCategoryDetachReady(cat, clientY, barRect) {
+      if (!cat || !cat.parentId) return false;
+      const movedUpFar = catDragStartY > 0 && (catDragStartY - clientY) >= 80;
+      const aboveBarFar = clientY > 0 && (barRect.top - clientY) >= 48;
+      return movedUpFar || aboveBarFar;
+    }
+    function canAttachCategoryAsChild(srcCat, targetCat) {
+      if (!srcCat || !targetCat || srcCat.id === targetCat.id) return false;
+      if (targetCat.parentId) return false;
+      const hasKids = categories.some(c => c.parentId === srcCat.id);
+      if (hasKids) return false;
+      return true;
+    }
     function getMatchingCategoryIds(catId) {
       const ids = new Set([catId]);
       categories.forEach(c => { if (c.parentId === catId) ids.add(c.id); });
@@ -801,6 +841,7 @@
       const cat = getCategoryById(catId);
       if (!cat || !cat.parentId) return;
       cat.parentId = '';
+      categories = getOrderedCategories(categories);
       saveCategories();
       populateGenreSelects();
       renderGallery();
@@ -811,6 +852,9 @@
       detachCategoryParent(catId);
     };
     function populateGenreSelects() {
+      categories = getOrderedCategories(categories);
+      saveCategories();
+
       const prevInput = document.getElementById('inputGenre').value;
       const options = categories.map(c => `<option value="${escapeAttr(c.name)}">${escapeHtml(getCategoryLabel(c))}</option>`).join('');
       document.getElementById('inputGenre').innerHTML = options;
@@ -819,6 +863,7 @@
       document.getElementById('editGenre').innerHTML = options;
 
       const bar = document.getElementById('genreBar');
+      bar.title = 'ドラッグで順番入替／重ねて子化／上へ長くドラッグまたは×で親解除';
       let html = `<div class="genre-chip ${activeFilter === '' ? 'active' : ''}" onclick="setGenreFilter('')">すべて</div>`;
       categories.forEach(c => {
         const key = 'cat:' + c.id;
@@ -843,52 +888,75 @@
         chip.addEventListener('dragstart', (e) => {
           draggedCatId = chip.dataset.catId || '';
           catDragStartX = e.clientX || 0;
+          catDragStartY = e.clientY || 0;
           if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedCatId); }
         });
         chip.addEventListener('drag', (e) => {
-          if (!draggedCatId || !e.clientX) return;
+          if (!draggedCatId || !e.clientY) return;
           const cat = getCategoryById(draggedCatId);
           const barRect = bar.getBoundingClientRect();
-          const pulledLeft = (e.clientX < barRect.left + 60) || ((catDragStartX - e.clientX) > 130);
-          chip.classList.toggle('detach-ready', !!(cat && cat.parentId && pulledLeft));
+          chip.classList.toggle('detach-ready', isCategoryDetachReady(cat, e.clientY, barRect));
         });
         chip.addEventListener('dragover', (e) => {
           const targetId = chip.dataset.catId || '';
           if (!draggedCatId || draggedCatId === targetId) return;
-          e.preventDefault(); chip.classList.add('drag-over');
+          e.preventDefault();
+          chip.classList.remove('detach-ready');
+          chip.classList.add('drag-over');
         });
         chip.addEventListener('dragleave', () => chip.classList.remove('drag-over'));
         chip.addEventListener('drop', (e) => {
           const targetId = chip.dataset.catId || '';
           const srcId = draggedCatId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || '';
-          chip.classList.remove('drag-over', 'detach-ready'); draggedCatId = '';
+          chip.classList.remove('drag-over', 'detach-ready');
+          draggedCatId = '';
+          catDragStartY = 0;
           if (!srcId || !targetId || srcId === targetId) return;
-          e.preventDefault(); e.stopPropagation();
+          e.preventDefault();
+          e.stopPropagation();
+
           const srcCat = getCategoryById(srcId);
           const targetCat = getCategoryById(targetId);
           if (!srcCat || !targetCat) return;
-          const hasKids = categories.some(x => x.parentId === srcId);
-          if (!targetCat.parentId && !hasKids) {
+
+          if (canAttachCategoryAsChild(srcCat, targetCat)) {
             srcCat.parentId = targetId;
-            saveCategories(); populateGenreSelects(); renderGallery();
+            categories = getOrderedCategories(categories);
+            saveCategories();
+            populateGenreSelects();
+            renderGallery();
             showToast(`「${srcCat.name}」を「${targetCat.name}」の子分類にしました`);
             return;
           }
-          const fromIdx = categories.findIndex(x => x.id === srcId);
-          const toIdx = categories.findIndex(x => x.id === targetId);
-          if (fromIdx < 0 || toIdx < 0) return;
-          const [moved] = categories.splice(fromIdx, 1);
-          categories.splice(toIdx, 0, moved);
-          saveCategories(); populateGenreSelects();
+
+          const moveUnitIds = (!srcCat.parentId)
+            ? [srcCat.id, ...categories.filter(c => c.parentId === srcCat.id).map(c => c.id)]
+            : [srcCat.id];
+          const unitSet = new Set(moveUnitIds);
+          const remaining = categories.filter(c => !unitSet.has(c.id));
+          const movingUnits = categories.filter(c => unitSet.has(c.id));
+
+          let insertAt = remaining.findIndex(c => c.id === targetId);
+          if (insertAt < 0) insertAt = remaining.length;
+          if (targetCat.parentId && srcCat.parentId !== targetCat.parentId) {
+            while (insertAt < remaining.length && remaining[insertAt].parentId === targetCat.parentId) {
+              insertAt++;
+            }
+          }
+          remaining.splice(insertAt, 0, ...movingUnits);
+          categories = getOrderedCategories(remaining);
+          saveCategories();
+          populateGenreSelects();
         });
         chip.addEventListener('dragend', (e) => {
           const id = draggedCatId || chip.dataset.catId || '';
           const cat = getCategoryById(id);
           const barRect = bar.getBoundingClientRect();
-          const pulledLeft = e.clientX > 0 && ((e.clientX < barRect.left + 60) || ((catDragStartX - e.clientX) > 130));
+          const ready = isCategoryDetachReady(cat, e.clientY || 0, barRect);
           bar.querySelectorAll('.genre-chip').forEach(c => c.classList.remove('drag-over', 'detach-ready'));
           draggedCatId = '';
-          if (cat && cat.parentId && pulledLeft) detachCategoryParent(id);
+          catDragStartY = 0;
+          if (ready) detachCategoryParent(id);
         });
       });
       syncCreateFromGenreButton();
@@ -908,6 +976,7 @@
       if (existing) return existing;
       const created = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name: clean, parentId: parentId || '' };
       categories.push(created);
+      categories = getOrderedCategories(categories);
       saveCategories(); populateGenreSelects();
       return created;
     }
