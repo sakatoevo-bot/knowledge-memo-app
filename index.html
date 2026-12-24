@@ -95,6 +95,7 @@
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
     button.danger { background: #fff5f5; color: var(--danger); border-color: #f0c2c2; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .camera-box {
       margin-top: 10px;
       border-radius: 10px;
@@ -191,7 +192,6 @@
     .sort-group { display: flex; gap: 6px; align-items: center; }
     .sort-group button { font-size: 12px; padding: 6px 10px; white-space: nowrap; }
 
-    /* 1行ギャラリー表 */
     .gallery-table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
@@ -200,7 +200,7 @@
     }
     .gallery-row {
       display: grid;
-      grid-template-columns: 72px 54px 96px minmax(110px, 165px) 1fr auto;
+      grid-template-columns: 72px 50px 96px minmax(110px, 165px) 1fr auto;
       align-items: center;
       gap: 8px;
       padding: 6px 10px;
@@ -218,8 +218,13 @@
     .g-thumbs img { width: 40px; height: 40px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
     .g-more { font-size: 11px; color: var(--muted); font-weight: 700; padding: 0 3px; }
 
-    /* 詳細ビュー */
-    .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .detail-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .detail-subject { font-size: 18px; font-weight: 700; margin-top: 8px; }
     .entry-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
     .entry-block {
@@ -230,7 +235,7 @@
       background: #fafcfb;
     }
     .entry-block.is-append { border-left-color: #4f8a73; }
-    .entry-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    .entry-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .entry-text { white-space: pre-wrap; font-size: 15px; line-height: 1.55; }
     .equal-grid {
       display: grid;
@@ -249,7 +254,6 @@
     }
     .hidden { display: none !important; }
 
-    /* ピンチズーム＋スライド対応ライトボックス */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -294,8 +298,9 @@
       object-fit: contain;
       border-radius: 6px;
       transform-origin: center center;
-      transition: transform 0.12s ease-out;
+      cursor: grab;
     }
+    .lb-slide img.panning { cursor: grabbing; }
     .lb-nav-btn {
       position: absolute;
       top: 50%;
@@ -325,7 +330,7 @@
       z-index: 120;
     }
     @media (max-width: 640px) {
-      .gallery-row { grid-template-columns: 58px 46px 82px 1fr auto; gap: 6px; padding: 6px 8px; }
+      .gallery-row { grid-template-columns: 58px 44px 82px 1fr auto; gap: 6px; padding: 6px 8px; }
       .g-text { display: none; }
       .g-thumbs img { width: 36px; height: 36px; }
     }
@@ -392,7 +397,9 @@
         <div class="row">
           <button type="button" class="primary" id="aiFormatBtn">✨ AIで整形・ジャンル判定</button>
           <button type="button" id="directSaveBtn">そのまま新規保存</button>
+          <button type="button" class="soft" id="appendLastSaveBtn" disabled>直前に追記保存</button>
         </div>
+        <div class="status" id="lastRecordHint" style="margin-top:6px;">直前レコード：なし</div>
       </div>
 
       <div class="card hidden" id="aiReviewCard">
@@ -430,8 +437,8 @@
 
       <div id="detailView" class="hidden">
         <div class="detail-top">
-          <button type="button" id="backToGalleryBtn">← 一覧表へ戻る</button>
           <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
+          <button type="button" id="backToGalleryBtn">← 一覧表へ戻る</button>
         </div>
         <div class="card" id="detailCard"></div>
       </div>
@@ -478,10 +485,6 @@
         <div class="thumbs" id="editThumbs"></div>
 
         <div class="row">
-          <button type="button" class="soft" id="aiAppendLightBtn">✨ 追記分だけライト整形</button>
-          <button type="button" class="soft" id="aiRewriteAllBtn">🪄 全体を再整形</button>
-        </div>
-        <div class="row">
           <button type="button" class="primary" id="saveEditBtn">上書き保存</button>
           <button type="button" id="closeEditBtn">キャンセル</button>
         </div>
@@ -493,7 +496,7 @@
     <div class="lightbox-top">
       <span id="lbCounter">1 / 1</span>
       <div style="display:flex;gap:8px;align-items:center;">
-        <span class="status" style="color:#d0dbd5;">2本指で拡大縮小 / ダブルタップでリセット</span>
+        <button type="button" id="lbResetZoom" style="padding:5px 10px;font-size:12px;">リセット</button>
         <button type="button" id="lbClose">✕ 閉じる</button>
       </div>
     </div>
@@ -517,12 +520,14 @@
       '農業系のやること', 'やること', '買うもの', '農業資材・設備メモ',
       '料理', 'デジタル教訓', 'その他・未分類'
     ];
+    const IMPORTANCE_STORAGE_KEY = 'km_importance_overrides_v1';
 
     let genres = [...DEFAULT_GENRES];
     let recordsCache = [];
     let activeGenre = '';
-    let sortMode = 'importance'; // 'importance' | 'date'
+    let sortMode = 'importance';
     let activeDetailId = '';
+    let lastSavedRecord = null;
     let draftPhotos = [];
     let existingEditPhotos = [];
     let editPhotos = [];
@@ -533,7 +538,7 @@
     let editCameraOn = false;
     let shutterLock = false;
 
-    // ライトボックス（スライド＋2本指ピンチズーム）
+    // ライトボックス（スライド＋ピンチズーム＋ドラッグパン）
     let lbPhotos = [];
     let lbIndex = 0;
     let lbStartX = 0;
@@ -542,12 +547,27 @@
     let pinchStartDist = 0;
     let pinchStartScale = 1;
     let currentScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let panStartX = 0;
+    let panStartY = 0;
+    let isPanning = false;
     let lastTapTime = 0;
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     let micEnabled = false;
     let activeVoiceTarget = 'rawText';
+
+    function loadImportanceOverrides() {
+      try { return JSON.parse(localStorage.getItem(IMPORTANCE_STORAGE_KEY) || '{}'); } catch (_) { return {}; }
+    }
+    function saveImportanceOverride(recordId, val) {
+      if (!recordId) return;
+      const map = loadImportanceOverrides();
+      map[recordId] = val;
+      try { localStorage.setItem(IMPORTANCE_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -578,6 +598,10 @@
     }
 
     function getImportance(r) {
+      const overrides = loadImportanceOverrides();
+      if (r && r.record_id && overrides[r.record_id] !== undefined) {
+        return parseInt(overrides[r.record_id], 10) || 3;
+      }
       const n = parseInt(r && r.importance, 10);
       return (!isNaN(n) && n >= 1 && n <= 10) ? n : 3;
     }
@@ -596,6 +620,18 @@
       if (!clean) return '（無題）';
       const first = clean.split(/[。！？\n]/)[0].trim();
       return first.length > 24 ? first.slice(0, 24) + '…' : first;
+    }
+
+    function updateLastRecordUi() {
+      const btn = document.getElementById('appendLastSaveBtn');
+      const hint = document.getElementById('lastRecordHint');
+      if (lastSavedRecord && lastSavedRecord.record_id) {
+        btn.disabled = false;
+        hint.textContent = `直前レコード：${deriveSubject(lastSavedRecord)}（★${getImportance(lastSavedRecord)}）`;
+      } else {
+        btn.disabled = true;
+        hint.textContent = '直前レコード：なし';
+      }
     }
 
     function populateGenreSelects() {
@@ -672,7 +708,7 @@
       box.classList.add('flash');
       setTimeout(() => box.classList.remove('flash'), 140);
     }
-    function captureFromVideo(videoEl, maxCount, targetList, containerId, label, boxId) {
+    function captureFromVideo(videoEl, maxCount, targetList, containerId, boxId) {
       if (shutterLock || targetList.length >= maxCount || !videoEl || !videoEl.srcObject) return false;
       shutterLock = true;
       setTimeout(() => { shutterLock = false; }, 300);
@@ -694,11 +730,11 @@
     function captureFromCamera() {
       const isEdit = !document.getElementById('editCard').classList.contains('hidden');
       if (isEdit && editCameraOn) {
-        captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox');
+        captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox');
         return;
       }
       if (!cameraOn || !cameraStream) { startCamera(); return; }
-      captureFromVideo(document.getElementById('cameraVideo'), 3, draftPhotos, 'draftThumbs', 'draft', 'cameraBox');
+      captureFromVideo(document.getElementById('cameraVideo'), 3, draftPhotos, 'draftThumbs', 'cameraBox');
     }
     document.getElementById('toggleCameraBtn').onclick = () => (cameraOn ? stopCamera() : startCamera());
     document.getElementById('shutterBtn').onclick = captureFromCamera;
@@ -727,9 +763,9 @@
     }
     function boxHide(id) { document.getElementById(id).classList.add('hidden'); }
     document.getElementById('editCamBtn').onclick = () =>
-      (editCameraOn ? captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox') : startEditCamera());
+      (editCameraOn ? captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox') : startEditCamera());
     document.getElementById('editShutterBtn').onclick = () =>
-      captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox');
+      captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox');
     document.getElementById('editCloseCameraBtn').onclick = () => stopEditCamera(true);
 
     // --- 音声認識＋音声シャッター ---
@@ -777,7 +813,7 @@
     document.getElementById('rawText').onfocus = () => { activeVoiceTarget = 'rawText'; };
     document.getElementById('editAppendRaw').onfocus = () => { activeVoiceTarget = 'editAppendRaw'; };
 
-    // --- 画像圧縮・サムネイル（削除＆入れ替え対応） ---
+    // --- 画像圧縮・サムネイル ---
     function blobToCompressedDataUrl(blob) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -815,12 +851,8 @@
         `;
         card.querySelector('img').onclick = () => openLightbox(list.map(x => ({ image_url: x.dataUrl, caption: '' })), i);
         card.querySelector('.thumb-del').onclick = () => { list.splice(i, 1); renderNewThumbs(containerId, list); };
-        card.querySelector('.move-l').onclick = () => {
-          if (i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; renderNewThumbs(containerId, list); }
-        };
-        card.querySelector('.move-r').onclick = () => {
-          if (i < list.length - 1) { [list[i], list[i + 1]] = [list[i + 1], list[i]]; renderNewThumbs(containerId, list); }
-        };
+        card.querySelector('.move-l').onclick = () => { if (i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; renderNewThumbs(containerId, list); } };
+        card.querySelector('.move-r').onclick = () => { if (i < list.length - 1) { [list[i], list[i + 1]] = [list[i + 1], list[i]]; renderNewThumbs(containerId, list); } };
         el.appendChild(card);
       });
     }
@@ -828,10 +860,7 @@
     function renderExistingEditThumbs() {
       const el = document.getElementById('existingPhotoThumbs');
       el.innerHTML = '';
-      if (!existingEditPhotos.length) {
-        el.innerHTML = '<span class="status">既存写真はありません</span>';
-        return;
-      }
+      if (!existingEditPhotos.length) { el.innerHTML = '<span class="status">既存写真はありません</span>'; return; }
       existingEditPhotos.forEach((p, i) => {
         const card = document.createElement('div');
         card.className = 'thumb-card';
@@ -847,12 +876,8 @@
         `;
         card.querySelector('img').onclick = () => openLightbox(existingEditPhotos, i);
         card.querySelector('.thumb-del').onclick = () => { existingEditPhotos.splice(i, 1); renderExistingEditThumbs(); };
-        card.querySelector('.move-l').onclick = () => {
-          if (i > 0) { [existingEditPhotos[i - 1], existingEditPhotos[i]] = [existingEditPhotos[i], existingEditPhotos[i - 1]]; renderExistingEditThumbs(); }
-        };
-        card.querySelector('.move-r').onclick = () => {
-          if (i < existingEditPhotos.length - 1) { [existingEditPhotos[i], existingEditPhotos[i + 1]] = [existingEditPhotos[i + 1], existingEditPhotos[i]]; renderExistingEditThumbs(); }
-        };
+        card.querySelector('.move-l').onclick = () => { if (i > 0) { [existingEditPhotos[i - 1], existingEditPhotos[i]] = [existingEditPhotos[i], existingEditPhotos[i - 1]]; renderExistingEditThumbs(); } };
+        card.querySelector('.move-r').onclick = () => { if (i < existingEditPhotos.length - 1) { [existingEditPhotos[i], existingEditPhotos[i + 1]] = [existingEditPhotos[i + 1], existingEditPhotos[i]]; renderExistingEditThumbs(); } };
         el.appendChild(card);
       });
     }
@@ -920,7 +945,14 @@
     document.getElementById('recordType').onchange = (e) =>
       document.getElementById('videoFields').classList.toggle('hidden', e.target.value !== 'video_lesson');
 
-    // --- 保存 ---
+    // --- 保存（新規／直前に追記） ---
+    function clearInputDraft() {
+      draftPhotos = [];
+      renderNewThumbs('draftThumbs', draftPhotos);
+      ['inputSubject', 'rawText', 'sourceUrl', 'sourceTitle', 'aiText', 'aiSummary'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('aiReviewCard').classList.add('hidden');
+    }
+
     async function saveNewRecord(useAiFields) {
       const recordType = document.getElementById('recordType').value;
       const rawText = document.getElementById('rawText').value.trim();
@@ -929,7 +961,7 @@
         || deriveSubject({ text: bodyText });
       const importance = parseInt(document.getElementById(useAiFields ? 'aiImportance' : 'inputImportance').value, 10) || 3;
 
-      await callGas({
+      const res = await callGas({
         action: 'create',
         record_type: recordType,
         genre: useAiFields ? document.getElementById('aiGenre').value : 'その他・未分類',
@@ -941,19 +973,53 @@
         source_title: document.getElementById('sourceTitle').value.trim(),
         photos: draftPhotos
       });
-      draftPhotos = [];
-      renderNewThumbs('draftThumbs', draftPhotos);
-      ['inputSubject', 'rawText', 'sourceUrl', 'sourceTitle', 'aiText', 'aiSummary'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('aiReviewCard').classList.add('hidden');
-      showToast('保存しました');
+      const createdId = res.record_id || (res.record && res.record.record_id) || '';
+      lastSavedRecord = {
+        record_id: createdId,
+        genre: useAiFields ? document.getElementById('aiGenre').value : 'その他・未分類',
+        importance,
+        summary_short: subject,
+        text: bodyText,
+        created_at: new Date().toISOString()
+      };
+      if (createdId) saveImportanceOverride(createdId, importance);
+      updateLastRecordUi();
+      clearInputDraft();
+      showToast('新規保存しました');
     }
+
+    async function appendToLastRecord() {
+      if (!lastSavedRecord || !lastSavedRecord.record_id) return;
+      const appendRaw = document.getElementById('rawText').value.trim();
+      const importance = parseInt(document.getElementById('inputImportance').value, 10) || getImportance(lastSavedRecord);
+      const stamp = formatShortDate(new Date().toISOString());
+      const baseText = lastSavedRecord.text || '';
+      const finalText = (appendRaw || draftPhotos.length > 0)
+        ? `${baseText.trim()}${baseText.trim() ? '\n\n' : ''}[追記 ${stamp} | 写真:${draftPhotos.length}枚]\n${appendRaw}`
+        : baseText;
+
+      await callGas({
+        action: 'update',
+        record_id: lastSavedRecord.record_id,
+        genre: lastSavedRecord.genre || 'その他・未分類',
+        importance,
+        summary_short: document.getElementById('inputSubject').value.trim() || deriveSubject({ summary_short: lastSavedRecord.summary_short, text: finalText }),
+        text: finalText,
+        append_raw_text: appendRaw,
+        photos: draftPhotos
+      });
+      saveImportanceOverride(lastSavedRecord.record_id, importance);
+      lastSavedRecord.text = finalText;
+      lastSavedRecord.importance = importance;
+      updateLastRecordUi();
+      clearInputDraft();
+      showToast('直前レコードに追記保存しました');
+    }
+
     document.getElementById('directSaveBtn').onclick = () => saveNewRecord(false).catch(e => showToast(e.message));
     document.getElementById('saveNewBtn').onclick = () => saveNewRecord(true).catch(e => showToast(e.message));
-    document.getElementById('clearDraftBtn').onclick = () => {
-      draftPhotos = [];
-      renderNewThumbs('draftThumbs', draftPhotos);
-      ['inputSubject', 'rawText', 'sourceUrl', 'sourceTitle'].forEach(id => { document.getElementById(id).value = ''; });
-    };
+    document.getElementById('appendLastSaveBtn').onclick = () => appendToLastRecord().catch(e => showToast(e.message));
+    document.getElementById('clearDraftBtn').onclick = clearInputDraft;
 
     document.getElementById('aiFormatBtn').onclick = async () => {
       try {
@@ -974,12 +1040,19 @@
       } catch (err) { showToast(err.message); }
     };
 
-    // --- 一覧（確実な分類フィルタ＋重要度/日付ソート） ---
+    // --- 一覧 ---
     async function loadRecords() {
       try {
         const data = await callGas({ action: 'list', genre: '' });
         if (Array.isArray(data.genres) && data.genres.length) genres = data.genres;
-        recordsCache = data.records || [];
+        const overrides = loadImportanceOverrides();
+        recordsCache = (data.records || []).map(r => (
+          overrides[r.record_id] !== undefined ? { ...r, importance: overrides[r.record_id] } : r
+        ));
+        if (!lastSavedRecord && recordsCache.length) {
+          lastSavedRecord = recordsCache[0];
+          updateLastRecordUi();
+        }
         populateGenreSelects();
         renderGallery();
         if (activeDetailId) openDetail(activeDetailId, false);
@@ -1002,10 +1075,7 @@
     function renderGallery() {
       const el = document.getElementById('recordsGallery');
       const list = getFilteredSortedRecords();
-      if (!list.length) {
-        el.innerHTML = '<div class="card" style="margin:0;border:0;">該当する記録がありません。</div>';
-        return;
-      }
+      if (!list.length) { el.innerHTML = '<div class="card" style="margin:0;border:0;">該当する記録がありません。</div>'; return; }
       el.innerHTML = list.map((r) => {
         const photos = r.photos || [];
         const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
@@ -1024,8 +1094,8 @@
       }).join('');
     }
 
-    // --- 詳細表示（塊表示） ---
-    function parseBlocks(text) {
+    // --- 詳細表示（日時のみ・/10なし） ---
+    function parseBlocks(text, fallbackDate) {
       const raw = String(text || '').trim();
       const markerRe = /\[追記\s+([^\]]+?)(?:\s*\|\s*写真:(\d+)枚)?\]/g;
       const matches = [];
@@ -1033,19 +1103,20 @@
       while ((m = markerRe.exec(raw)) !== null) {
         matches.push({ index: m.index, full: m[0], stamp: m[1].trim(), photoCount: m[2] ? parseInt(m[2], 10) : null });
       }
-      if (!matches.length) return [{ label: '本文', body: raw, isAppend: false, photoCount: null }];
-      const blocks = [{ label: '本文', body: raw.slice(0, matches[0].index).trim(), isAppend: false, photoCount: null }];
+      const baseStamp = formatShortDate(fallbackDate);
+      if (!matches.length) return [{ label: baseStamp, body: raw, isAppend: false, photoCount: null }];
+      const blocks = [{ label: baseStamp, body: raw.slice(0, matches[0].index).trim(), isAppend: false, photoCount: null }];
       for (let i = 0; i < matches.length; i++) {
         const start = matches[i].index + matches[i].full.length;
         const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
-        blocks.push({ label: `追記 (${matches[i].stamp})`, body: raw.slice(start, end).trim(), isAppend: true, photoCount: matches[i].photoCount });
+        blocks.push({ label: matches[i].stamp, body: raw.slice(start, end).trim(), isAppend: true, photoCount: matches[i].photoCount });
       }
       return blocks;
     }
 
     function buildChunkedBlocks(record) {
       const photos = (record.photos || []).slice();
-      const blocks = parseBlocks(record.text || '');
+      const blocks = parseBlocks(record.text || '', record.created_at || record.updated_at);
       if (blocks.length === 1) return [{ ...blocks[0], photos }];
       const result = blocks.map(b => ({ ...b, photos: [] }));
       let remaining = photos.slice();
@@ -1071,7 +1142,7 @@
       const blocks = buildChunkedBlocks(r);
       const blocksHtml = blocks.map(b => `
         <div class="entry-block ${b.isAppend ? 'is-append' : ''}">
-          <div class="entry-meta">${escapeHtml(b.label)}</div>
+          ${b.label ? `<div class="entry-meta">${escapeHtml(b.label)}</div>` : ''}
           ${b.body ? `<div class="entry-text">${escapeHtml(b.body)}</div>` : ''}
           ${b.photos.length ? `<div class="equal-grid">${b.photos.map(p => {
             const idx = allPhotos.indexOf(p);
@@ -1084,7 +1155,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div style="display:flex;gap:6px;align-items:center;">
             <span class="pill">${escapeHtml(r.genre)}</span>
-            <span class="imp-badge">重要度 ${getImportance(r)} / 10</span>
+            <span class="imp-badge">★${getImportance(r)}</span>
           </div>
           <span class="status">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</span>
         </div>
@@ -1102,7 +1173,7 @@
     };
     document.getElementById('detailEditBtn').onclick = () => { if (activeDetailId) openEdit(activeDetailId); };
 
-    // --- 編集・追記（前文編集・既存写真削除/入替・追記保存） ---
+    // --- 編集・追記 ---
     window.openEdit = (recordId) => {
       const r = recordsCache.find(x => x.record_id === recordId);
       if (!r) return;
@@ -1145,6 +1216,13 @@
           keep_photos: existingEditPhotos,
           photos: editPhotos
         });
+        saveImportanceOverride(recordId, importance);
+        if (lastSavedRecord && lastSavedRecord.record_id === recordId) {
+          lastSavedRecord.importance = importance;
+          lastSavedRecord.text = finalText;
+          lastSavedRecord.summary_short = subject;
+          updateLastRecordUi();
+        }
         stopEditCamera(true);
         boxHide('editCard');
         showToast('上書き保存しました');
@@ -1153,7 +1231,7 @@
       } catch (err) { showToast(err.message); }
     };
 
-    // --- ライトボックス（スライド＋2本指ピンチズーム） ---
+    // --- ライトボックス（スライド＋ピンチズーム＋ドラッグパン） ---
     window.openLightboxByRecord = (recordId, idx) => {
       const r = recordsCache.find(x => x.record_id === recordId);
       if (r && r.photos && r.photos.length) openLightbox(r.photos, idx);
@@ -1164,13 +1242,19 @@
       const track = document.getElementById('lbTrack');
       track.innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" alt="" /></div>`).join('');
       document.getElementById('lightbox').classList.remove('hidden');
-      resetZoom();
       updateLightboxSlide(false);
+    }
+    function applyImageTransform() {
+      const activeImg = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
+      if (!activeImg) return;
+      activeImg.style.transform = `translate(${panX}px, ${panY}px) scale(${currentScale.toFixed(2)})`;
     }
     function resetZoom() {
       currentScale = 1;
       pinchStartScale = 1;
-      document.querySelectorAll('#lbTrack img').forEach(img => { img.style.transform = 'scale(1)'; });
+      panX = 0;
+      panY = 0;
+      document.querySelectorAll('#lbTrack img').forEach(img => { img.style.transform = 'translate(0px, 0px) scale(1)'; });
     }
     function updateLightboxSlide(animate = true) {
       resetZoom();
@@ -1182,39 +1266,51 @@
       document.getElementById('lbPrev').classList.toggle('hidden', lbIndex <= 0);
       document.getElementById('lbNext').classList.toggle('hidden', lbIndex >= lbPhotos.length - 1);
     }
+    document.getElementById('lbResetZoom').onclick = resetZoom;
     document.getElementById('lbClose').onclick = () => boxHide('lightbox');
     document.getElementById('lbPrev').onclick = () => { if (lbIndex > 0) { lbIndex--; updateLightboxSlide(true); } };
     document.getElementById('lbNext').onclick = () => { if (lbIndex < lbPhotos.length - 1) { lbIndex++; updateLightboxSlide(true); } };
 
     const lbViewport = document.getElementById('lbViewport');
     function getTouchDist(touches) {
-      const dx = touches[0].clientX - touches[1].clientX;
-      const dy = touches[0].clientY - touches[1].clientY;
-      return Math.hypot(dx, dy);
+      return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
     }
     lbViewport.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
         lbDragging = false;
+        isPanning = false;
         pinchStartDist = getTouchDist(e.touches);
         pinchStartScale = currentScale;
         return;
       }
       const now = Date.now();
-      if (now - lastTapTime < 280) { resetZoom(); }
+      if (now - lastTapTime < 280) { resetZoom(); lastTapTime = 0; return; }
       lastTapTime = now;
-      if (currentScale > 1 || lbPhotos.length <= 1) return;
+      const t = e.touches[0];
+      if (currentScale > 1) {
+        isPanning = true;
+        panStartX = t.clientX - panX;
+        panStartY = t.clientY - panY;
+        return;
+      }
+      if (lbPhotos.length <= 1) return;
       lbDragging = true;
-      lbStartX = e.touches[0].clientX;
+      lbStartX = t.clientX;
       lbDeltaX = 0;
       document.getElementById('lbTrack').classList.add('dragging');
     }, { passive: true });
 
     lbViewport.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2 && pinchStartDist > 0) {
-        const nextScale = Math.max(1, Math.min(4, pinchStartScale * (getTouchDist(e.touches) / pinchStartDist)));
-        currentScale = nextScale;
-        const activeImg = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
-        if (activeImg) activeImg.style.transform = `scale(${currentScale.toFixed(2)})`;
+        currentScale = Math.max(1, Math.min(4, pinchStartScale * (getTouchDist(e.touches) / pinchStartDist)));
+        applyImageTransform();
+        return;
+      }
+      if (isPanning && currentScale > 1) {
+        const t = e.touches[0];
+        panX = t.clientX - panStartX;
+        panY = t.clientY - panStartY;
+        applyImageTransform();
         return;
       }
       if (!lbDragging) return;
@@ -1225,12 +1321,35 @@
 
     lbViewport.addEventListener('touchend', (e) => {
       if (e.touches.length < 2) pinchStartDist = 0;
+      if (isPanning) { isPanning = false; return; }
       if (!lbDragging) return;
       lbDragging = false;
       if (lbDeltaX < -55 && lbIndex < lbPhotos.length - 1) lbIndex++;
       else if (lbDeltaX > 55 && lbIndex > 0) lbIndex--;
       updateLightboxSlide(true);
     }, { passive: true });
+
+    // PCマウスでのドラッグパン（拡大時）
+    lbViewport.addEventListener('mousedown', (e) => {
+      if (currentScale <= 1 || e.button !== 0) return;
+      isPanning = true;
+      panStartX = e.clientX - panX;
+      panStartY = e.clientY - panY;
+      const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
+      if (img) img.classList.add('panning');
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      panX = e.clientX - panStartX;
+      panY = e.clientY - panStartY;
+      applyImageTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!isPanning) return;
+      isPanning = false;
+      const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
+      if (img) img.classList.remove('panning');
+    });
 
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -1241,6 +1360,7 @@
 
     initImportanceSelects();
     populateGenreSelects();
+    updateLastRecordUi();
     initSpeech();
     startCamera();
   </script>
