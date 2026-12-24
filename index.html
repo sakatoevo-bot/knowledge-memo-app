@@ -29,11 +29,15 @@
       z-index: 20;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 18px;
+    }
+    .header-inner {
+      max-width: 1520px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
     }
     header h1 { font-size: 16px; margin: 0; }
     .status { font-size: 12px; color: var(--muted); }
@@ -62,12 +66,12 @@
       color: var(--accent);
       background: var(--accent-soft);
     }
-    main { max-width: 860px; margin: 0 auto; padding: 12px; }
+    main { width: min(1520px, 96vw); margin: 0 auto; padding: 14px 0; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 12px;
     }
     label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
@@ -85,7 +89,7 @@
     button {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       font-size: 14px;
       font-weight: 600;
       background: #fff;
@@ -105,7 +109,7 @@
       transition: filter 0.12s ease;
     }
     .camera-box.flash { filter: brightness(1.65); }
-    .camera-box video { width: 100%; max-height: 280px; display: block; object-fit: cover; }
+    .camera-box video { width: 100%; max-height: 320px; display: block; object-fit: cover; }
     .camera-bar {
       display: flex;
       justify-content: space-between;
@@ -146,12 +150,7 @@
       color: #fff;
       border: 0;
     }
-    .thumb-order {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      margin-top: 4px;
-    }
+    .thumb-order { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
     .thumb-order button { padding: 3px 0; font-size: 12px; }
     .pill {
       display: inline-block;
@@ -172,10 +171,11 @@
       border-radius: 999px;
       padding: 2px 7px;
       white-space: nowrap;
+      text-align: center;
     }
     .toolbar {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -187,11 +187,20 @@
       overflow-x: auto;
       padding-bottom: 6px;
       flex: 1;
+      min-width: 240px;
     }
     .genre-bar button { white-space: nowrap; font-size: 13px; padding: 7px 12px; }
-    .sort-group { display: flex; gap: 6px; align-items: center; }
-    .sort-group button { font-size: 12px; padding: 6px 10px; white-space: nowrap; }
+    .controls-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .seg-group button { border: 0; border-radius: 0; font-size: 12px; padding: 7px 11px; white-space: nowrap; }
 
+    /* 1行ギャラリー表 */
     .gallery-table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
@@ -200,32 +209,50 @@
     }
     .gallery-row {
       display: grid;
-      grid-template-columns: 72px 50px 96px minmax(110px, 165px) 1fr auto;
+      grid-template-columns: 24px 78px 52px 116px minmax(180px, 300px) 1fr auto;
       align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
+      gap: 10px;
+      padding: 6px 12px;
       height: 56px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
+      transition: background 0.12s ease, box-shadow 0.12s ease;
     }
     .gallery-row:last-child { border-bottom: 0; }
     .gallery-row:hover { background: #f3f8f5; }
+    .gallery-row.is-child {
+      background: #fafcfb;
+      padding-left: 34px;
+    }
+    .gallery-row.drag-over {
+      background: #e6f2ec;
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    .drag-handle {
+      color: var(--muted);
+      font-size: 14px;
+      cursor: grab;
+      user-select: none;
+      text-align: center;
+    }
+    .child-mark { color: var(--accent); font-weight: 700; margin-right: 4px; }
+    .toggle-children-btn {
+      padding: 1px 6px;
+      font-size: 11px;
+      margin-left: 6px;
+      border-radius: 6px;
+    }
     .g-date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .g-genre { overflow: hidden; text-overflow: ellipsis; }
-    .g-subject { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .g-subject { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .g-text { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .g-thumbs { display: flex; gap: 3px; align-items: center; }
-    .g-thumbs img { width: 40px; height: 40px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
+    .g-thumbs { display: flex; gap: 4px; align-items: center; }
+    .g-thumbs img { width: 42px; height: 42px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
     .g-more { font-size: 11px; color: var(--muted); font-weight: 700; padding: 0 3px; }
 
-    .detail-top {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .detail-subject { font-size: 18px; font-weight: 700; margin-top: 8px; }
+    /* 詳細ビュー */
+    .detail-top { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .detail-subject { font-size: 19px; font-weight: 700; margin-top: 8px; }
     .entry-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
     .entry-block {
       border: 1px solid var(--border);
@@ -239,8 +266,8 @@
     .entry-text { white-space: pre-wrap; font-size: 15px; line-height: 1.55; }
     .equal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
       margin-top: 10px;
     }
     .equal-grid img {
@@ -252,8 +279,18 @@
       cursor: pointer;
       display: block;
     }
+    .children-panel { margin-top: 14px; }
+    .child-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
     .hidden { display: none !important; }
 
+    /* ライトボックス */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -294,7 +331,7 @@
     }
     .lb-slide img {
       max-width: 100%;
-      max-height: 78vh;
+      max-height: 82vh;
       object-fit: contain;
       border-radius: 6px;
       transform-origin: center center;
@@ -309,13 +346,13 @@
       color: #fff;
       border: 0;
       border-radius: 999px;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       font-size: 20px;
       z-index: 3;
     }
-    .lb-prev { left: 8px; }
-    .lb-next { right: 8px; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
     .lightbox-caption { font-size: 13px; text-align: center; color: #e5ece8; min-height: 24px; }
     .toast {
       position: fixed;
@@ -329,20 +366,23 @@
       font-size: 13px;
       z-index: 120;
     }
-    @media (max-width: 640px) {
-      .gallery-row { grid-template-columns: 58px 44px 82px 1fr auto; gap: 6px; padding: 6px 8px; }
-      .g-text { display: none; }
+    @media (max-width: 760px) {
+      main { width: 100%; padding: 10px; }
+      .gallery-row { grid-template-columns: 20px 58px 44px 1fr auto; gap: 6px; padding: 6px 8px; }
+      .g-genre, .g-text { display: none; }
       .g-thumbs img { width: 36px; height: 36px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>現場・日常ナレッジベース</h1>
-      <div class="status" id="micStatus">音声待機中...</div>
+    <div class="header-inner">
+      <div>
+        <h1>現場・日常ナレッジベース</h1>
+        <div class="status" id="micStatus">音声待機中...</div>
+      </div>
+      <button class="soft" id="toggleMicBtn" type="button">録音 切替</button>
     </div>
-    <button class="soft" id="toggleMicBtn" type="button">録音 切替</button>
   </header>
 
   <div class="toast hidden" id="toast"></div>
@@ -425,9 +465,15 @@
     <section id="browseView" class="hidden">
       <div class="toolbar">
         <div class="genre-bar" id="genreBar"></div>
-        <div class="sort-group">
-          <button type="button" class="primary" id="sortImportanceBtn">重要度順</button>
-          <button type="button" id="sortDateBtn">新しい順</button>
+        <div class="controls-right">
+          <div class="seg-group">
+            <button type="button" class="primary" id="modeTreeBtn">親子モード</button>
+            <button type="button" id="modeFlatBtn">並列モード</button>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="primary" id="sortImportanceBtn">重要度順</button>
+            <button type="button" id="sortDateBtn">新しい順</button>
+          </div>
         </div>
       </div>
 
@@ -437,10 +483,12 @@
 
       <div id="detailView" class="hidden">
         <div class="detail-top">
+          <button type="button" class="danger hidden" id="detachParentBtn">親から切り離す</button>
           <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
           <button type="button" id="backToGalleryBtn">← 一覧表へ戻る</button>
         </div>
         <div class="card" id="detailCard"></div>
+        <div class="children-panel hidden" id="detailChildrenPanel"></div>
       </div>
 
       <div class="card hidden" id="editCard">
@@ -521,13 +569,18 @@
       '料理', 'デジタル教訓', 'その他・未分類'
     ];
     const IMPORTANCE_STORAGE_KEY = 'km_importance_overrides_v1';
+    const PARENT_STORAGE_KEY = 'km_parent_links_v1';
 
     let genres = [...DEFAULT_GENRES];
     let recordsCache = [];
     let activeGenre = '';
-    let sortMode = 'importance';
+    let sortMode = 'importance'; // 'importance' | 'date'
+    let viewMode = 'tree'; // 'tree' | 'flat'
+    let collapsedParents = new Set();
     let activeDetailId = '';
     let lastSavedRecord = null;
+    let draggedRecordId = '';
+
     let draftPhotos = [];
     let existingEditPhotos = [];
     let editPhotos = [];
@@ -538,7 +591,6 @@
     let editCameraOn = false;
     let shutterLock = false;
 
-    // ライトボックス（スライド＋ピンチズーム＋ドラッグパン）
     let lbPhotos = [];
     let lbIndex = 0;
     let lbStartX = 0;
@@ -559,14 +611,31 @@
     let micEnabled = false;
     let activeVoiceTarget = 'rawText';
 
-    function loadImportanceOverrides() {
-      try { return JSON.parse(localStorage.getItem(IMPORTANCE_STORAGE_KEY) || '{}'); } catch (_) { return {}; }
+    function readJsonMap(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) { return {}; }
+    }
+    function writeJsonMap(key, map) {
+      try { localStorage.setItem(key, JSON.stringify(map)); } catch (_) {}
     }
     function saveImportanceOverride(recordId, val) {
       if (!recordId) return;
-      const map = loadImportanceOverrides();
+      const map = readJsonMap(IMPORTANCE_STORAGE_KEY);
       map[recordId] = val;
-      try { localStorage.setItem(IMPORTANCE_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+      writeJsonMap(IMPORTANCE_STORAGE_KEY, map);
+    }
+    function saveParentLink(childId, parentId) {
+      if (!childId) return;
+      const map = readJsonMap(PARENT_STORAGE_KEY);
+      if (parentId) map[childId] = parentId;
+      else delete map[childId];
+      writeJsonMap(PARENT_STORAGE_KEY, map);
+    }
+    function getParentId(r) {
+      const map = readJsonMap(PARENT_STORAGE_KEY);
+      if (r && r.record_id && Object.prototype.hasOwnProperty.call(map, r.record_id)) {
+        return String(map[r.record_id] || '').trim();
+      }
+      return String((r && r.parent_record_id) || '').trim();
     }
 
     function showToast(msg) {
@@ -598,7 +667,7 @@
     }
 
     function getImportance(r) {
-      const overrides = loadImportanceOverrides();
+      const overrides = readJsonMap(IMPORTANCE_STORAGE_KEY);
       if (r && r.record_id && overrides[r.record_id] !== undefined) {
         return parseInt(overrides[r.record_id], 10) || 3;
       }
@@ -619,7 +688,7 @@
       const clean = String((record && record.text) || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!clean) return '（無題）';
       const first = clean.split(/[。！？\n]/)[0].trim();
-      return first.length > 24 ? first.slice(0, 24) + '…' : first;
+      return first.length > 28 ? first.slice(0, 28) + '…' : first;
     }
 
     function updateLastRecordUi() {
@@ -657,18 +726,16 @@
       });
     }
 
-    document.getElementById('sortImportanceBtn').onclick = () => {
-      sortMode = 'importance';
-      document.getElementById('sortImportanceBtn').classList.add('primary');
-      document.getElementById('sortDateBtn').classList.remove('primary');
-      renderGallery();
-    };
-    document.getElementById('sortDateBtn').onclick = () => {
-      sortMode = 'date';
-      document.getElementById('sortDateBtn').classList.add('primary');
-      document.getElementById('sortImportanceBtn').classList.remove('primary');
-      renderGallery();
-    };
+    function syncControlButtons() {
+      document.getElementById('modeTreeBtn').classList.toggle('primary', viewMode === 'tree');
+      document.getElementById('modeFlatBtn').classList.toggle('primary', viewMode === 'flat');
+      document.getElementById('sortImportanceBtn').classList.toggle('primary', sortMode === 'importance');
+      document.getElementById('sortDateBtn').classList.toggle('primary', sortMode === 'date');
+    }
+    document.getElementById('modeTreeBtn').onclick = () => { viewMode = 'tree'; syncControlButtons(); renderGallery(); };
+    document.getElementById('modeFlatBtn').onclick = () => { viewMode = 'flat'; syncControlButtons(); renderGallery(); };
+    document.getElementById('sortImportanceBtn').onclick = () => { sortMode = 'importance'; syncControlButtons(); renderGallery(); };
+    document.getElementById('sortDateBtn').onclick = () => { sortMode = 'date'; syncControlButtons(); renderGallery(); };
 
     // --- カメラ＆シャッター ---
     async function startCamera() {
@@ -930,7 +997,6 @@
       if (added) { renderNewThumbs(cid, list); showToast(`${added}枚貼り付けました`); }
     });
 
-    // --- タブ切替 ---
     function switchTab(tab) {
       const isInput = tab === 'input';
       document.getElementById('inputView').classList.toggle('hidden', !isInput);
@@ -945,7 +1011,7 @@
     document.getElementById('recordType').onchange = (e) =>
       document.getElementById('videoFields').classList.toggle('hidden', e.target.value !== 'video_lesson');
 
-    // --- 保存（新規／直前に追記） ---
+    // --- 保存 ---
     function clearInputDraft() {
       draftPhotos = [];
       renderNewThumbs('draftThumbs', draftPhotos);
@@ -1040,15 +1106,18 @@
       } catch (err) { showToast(err.message); }
     };
 
-    // --- 一覧 ---
+    // --- 一覧（親子モード／並列モード＋ドラッグ親子化） ---
     async function loadRecords() {
       try {
         const data = await callGas({ action: 'list', genre: '' });
         if (Array.isArray(data.genres) && data.genres.length) genres = data.genres;
-        const overrides = loadImportanceOverrides();
-        recordsCache = (data.records || []).map(r => (
-          overrides[r.record_id] !== undefined ? { ...r, importance: overrides[r.record_id] } : r
-        ));
+        const impMap = readJsonMap(IMPORTANCE_STORAGE_KEY);
+        const parentMap = readJsonMap(PARENT_STORAGE_KEY);
+        recordsCache = (data.records || []).map(r => ({
+          ...r,
+          importance: impMap[r.record_id] !== undefined ? impMap[r.record_id] : r.importance,
+          parent_record_id: Object.prototype.hasOwnProperty.call(parentMap, r.record_id) ? parentMap[r.record_id] : (r.parent_record_id || '')
+        }));
         if (!lastSavedRecord && recordsCache.length) {
           lastSavedRecord = recordsCache[0];
           updateLastRecordUi();
@@ -1059,42 +1128,161 @@
       } catch (err) { showToast('読み込み失敗: ' + err.message); }
     }
 
-    function getFilteredSortedRecords() {
-      const filtered = activeGenre
-        ? recordsCache.filter(r => String(r.genre || '').trim() === activeGenre)
-        : recordsCache.slice();
-      return filtered.sort((a, b) => {
-        if (sortMode === 'importance') {
-          const diff = getImportance(b) - getImportance(a);
-          if (diff !== 0) return diff;
-        }
-        return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
-      });
+    function compareRecords(a, b) {
+      if (sortMode === 'importance') {
+        const diff = getImportance(b) - getImportance(a);
+        if (diff !== 0) return diff;
+      }
+      return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
     }
+
+    function renderGalleryRowHtml(r, isChild, childCount) {
+      const photos = r.photos || [];
+      const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
+      const extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
+      const textLine = String(r.text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
+      const collapsed = collapsedParents.has(r.record_id);
+      const toggleBtn = (!isChild && childCount > 0)
+        ? `<button type="button" class="toggle-children-btn" onclick="event.stopPropagation();toggleCollapse('${escapeAttr(r.record_id)}')">${collapsed ? '+' : '−'}${childCount}</button>`
+        : '';
+
+      return `
+        <div class="gallery-row ${isChild ? 'is-child' : ''}"
+             draggable="true"
+             data-id="${escapeAttr(r.record_id)}"
+             onclick="openDetail('${escapeAttr(r.record_id)}')">
+          <div class="drag-handle" title="ドラッグして別の行に重ねると親子化">⋮⋮</div>
+          <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
+          <div class="imp-badge">★${getImportance(r)}</div>
+          <div class="g-genre"><span class="pill">${escapeHtml(r.genre)}</span></div>
+          <div class="g-subject">${isChild ? '<span class="child-mark">└</span>' : ''}${escapeHtml(deriveSubject(r))}${toggleBtn}</div>
+          <div class="g-text">${escapeHtml(textLine)}</div>
+          <div class="g-thumbs">${mini}${extra}</div>
+        </div>
+      `;
+    }
+
+    window.toggleCollapse = (parentId) => {
+      if (collapsedParents.has(parentId)) collapsedParents.delete(parentId);
+      else collapsedParents.add(parentId);
+      renderGallery();
+    };
 
     function renderGallery() {
       const el = document.getElementById('recordsGallery');
-      const list = getFilteredSortedRecords();
-      if (!list.length) { el.innerHTML = '<div class="card" style="margin:0;border:0;">該当する記録がありません。</div>'; return; }
-      el.innerHTML = list.map((r) => {
-        const photos = r.photos || [];
-        const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
-        const extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
-        const textLine = String(r.text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
-        return `
-          <div class="gallery-row" onclick="openDetail('${escapeAttr(r.record_id)}')">
-            <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
-            <div class="imp-badge">★${getImportance(r)}</div>
-            <div class="g-genre"><span class="pill">${escapeHtml(r.genre)}</span></div>
-            <div class="g-subject">${escapeHtml(deriveSubject(r))}</div>
-            <div class="g-text">${escapeHtml(textLine)}</div>
-            <div class="g-thumbs">${mini}${extra}</div>
-          </div>
-        `;
-      }).join('');
+      const filtered = activeGenre
+        ? recordsCache.filter(r => String(r.genre || '').trim() === activeGenre)
+        : recordsCache.slice();
+
+      if (!filtered.length) {
+        el.innerHTML = '<div class="card" style="margin:0;border:0;">該当する記録がありません。</div>';
+        return;
+      }
+
+      let html = '';
+      if (viewMode === 'flat') {
+        const sorted = filtered.slice().sort(compareRecords);
+        html = sorted.map(r => renderGalleryRowHtml(r, false, 0)).join('');
+      } else {
+        const idSet = new Set(recordsCache.map(r => r.record_id));
+        const childrenByParent = new Map();
+        filtered.forEach(r => {
+          const pid = getParentId(r);
+          if (pid && pid !== r.record_id && idSet.has(pid)) {
+            if (!childrenByParent.has(pid)) childrenByParent.set(pid, []);
+            childrenByParent.get(pid).push(r);
+          }
+        });
+        const parents = filtered.filter(r => {
+          const pid = getParentId(r);
+          return !(pid && pid !== r.record_id && idSet.has(pid));
+        }).sort(compareRecords);
+
+        // フィルタ時に親が外れて子だけ残っている場合も救済表示
+        const renderedIds = new Set();
+        parents.forEach(p => {
+          const kids = (childrenByParent.get(p.record_id) || []).sort(compareRecords);
+          html += renderGalleryRowHtml(p, false, kids.length);
+          renderedIds.add(p.record_id);
+          if (!collapsedParents.has(p.record_id)) {
+            kids.forEach(k => {
+              html += renderGalleryRowHtml(k, true, 0);
+              renderedIds.add(k.record_id);
+            });
+          }
+        });
+        filtered.forEach(r => {
+          if (!renderedIds.has(r.record_id)) {
+            html += renderGalleryRowHtml(r, true, 0);
+          }
+        });
+      }
+
+      el.innerHTML = html;
+      bindRowDragEvents();
     }
 
-    // --- 詳細表示（日時のみ・/10なし） ---
+    function bindRowDragEvents() {
+      const rows = document.querySelectorAll('#recordsGallery .gallery-row');
+      rows.forEach(row => {
+        row.addEventListener('dragstart', (e) => {
+          draggedRecordId = row.dataset.id || '';
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', draggedRecordId);
+          }
+        });
+        row.addEventListener('dragover', (e) => {
+          const targetId = row.dataset.id || '';
+          if (!draggedRecordId || draggedRecordId === targetId) return;
+          e.preventDefault();
+          row.classList.add('drag-over');
+        });
+        row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+        row.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          row.classList.remove('drag-over');
+          const parentId = row.dataset.id || '';
+          const childId = draggedRecordId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || '';
+          draggedRecordId = '';
+          if (!childId || !parentId || childId === parentId) return;
+          await attachChildToParent(childId, parentId);
+        });
+      });
+    }
+
+    async function attachChildToParent(childId, parentId) {
+      const child = recordsCache.find(r => r.record_id === childId);
+      const parent = recordsCache.find(r => r.record_id === parentId);
+      if (!child || !parent) return;
+
+      // 循環防止（childがparentの親だった場合は外す）
+      if (getParentId(parent) === childId) {
+        saveParentLink(parentId, '');
+        parent.parent_record_id = '';
+      }
+
+      saveParentLink(childId, parentId);
+      child.parent_record_id = parentId;
+      collapsedParents.delete(parentId);
+      renderGallery();
+      showToast(`「${deriveSubject(parent)}」の子として登録しました`);
+
+      try {
+        await callGas({
+          action: 'update',
+          record_id: childId,
+          genre: child.genre,
+          importance: getImportance(child),
+          summary_short: child.summary_short || deriveSubject(child),
+          text: child.text || '',
+          parent_record_id: parentId
+        });
+      } catch (_) {}
+    }
+
+    // --- 詳細表示 ---
     function parseBlocks(text, fallbackDate) {
       const raw = String(text || '').trim();
       const markerRe = /\[追記\s+([^\]]+?)(?:\s*\|\s*写真:(\d+)枚)?\]/g;
@@ -1138,6 +1326,20 @@
       document.getElementById('editCard').classList.add('hidden');
       document.getElementById('detailView').classList.remove('hidden');
 
+      const pid = getParentId(r);
+      const detachBtn = document.getElementById('detachParentBtn');
+      detachBtn.classList.toggle('hidden', !pid);
+      detachBtn.onclick = async () => {
+        saveParentLink(recordId, '');
+        r.parent_record_id = '';
+        detachBtn.classList.add('hidden');
+        renderGallery();
+        showToast('親から切り離しました');
+        try {
+          await callGas({ action: 'update', record_id: recordId, parent_record_id: '' });
+        } catch (_) {}
+      };
+
       const allPhotos = r.photos || [];
       const blocks = buildChunkedBlocks(r);
       const blocksHtml = blocks.map(b => `
@@ -1162,6 +1364,25 @@
         <div class="detail-subject">${escapeHtml(deriveSubject(r))}</div>
         <div class="entry-stack">${blocksHtml}</div>
       `;
+
+      const kids = recordsCache.filter(x => getParentId(x) === recordId).sort(compareRecords);
+      const kidsPanel = document.getElementById('detailChildrenPanel');
+      if (kids.length) {
+        kidsPanel.classList.remove('hidden');
+        kidsPanel.innerHTML = `<div class="status" style="margin-bottom:6px;font-weight:700;">子レコード（${kids.length}件）</div>` + kids.map(k => `
+          <div class="child-card" onclick="openDetail('${escapeAttr(k.record_id)}')" style="cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${escapeHtml(deriveSubject(k))}</strong>
+              <span class="imp-badge">★${getImportance(k)}</span>
+            </div>
+            <div class="status" style="margin-top:4px;">${escapeHtml(formatShortDate(k.created_at || k.updated_at))}</div>
+          </div>
+        `).join('');
+      } else {
+        kidsPanel.classList.add('hidden');
+        kidsPanel.innerHTML = '';
+      }
+
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -1195,6 +1416,7 @@
 
     document.getElementById('saveEditBtn').onclick = async () => {
       const recordId = document.getElementById('editRecordId').value;
+      const target = recordsCache.find(x => x.record_id === recordId);
       const baseText = document.getElementById('editText').value || '';
       const appendRaw = (document.getElementById('editAppendRaw').value || '').trim();
       const stamp = formatShortDate(new Date().toISOString());
@@ -1203,6 +1425,7 @@
         : baseText;
       const subject = document.getElementById('editSubject').value.trim() || deriveSubject({ text: finalText });
       const importance = parseInt(document.getElementById('editImportance').value, 10) || 3;
+      const parentId = target ? getParentId(target) : '';
 
       try {
         await callGas({
@@ -1210,6 +1433,7 @@
           record_id: recordId,
           genre: document.getElementById('editGenre').value,
           importance,
+          parent_record_id: parentId,
           summary_short: subject,
           text: finalText,
           append_raw_text: appendRaw,
@@ -1231,7 +1455,7 @@
       } catch (err) { showToast(err.message); }
     };
 
-    // --- ライトボックス（スライド＋ピンチズーム＋ドラッグパン） ---
+    // --- ライトボックス ---
     window.openLightboxByRecord = (recordId, idx) => {
       const r = recordsCache.find(x => x.record_id === recordId);
       if (r && r.photos && r.photos.length) openLightbox(r.photos, idx);
@@ -1250,10 +1474,7 @@
       activeImg.style.transform = `translate(${panX}px, ${panY}px) scale(${currentScale.toFixed(2)})`;
     }
     function resetZoom() {
-      currentScale = 1;
-      pinchStartScale = 1;
-      panX = 0;
-      panY = 0;
+      currentScale = 1; pinchStartScale = 1; panX = 0; panY = 0;
       document.querySelectorAll('#lbTrack img').forEach(img => { img.style.transform = 'translate(0px, 0px) scale(1)'; });
     }
     function updateLightboxSlide(animate = true) {
@@ -1272,53 +1493,31 @@
     document.getElementById('lbNext').onclick = () => { if (lbIndex < lbPhotos.length - 1) { lbIndex++; updateLightboxSlide(true); } };
 
     const lbViewport = document.getElementById('lbViewport');
-    function getTouchDist(touches) {
-      return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
-    }
+    function getTouchDist(touches) { return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY); }
     lbViewport.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 2) {
-        lbDragging = false;
-        isPanning = false;
-        pinchStartDist = getTouchDist(e.touches);
-        pinchStartScale = currentScale;
-        return;
-      }
+      if (e.touches.length === 2) { lbDragging = false; isPanning = false; pinchStartDist = getTouchDist(e.touches); pinchStartScale = currentScale; return; }
       const now = Date.now();
       if (now - lastTapTime < 280) { resetZoom(); lastTapTime = 0; return; }
       lastTapTime = now;
       const t = e.touches[0];
-      if (currentScale > 1) {
-        isPanning = true;
-        panStartX = t.clientX - panX;
-        panStartY = t.clientY - panY;
-        return;
-      }
+      if (currentScale > 1) { isPanning = true; panStartX = t.clientX - panX; panStartY = t.clientY - panY; return; }
       if (lbPhotos.length <= 1) return;
-      lbDragging = true;
-      lbStartX = t.clientX;
-      lbDeltaX = 0;
+      lbDragging = true; lbStartX = t.clientX; lbDeltaX = 0;
       document.getElementById('lbTrack').classList.add('dragging');
     }, { passive: true });
-
     lbViewport.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2 && pinchStartDist > 0) {
         currentScale = Math.max(1, Math.min(4, pinchStartScale * (getTouchDist(e.touches) / pinchStartDist)));
-        applyImageTransform();
-        return;
+        applyImageTransform(); return;
       }
       if (isPanning && currentScale > 1) {
-        const t = e.touches[0];
-        panX = t.clientX - panStartX;
-        panY = t.clientY - panStartY;
-        applyImageTransform();
-        return;
+        const t = e.touches[0]; panX = t.clientX - panStartX; panY = t.clientY - panStartY; applyImageTransform(); return;
       }
       if (!lbDragging) return;
       lbDeltaX = e.touches[0].clientX - lbStartX;
       const w = lbViewport.clientWidth || 1;
       document.getElementById('lbTrack').style.transform = `translateX(${(-lbIndex * 100) + (lbDeltaX / w) * 100}%)`;
     }, { passive: true });
-
     lbViewport.addEventListener('touchend', (e) => {
       if (e.touches.length < 2) pinchStartDist = 0;
       if (isPanning) { isPanning = false; return; }
@@ -1328,21 +1527,15 @@
       else if (lbDeltaX > 55 && lbIndex > 0) lbIndex--;
       updateLightboxSlide(true);
     }, { passive: true });
-
-    // PCマウスでのドラッグパン（拡大時）
     lbViewport.addEventListener('mousedown', (e) => {
       if (currentScale <= 1 || e.button !== 0) return;
-      isPanning = true;
-      panStartX = e.clientX - panX;
-      panStartY = e.clientY - panY;
+      isPanning = true; panStartX = e.clientX - panX; panStartY = e.clientY - panY;
       const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
       if (img) img.classList.add('panning');
     });
     window.addEventListener('mousemove', (e) => {
       if (!isPanning) return;
-      panX = e.clientX - panStartX;
-      panY = e.clientY - panStartY;
-      applyImageTransform();
+      panX = e.clientX - panStartX; panY = e.clientY - panStartY; applyImageTransform();
     });
     window.addEventListener('mouseup', () => {
       if (!isPanning) return;
@@ -1351,15 +1544,12 @@
       if (img) img.classList.remove('panning');
     });
 
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-    function escapeAttr(s) {
-      return String(s || '').replace(/"/g, '&quot;');
-    }
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function escapeAttr(s) { return String(s || '').replace(/"/g, '&quot;'); }
 
     initImportanceSelects();
     populateGenreSelects();
+    syncControlButtons();
     updateLastRecordUi();
     initSpeech();
     startCamera();
