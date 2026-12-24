@@ -29,20 +29,14 @@
       z-index: 20;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-    }
-    .header-inner {
-      max-width: 1520px;
-      margin: 0 auto;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
     }
     header h1 { font-size: 16px; margin: 0; }
-    .status { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
-    .rec-dot { width: 9px; height: 9px; border-radius: 999px; background: #d62828; display: inline-block; }
-    .rec-square { width: 9px; height: 9px; border-radius: 2px; background: #5c6b64; display: inline-block; }
+    .status { font-size: 12px; color: var(--muted); }
     .tabs {
       position: fixed;
       bottom: 0;
@@ -68,12 +62,12 @@
       color: var(--accent);
       background: var(--accent-soft);
     }
-    main { width: min(1520px, 96vw); margin: 0 auto; padding: 14px 0; }
+    main { max-width: 860px; margin: 0 auto; padding: 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 12px;
     }
     label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
@@ -88,12 +82,10 @@
     }
     textarea { min-height: 92px; resize: vertical; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-    .inline-add { display: flex; gap: 8px; align-items: center; }
-    .inline-add input { flex: 1; font-size: 14px; padding: 9px 10px; }
     button {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 14px;
+      padding: 10px 14px;
       font-size: 14px;
       font-weight: 600;
       background: #fff;
@@ -103,7 +95,6 @@
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
     button.danger { background: #fff5f5; color: var(--danger); border-color: #f0c2c2; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .camera-box {
       margin-top: 10px;
       border-radius: 10px;
@@ -113,7 +104,7 @@
       transition: filter 0.12s ease;
     }
     .camera-box.flash { filter: brightness(1.65); }
-    .camera-box video { width: 100%; max-height: 320px; display: block; object-fit: cover; }
+    .camera-box video { width: 100%; max-height: 280px; display: block; object-fit: cover; }
     .camera-bar {
       display: flex;
       justify-content: space-between;
@@ -154,7 +145,12 @@
       color: #fff;
       border: 0;
     }
-    .thumb-order { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
+    .thumb-order {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 4px;
+    }
     .thumb-order button { padding: 3px 0; font-size: 12px; }
     .pill {
       display: inline-block;
@@ -175,29 +171,10 @@
       border-radius: 999px;
       padding: 2px 7px;
       white-space: nowrap;
-      text-align: center;
-    }
-    .child-count-btn {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 7px;
-      padding: 1px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #b9d7c9;
-      vertical-align: middle;
-    }
-    .child-count-btn.open {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
     }
     .toolbar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -209,61 +186,10 @@
       overflow-x: auto;
       padding-bottom: 6px;
       flex: 1;
-      min-width: 240px;
-      align-items: center;
     }
-    .genre-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: grab;
-      flex-shrink: 0;
-      transition: background 0.12s ease, box-shadow 0.12s ease;
-    }
-    .genre-chip:active { cursor: grabbing; }
-    .genre-chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .genre-chip.drag-over {
-      box-shadow: inset 0 0 0 2px var(--accent);
-      background: var(--accent-soft);
-    }
-    .genre-grip { opacity: 0.55; font-size: 11px; }
-    .genre-manager {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .genre-manager input, .genre-manager select {
-      width: auto;
-      min-width: 150px;
-      padding: 7px 10px;
-      font-size: 13px;
-    }
-    .controls-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .seg-group {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fff;
-    }
-    .seg-group button { border: 0; border-radius: 0; font-size: 12px; padding: 7px 11px; white-space: nowrap; }
+    .genre-bar button { white-space: nowrap; font-size: 13px; padding: 7px 12px; }
+    .sort-group { display: flex; gap: 6px; align-items: center; }
+    .sort-group button { font-size: 12px; padding: 6px 10px; white-space: nowrap; }
 
     /* 1行ギャラリー表 */
     .gallery-table-wrap {
@@ -274,56 +200,27 @@
     }
     .gallery-row {
       display: grid;
-      grid-template-columns: 24px 78px 52px 150px minmax(180px, 320px) 1fr auto;
+      grid-template-columns: 72px 54px 96px minmax(110px, 165px) 1fr auto;
       align-items: center;
-      gap: 10px;
-      padding: 6px 12px;
+      gap: 8px;
+      padding: 6px 10px;
       height: 56px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.12s ease, box-shadow 0.12s ease;
     }
     .gallery-row:last-child { border-bottom: 0; }
     .gallery-row:hover { background: #f3f8f5; }
-    .gallery-row.is-child { background: #f7faf8; padding-left: 36px; }
-    .gallery-row.drag-over { background: #e6f2ec; box-shadow: inset 0 0 0 2px var(--accent); }
-    .gallery-row.detach-ready { background: #fff3f3; box-shadow: inset 0 0 0 2px var(--danger); }
-    .drag-handle { color: var(--muted); font-size: 14px; cursor: grab; user-select: none; text-align: center; }
-    .child-mark { color: var(--accent); font-weight: 700; margin-right: 5px; }
     .g-date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .g-genre { overflow: hidden; text-overflow: ellipsis; }
-    .g-subject { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .g-subject { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .g-text { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .g-thumbs { display: flex; gap: 4px; align-items: center; }
-    .g-thumbs img { width: 42px; height: 42px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
+    .g-thumbs { display: flex; gap: 3px; align-items: center; }
+    .g-thumbs img { width: 40px; height: 40px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
     .g-more { font-size: 11px; color: var(--muted); font-weight: 700; padding: 0 3px; }
 
     /* 詳細ビュー */
-    .detail-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .detail-top-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .collapse-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: #eef4f1;
-      border: 1px solid #c9dbd2;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .collapse-bar:hover { background: #e2efe8; }
-    .collapse-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .detail-subject { font-size: 19px; font-weight: 700; margin-top: 8px; }
+    .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .detail-subject { font-size: 18px; font-weight: 700; margin-top: 8px; }
     .entry-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
     .entry-block {
       border: 1px solid var(--border);
@@ -333,12 +230,12 @@
       background: #fafcfb;
     }
     .entry-block.is-append { border-left-color: #4f8a73; }
-    .entry-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .entry-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
     .entry-text { white-space: pre-wrap; font-size: 15px; line-height: 1.55; }
     .equal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
       margin-top: 10px;
     }
     .equal-grid img {
@@ -350,19 +247,9 @@
       cursor: pointer;
       display: block;
     }
-    .children-panel { margin-top: 12px; }
-    .child-item {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      background: #fff;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-    .child-body { padding: 12px 14px 14px; border-top: 1px solid var(--border); background: #fafcfb; }
     .hidden { display: none !important; }
 
-    /* ライトボックス */
+    /* ピンチズーム＋スライド対応ライトボックス */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -376,34 +263,81 @@
       user-select: none;
     }
     .lightbox-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 3; }
-    .lb-viewport { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; touch-action: none; }
-    .lb-track { display: flex; height: 100%; width: 100%; transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform; }
+    .lb-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      touch-action: none;
+    }
+    .lb-track {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
     .lb-track.dragging { transition: none; }
-    .lb-slide { flex: 0 0 100%; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 8px; }
-    .lb-slide img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 6px; transform-origin: center center; cursor: grab; }
-    .lb-slide img.panning { cursor: grabbing; }
-    .lb-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.16); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; font-size: 20px; z-index: 3; }
-    .lb-prev { left: 12px; }
-    .lb-next { right: 12px; }
+    .lb-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .lb-slide img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 6px;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+    }
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+      z-index: 3;
+    }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
     .lightbox-caption { font-size: 13px; text-align: center; color: #e5ece8; min-height: 24px; }
-    .toast { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); background: #1b2420; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 13px; z-index: 120; }
-    @media (max-width: 760px) {
-      main { width: 100%; padding: 10px; }
-      .gallery-row { grid-template-columns: 20px 58px 44px 1fr auto; gap: 6px; padding: 6px 8px; }
-      .g-genre, .g-text { display: none; }
+    .toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b2420;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 120;
+    }
+    @media (max-width: 640px) {
+      .gallery-row { grid-template-columns: 58px 46px 82px 1fr auto; gap: 6px; padding: 6px 8px; }
+      .g-text { display: none; }
       .g-thumbs img { width: 36px; height: 36px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <div>
-        <h1>現場・日常ナレッジベース</h1>
-        <div class="status" id="micStatus"><span class="rec-square"></span>停止中</div>
-      </div>
-      <button class="soft" id="toggleMicBtn" type="button"><span class="rec-dot"></span> 録音開始</button>
+    <div>
+      <h1>現場・日常ナレッジベース</h1>
+      <div class="status" id="micStatus">音声待機中...</div>
     </div>
+    <button class="soft" id="toggleMicBtn" type="button">録音 切替</button>
   </header>
 
   <div class="toast hidden" id="toast"></div>
@@ -425,20 +359,13 @@
           <input type="text" id="sourceTitle" placeholder="動画タイトル" />
         </div>
 
-        <label>分類カテゴリー</label>
-        <select id="inputGenre"></select>
-        <div class="inline-add" style="margin-top:6px;">
-          <input type="text" id="quickAddCatName" placeholder="新しい分類名を追加（例：米づくり）" />
-          <button type="button" class="soft" id="quickAddCatBtn">＋ 追加</button>
-        </div>
-
         <div class="camera-box" id="cameraBox">
           <video id="cameraVideo" autoplay playsinline muted></video>
           <div class="camera-bar">
-            <span id="cameraStatus">カメラ待機中</span>
+            <span id="cameraStatus">カメラ起動中...</span>
             <div style="display:flex;gap:6px;">
               <button type="button" class="primary" id="shutterBtn" style="padding:6px 12px;font-size:13px;">📷 シャッター</button>
-              <button type="button" id="toggleCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオン</button>
+              <button type="button" id="toggleCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオフ</button>
             </div>
           </div>
         </div>
@@ -465,9 +392,7 @@
         <div class="row">
           <button type="button" class="primary" id="aiFormatBtn">✨ AIで整形・ジャンル判定</button>
           <button type="button" id="directSaveBtn">そのまま新規保存</button>
-          <button type="button" class="soft" id="appendLastSaveBtn" disabled>直前に追記保存</button>
         </div>
-        <div class="status" id="lastRecordHint" style="margin-top:6px;">直前レコード：なし</div>
       </div>
 
       <div class="card hidden" id="aiReviewCard">
@@ -484,39 +409,19 @@
         <textarea id="aiText"></textarea>
         <div class="row">
           <button type="button" class="primary" id="saveNewBtn">新規で保存</button>
+          <button type="button" class="soft" id="findSimilarBtn">🔍 似た記録を探す</button>
         </div>
+        <div id="similarBox"></div>
       </div>
     </section>
 
     <section id="browseView" class="hidden">
       <div class="toolbar">
-        <div class="genre-bar" id="genreBar" title="ドラッグで順番を入れ替えられます"></div>
-        <div class="controls-right">
-          <button type="button" class="primary hidden" id="createFromGenreBtn">＋ 新規作成</button>
-          <button type="button" class="soft" id="toggleGenreMgrBtn">分類の追加・階層化</button>
-          <div class="seg-group">
-            <button type="button" class="primary" id="modeTreeBtn">親子モード</button>
-            <button type="button" id="modeFlatBtn">並列モード</button>
-          </div>
-          <div class="seg-group">
-            <button type="button" class="primary" id="sortImportanceBtn">重要度順</button>
-            <button type="button" id="sortDateBtn">新しい順</button>
-          </div>
+        <div class="genre-bar" id="genreBar"></div>
+        <div class="sort-group">
+          <button type="button" class="primary" id="sortImportanceBtn">重要度順</button>
+          <button type="button" id="sortDateBtn">新しい順</button>
         </div>
-      </div>
-
-      <div class="genre-manager hidden" id="genreManager">
-        <input type="text" id="newCatName" placeholder="分類名（例：米づくり）" />
-        <select id="newCatParent">
-          <option value="">親なし（大分類）</option>
-        </select>
-        <button type="button" class="primary" id="addCatBtn">追加</button>
-        <span style="border-left:1px solid var(--border);height:24px;"></span>
-        <select id="editCatTarget"></select>
-        <select id="editCatParent">
-          <option value="">親なし（大分類）</option>
-        </select>
-        <button type="button" id="updateCatParentBtn">親を変更</button>
       </div>
 
       <div id="galleryListView">
@@ -525,15 +430,10 @@
 
       <div id="detailView" class="hidden">
         <div class="detail-top">
-          <button type="button" class="back-to-list-btn">← 一覧表へ戻る</button>
-          <div class="detail-top-right">
-            <button type="button" class="danger hidden" id="detachParentBtn">親から解除</button>
-            <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
-            <button type="button" class="back-to-list-btn">← 一覧表へ戻る</button>
-          </div>
+          <button type="button" id="backToGalleryBtn">← 一覧表へ戻る</button>
+          <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
         </div>
         <div class="card" id="detailCard"></div>
-        <div class="children-panel hidden" id="detailChildrenPanel"></div>
       </div>
 
       <div class="card hidden" id="editCard">
@@ -578,6 +478,10 @@
         <div class="thumbs" id="editThumbs"></div>
 
         <div class="row">
+          <button type="button" class="soft" id="aiAppendLightBtn">✨ 追記分だけライト整形</button>
+          <button type="button" class="soft" id="aiRewriteAllBtn">🪄 全体を再整形</button>
+        </div>
+        <div class="row">
           <button type="button" class="primary" id="saveEditBtn">上書き保存</button>
           <button type="button" id="closeEditBtn">キャンセル</button>
         </div>
@@ -589,7 +493,7 @@
     <div class="lightbox-top">
       <span id="lbCounter">1 / 1</span>
       <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" id="lbResetZoom" style="padding:5px 10px;font-size:12px;">リセット</button>
+        <span class="status" style="color:#d0dbd5;">2本指で拡大縮小 / ダブルタップでリセット</span>
         <button type="button" id="lbClose">✕ 閉じる</button>
       </div>
     </div>
@@ -608,38 +512,17 @@
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzyi7p9WiZShDpju0KDFqKRF6Aum8pVKDQuZXAgZw48VK7bh3HAKT6JiiIGbbuzu5tWmg/exec';
-    const DEFAULT_CATEGORIES = [
-      { id: 'c1', name: '農業', parentId: '' },
-      { id: 'c2', name: 'スイカの受粉日', parentId: 'c1' },
-      { id: 'c3', name: '農業系の教訓', parentId: 'c1' },
-      { id: 'c4', name: '米づくり', parentId: 'c1' },
-      { id: 'c5', name: '農業系のやること', parentId: 'c1' },
-      { id: 'c6', name: '農業資材・設備メモ', parentId: 'c1' },
-      { id: 'c7', name: '普通の教訓', parentId: '' },
-      { id: 'c8', name: 'やること', parentId: '' },
-      { id: 'c9', name: '買うもの', parentId: '' },
-      { id: 'c10', name: '料理', parentId: '' },
-      { id: 'c11', name: 'デジタル教訓', parentId: '' },
-      { id: 'c12', name: 'その他・未分類', parentId: '' }
+    const DEFAULT_GENRES = [
+      'スイカの受粉日', '農業系の教訓', '普通の教訓', '米づくり',
+      '農業系のやること', 'やること', '買うもの', '農業資材・設備メモ',
+      '料理', 'デジタル教訓', 'その他・未分類'
     ];
-    const IMPORTANCE_STORAGE_KEY = 'km_importance_overrides_v1';
-    const PARENT_STORAGE_KEY = 'km_parent_links_v1';
-    const CATEGORY_TREE_KEY = 'km_category_tree_v1';
 
-    let categories = loadCategories();
+    let genres = [...DEFAULT_GENRES];
     let recordsCache = [];
-    let activeFilter = ''; // '' | 'cat:c1'
-    let sortMode = 'importance';
-    let viewMode = 'tree';
-    let expandedListParents = new Set();
+    let activeGenre = '';
+    let sortMode = 'importance'; // 'importance' | 'date'
     let activeDetailId = '';
-    let detailParentOpen = true;
-    let detailOpenChildren = new Set();
-    let lastSavedRecord = null;
-    let draggedRecordId = '';
-    let dragStartX = 0;
-    let draggedCatId = '';
-
     let draftPhotos = [];
     let existingEditPhotos = [];
     let editPhotos = [];
@@ -650,6 +533,7 @@
     let editCameraOn = false;
     let shutterLock = false;
 
+    // ライトボックス（スライド＋2本指ピンチズーム）
     let lbPhotos = [];
     let lbIndex = 0;
     let lbStartX = 0;
@@ -658,11 +542,6 @@
     let pinchStartDist = 0;
     let pinchStartScale = 1;
     let currentScale = 1;
-    let panX = 0;
-    let panY = 0;
-    let panStartX = 0;
-    let panStartY = 0;
-    let isPanning = false;
     let lastTapTime = 0;
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -670,340 +549,235 @@
     let micEnabled = false;
     let activeVoiceTarget = 'rawText';
 
-    function readJsonMap(key) { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) { return {}; } }
-    function writeJsonMap(key, map) { try { localStorage.setItem(key, JSON.stringify(map)); } catch (_) {} }
-    function loadCategories() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(CATEGORY_TREE_KEY) || 'null');
-        return Array.isArray(arr) && arr.length ? arr : DEFAULT_CATEGORIES.map(x => ({ ...x }));
-      } catch (_) { return DEFAULT_CATEGORIES.map(x => ({ ...x })); }
-    }
-    function saveCategories() {
-      try { localStorage.setItem(CATEGORY_TREE_KEY, JSON.stringify(categories)); } catch (_) {}
-    }
-    function getCategoryById(id) { return categories.find(c => c.id === id) || null; }
-    function getCategoryLabel(cat) {
-      if (!cat) return '';
-      const parent = cat.parentId ? getCategoryById(cat.parentId) : null;
-      return parent ? `${parent.name} / ${cat.name}` : cat.name;
-    }
-    function findOrCreateCategoryByName(name) {
-      const clean = String(name || '').trim();
-      if (!clean) return categories[categories.length - 1];
-      const existing = categories.find(c => c.name === clean || getCategoryLabel(c) === clean);
-      if (existing) return existing;
-      const created = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: clean, parentId: '' };
-      categories.push(created);
-      saveCategories();
-      return created;
-    }
-
-    function saveImportanceOverride(recordId, val) {
-      if (!recordId) return;
-      const map = readJsonMap(IMPORTANCE_STORAGE_KEY); map[recordId] = val; writeJsonMap(IMPORTANCE_STORAGE_KEY, map);
-    }
-    function saveParentLink(childId, parentId) {
-      if (!childId) return;
-      const map = readJsonMap(PARENT_STORAGE_KEY);
-      if (parentId) map[childId] = parentId; else delete map[childId];
-      writeJsonMap(PARENT_STORAGE_KEY, map);
-    }
-    function getParentId(r) {
-      const map = readJsonMap(PARENT_STORAGE_KEY);
-      if (r && r.record_id && Object.prototype.hasOwnProperty.call(map, r.record_id)) return String(map[r.record_id] || '').trim();
-      return String((r && r.parent_record_id) || '').trim();
-    }
-    function isChildRecord(r) {
-      const pid = getParentId(r);
-      return !!(pid && pid !== r.record_id && recordsCache.some(x => x.record_id === pid));
-    }
-    function getChildrenOf(parentId) { return recordsCache.filter(r => getParentId(r) === parentId); }
-
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
     }
+
     async function callGas(payload) {
-      const res = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || '通信エラー');
       return data;
     }
 
     function initImportanceSelects() {
-      const opts = Array.from({ length: 10 }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === 3 ? 'selected' : ''}>重要度 ${n}</option>`).join('');
-      ['inputImportance', 'aiImportance', 'editImportance'].forEach(id => { document.getElementById(id).innerHTML = opts; });
+      const opts = Array.from({ length: 10 }, (_, i) => i + 1)
+        .map(n => `<option value="${n}" ${n === 3 ? 'selected' : ''}>重要度 ${n}</option>`)
+        .join('');
+      ['inputImportance', 'aiImportance', 'editImportance'].forEach(id => {
+        document.getElementById(id).innerHTML = opts;
+      });
     }
+
     function getImportance(r) {
-      const overrides = readJsonMap(IMPORTANCE_STORAGE_KEY);
-      if (r && r.record_id && overrides[r.record_id] !== undefined) return parseInt(overrides[r.record_id], 10) || 3;
       const n = parseInt(r && r.importance, 10);
       return (!isNaN(n) && n >= 1 && n <= 10) ? n : 3;
     }
+
     function formatShortDate(iso) {
       if (!iso) return '';
       const d = new Date(iso);
       if (isNaN(d.getTime())) return String(iso).slice(0, 10);
       return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
+
     function deriveSubject(record) {
       const explicit = String((record && record.summary_short) || '').trim();
       if (explicit) return explicit;
       const clean = String((record && record.text) || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!clean) return '（無題）';
       const first = clean.split(/[。！？\n]/)[0].trim();
-      return first.length > 28 ? first.slice(0, 28) + '…' : first;
-    }
-    function updateLastRecordUi() {
-      const btn = document.getElementById('appendLastSaveBtn'), hint = document.getElementById('lastRecordHint');
-      if (lastSavedRecord && lastSavedRecord.record_id) {
-        btn.disabled = false; hint.textContent = `直前レコード：${deriveSubject(lastSavedRecord)}（★${getImportance(lastSavedRecord)}）`;
-      } else { btn.disabled = true; hint.textContent = '直前レコード：なし'; }
+      return first.length > 24 ? first.slice(0, 24) + '…' : first;
     }
 
-    // --- 分類バー（ドラッグ並び替え＆階層フィルタ） ---
-    function getMatchingCategoryIds(catId) {
-      const ids = new Set([catId]);
-      categories.forEach(c => { if (c.parentId === catId) ids.add(c.id); });
-      return ids;
-    }
-    function matchesGenreFilter(genreValue) {
-      if (!activeFilter) return true;
-      const catId = activeFilter.startsWith('cat:') ? activeFilter.slice(4) : '';
-      if (!catId) return true;
-      const allowedIds = getMatchingCategoryIds(catId);
-      const allowedNames = new Set();
-      allowedIds.forEach(id => {
-        const c = getCategoryById(id);
-        if (c) { allowedNames.add(c.name); allowedNames.add(getCategoryLabel(c)); }
-      });
-      return allowedNames.has(String(genreValue || '').trim());
-    }
-    function getSelectedCategoryObj() {
-      if (!activeFilter.startsWith('cat:')) return null;
-      return getCategoryById(activeFilter.slice(4));
-    }
-    function syncCreateFromGenreButton() {
-      const btn = document.getElementById('createFromGenreBtn');
-      const cat = getSelectedCategoryObj();
-      if (!cat) {
-        btn.classList.add('hidden');
-        return;
-      }
-      btn.classList.remove('hidden');
-      btn.textContent = `＋ 新規作成（${cat.name}）`;
-    }
     function populateGenreSelects() {
-      const prevInput = document.getElementById('inputGenre').value;
-      const options = categories.map(c => `<option value="${escapeAttr(c.name)}">${escapeHtml(getCategoryLabel(c))}</option>`).join('');
-      document.getElementById('inputGenre').innerHTML = options;
-      if (prevInput && categories.some(c => c.name === prevInput)) document.getElementById('inputGenre').value = prevInput;
+      const options = genres.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join('');
       document.getElementById('aiGenre').innerHTML = options;
       document.getElementById('editGenre').innerHTML = options;
 
-      const rootOptions = '<option value="">親なし（大分類）</option>' + categories
-        .filter(c => !c.parentId)
-        .map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join('');
-      document.getElementById('newCatParent').innerHTML = rootOptions;
-      document.getElementById('editCatParent').innerHTML = rootOptions;
-      document.getElementById('editCatTarget').innerHTML = categories
-        .map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(getCategoryLabel(c))}</option>`).join('');
-
       const bar = document.getElementById('genreBar');
-      let html = `<div class="genre-chip ${activeFilter === '' ? 'active' : ''}" onclick="setGenreFilter('')">すべて</div>`;
-      categories.forEach(c => {
-        const key = 'cat:' + c.id;
-        const prefix = c.parentId ? '└ ' : '';
-        html += `
-          <div class="genre-chip ${activeFilter === key ? 'active' : ''}"
-               draggable="true"
-               data-cat-id="${escapeAttr(c.id)}"
-               onclick="setGenreFilter('${escapeAttr(key)}')">
-            <span class="genre-grip">⋮⋮</span>
-            <span>${escapeHtml(prefix + c.name)}</span>
-          </div>
-        `;
+      const list = [''].concat(genres);
+      bar.innerHTML = list.map(g =>
+        `<button type="button" class="${activeGenre === g ? 'primary' : ''}" data-genre="${escapeAttr(g)}">${escapeHtml(g || 'すべて')}</button>`
+      ).join('');
+      bar.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          activeGenre = btn.dataset.genre;
+          activeDetailId = '';
+          document.getElementById('detailView').classList.add('hidden');
+          document.getElementById('editCard').classList.add('hidden');
+          document.getElementById('galleryListView').classList.remove('hidden');
+          populateGenreSelects();
+          renderGallery();
+        };
       });
-      bar.innerHTML = html;
+    }
 
-      bar.querySelectorAll('.genre-chip[data-cat-id]').forEach(chip => {
-        chip.addEventListener('dragstart', (e) => {
-          draggedCatId = chip.dataset.catId || '';
-          if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedCatId); }
-        });
-        chip.addEventListener('dragover', (e) => {
-          if (!draggedCatId || draggedCatId === chip.dataset.catId) return;
-          e.preventDefault(); chip.classList.add('drag-over');
-        });
-        chip.addEventListener('dragleave', () => chip.classList.remove('drag-over'));
-        chip.addEventListener('drop', (e) => {
-          const targetId = chip.dataset.catId || '';
-          const srcId = draggedCatId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || '';
-          chip.classList.remove('drag-over'); draggedCatId = '';
-          if (!srcId || !targetId || srcId === targetId) return;
-          e.preventDefault(); e.stopPropagation();
-          const fromIdx = categories.findIndex(x => x.id === srcId);
-          const toIdx = categories.findIndex(x => x.id === targetId);
-          if (fromIdx < 0 || toIdx < 0) return;
-          const [moved] = categories.splice(fromIdx, 1);
-          categories.splice(toIdx, 0, moved);
-          saveCategories(); populateGenreSelects();
-        });
-      });
-      syncCreateFromGenreButton();
-    }
-    window.setGenreFilter = (key) => {
-      activeFilter = key; activeDetailId = '';
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('editCard').classList.add('hidden');
-      document.getElementById('galleryListView').classList.remove('hidden');
-      populateGenreSelects(); renderGallery();
+    document.getElementById('sortImportanceBtn').onclick = () => {
+      sortMode = 'importance';
+      document.getElementById('sortImportanceBtn').classList.add('primary');
+      document.getElementById('sortDateBtn').classList.remove('primary');
+      renderGallery();
     };
-    document.getElementById('toggleGenreMgrBtn').onclick = () => document.getElementById('genreManager').classList.toggle('hidden');
-    function addCategory(name, parentId = '') {
-      const clean = String(name || '').trim();
-      if (!clean) return null;
-      const existing = categories.find(c => c.name === clean && (c.parentId || '') === (parentId || ''));
-      if (existing) return existing;
-      const created = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name: clean, parentId: parentId || '' };
-      categories.push(created);
-      saveCategories(); populateGenreSelects();
-      return created;
-    }
-    document.getElementById('quickAddCatBtn').onclick = () => {
-      const input = document.getElementById('quickAddCatName');
-      const created = addCategory(input.value, '');
-      if (!created) return;
-      document.getElementById('inputGenre').value = created.name;
-      input.value = '';
-      showToast(`分類「${created.name}」を追加しました`);
+    document.getElementById('sortDateBtn').onclick = () => {
+      sortMode = 'date';
+      document.getElementById('sortDateBtn').classList.add('primary');
+      document.getElementById('sortImportanceBtn').classList.remove('primary');
+      renderGallery();
     };
-    document.getElementById('addCatBtn').onclick = () => {
-      const name = document.getElementById('newCatName').value.trim();
-      const parentId = document.getElementById('newCatParent').value;
-      const created = addCategory(name, parentId);
-      if (!created) return;
-      document.getElementById('newCatName').value = '';
-      showToast('分類を追加しました');
-    };
-    document.getElementById('updateCatParentBtn').onclick = () => {
-      const targetId = document.getElementById('editCatTarget').value;
-      const parentId = document.getElementById('editCatParent').value;
-      const cat = getCategoryById(targetId);
-      if (!cat || parentId === targetId) return;
-      cat.parentId = parentId;
-      saveCategories(); populateGenreSelects(); renderGallery(); showToast('階層を更新しました');
-    };
-    document.getElementById('createFromGenreBtn').onclick = () => {
-      const cat = getSelectedCategoryObj();
-      if (!cat) return;
-      clearInputDraft();
-      document.getElementById('recordType').value = 'standard';
-      document.getElementById('videoFields').classList.add('hidden');
-      document.getElementById('inputGenre').value = cat.name;
-      switchTab('input', { autoStartCamera: true });
-      showToast(`「${cat.name}」を選択して入力画面を開きました`);
-    };
-
-    function syncControlButtons() {
-      document.getElementById('modeTreeBtn').classList.toggle('primary', viewMode === 'tree');
-      document.getElementById('modeFlatBtn').classList.toggle('primary', viewMode === 'flat');
-      document.getElementById('sortImportanceBtn').classList.toggle('primary', sortMode === 'importance');
-      document.getElementById('sortDateBtn').classList.toggle('primary', sortMode === 'date');
-    }
-    document.getElementById('modeTreeBtn').onclick = () => { viewMode = 'tree'; syncControlButtons(); renderGallery(); };
-    document.getElementById('modeFlatBtn').onclick = () => { viewMode = 'flat'; syncControlButtons(); renderGallery(); };
-    document.getElementById('sortImportanceBtn').onclick = () => { sortMode = 'importance'; syncControlButtons(); renderGallery(); };
-    document.getElementById('sortDateBtn').onclick = () => { sortMode = 'date'; syncControlButtons(); renderGallery(); };
 
     // --- カメラ＆シャッター ---
     async function startCamera() {
-      const video = document.getElementById('cameraVideo'), status = document.getElementById('cameraStatus'), shutterBtn = document.getElementById('shutterBtn');
+      const video = document.getElementById('cameraVideo');
+      const status = document.getElementById('cameraStatus');
+      const shutterBtn = document.getElementById('shutterBtn');
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { shutterBtn.classList.add('hidden'); return; }
       try {
         if (cameraStream) stopCamera();
         cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-        video.srcObject = cameraStream; video.classList.remove('hidden'); await video.play().catch(() => {});
-        cameraOn = true; status.textContent = 'カメラON'; document.getElementById('toggleCameraBtn').textContent = 'カメラをオフ'; shutterBtn.classList.remove('hidden');
-      } catch (_) { cameraOn = false; status.textContent = 'カメラOFF'; shutterBtn.classList.add('hidden'); }
+        video.srcObject = cameraStream;
+        video.classList.remove('hidden');
+        await video.play().catch(() => {});
+        cameraOn = true;
+        status.textContent = 'カメラON';
+        document.getElementById('toggleCameraBtn').textContent = 'カメラをオフ';
+        shutterBtn.classList.remove('hidden');
+      } catch (_) {
+        cameraOn = false;
+        status.textContent = 'カメラOFF';
+        shutterBtn.classList.add('hidden');
+      }
     }
     function stopCamera() {
       const video = document.getElementById('cameraVideo');
       if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
-      video.srcObject = null; video.classList.add('hidden'); cameraOn = false;
-      document.getElementById('cameraStatus').textContent = 'カメラOFF'; document.getElementById('toggleCameraBtn').textContent = 'カメラをオン'; document.getElementById('shutterBtn').classList.add('hidden');
+      video.srcObject = null;
+      video.classList.add('hidden');
+      cameraOn = false;
+      document.getElementById('cameraStatus').textContent = 'カメラOFF';
+      document.getElementById('toggleCameraBtn').textContent = 'カメラをオン';
+      document.getElementById('shutterBtn').classList.add('hidden');
     }
-    function triggerFlash(boxId) { const box = document.getElementById(boxId); if (!box) return; box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 140); }
-    function captureFromVideo(videoEl, maxCount, targetList, containerId, boxId) {
+    function triggerFlash(boxId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.classList.add('flash');
+      setTimeout(() => box.classList.remove('flash'), 140);
+    }
+    function captureFromVideo(videoEl, maxCount, targetList, containerId, label, boxId) {
       if (shutterLock || targetList.length >= maxCount || !videoEl || !videoEl.srcObject) return false;
-      shutterLock = true; setTimeout(() => { shutterLock = false; }, 300);
-      const vw = videoEl.videoWidth || 1280, vh = videoEl.videoHeight || 720, scale = Math.min(1, 800 / vw);
-      const canvas = document.createElement('canvas'); canvas.width = Math.round(vw * scale); canvas.height = Math.round(vh * scale);
+      shutterLock = true;
+      setTimeout(() => { shutterLock = false; }, 300);
+      const vw = videoEl.videoWidth || 1280;
+      const vh = videoEl.videoHeight || 720;
+      const scale = Math.min(1, 800 / vw);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(vw * scale);
+      canvas.height = Math.round(vh * scale);
       canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.78); if (!dataUrl || dataUrl === 'data:,') return false;
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      if (!dataUrl || dataUrl === 'data:,') return false;
       targetList.push({ dataUrl, taken_at: new Date().toISOString() });
-      renderNewThumbs(containerId, targetList); triggerFlash(boxId); showToast(`撮影しました（${targetList.length} / ${maxCount}）`); return true;
+      renderNewThumbs(containerId, targetList);
+      triggerFlash(boxId);
+      showToast(`撮影しました（${targetList.length} / ${maxCount}）`);
+      return true;
     }
     function captureFromCamera() {
       const isEdit = !document.getElementById('editCard').classList.contains('hidden');
-      if (isEdit && editCameraOn) { captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox'); return; }
+      if (isEdit && editCameraOn) {
+        captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox');
+        return;
+      }
       if (!cameraOn || !cameraStream) { startCamera(); return; }
-      captureFromVideo(document.getElementById('cameraVideo'), 3, draftPhotos, 'draftThumbs', 'cameraBox');
+      captureFromVideo(document.getElementById('cameraVideo'), 3, draftPhotos, 'draftThumbs', 'draft', 'cameraBox');
     }
     document.getElementById('toggleCameraBtn').onclick = () => (cameraOn ? stopCamera() : startCamera());
     document.getElementById('shutterBtn').onclick = captureFromCamera;
     document.getElementById('camActionBtn').onclick = captureFromCamera;
 
     async function startEditCamera() {
-      const box = document.getElementById('editCameraBox'), video = document.getElementById('editCameraVideo'); box.classList.remove('hidden');
+      const box = document.getElementById('editCameraBox');
+      const video = document.getElementById('editCameraVideo');
+      box.classList.remove('hidden');
       try {
         if (editCameraStream) stopEditCamera(false);
         editCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-        video.srcObject = editCameraStream; video.classList.remove('hidden'); await video.play().catch(() => {});
-        editCameraOn = true; document.getElementById('editCameraStatus').textContent = 'カメラON（追記用）';
+        video.srcObject = editCameraStream;
+        video.classList.remove('hidden');
+        await video.play().catch(() => {});
+        editCameraOn = true;
+        document.getElementById('editCameraStatus').textContent = 'カメラON（追記用）';
       } catch (_) { editCameraOn = false; }
     }
     function stopEditCamera(hideBox = true) {
       const video = document.getElementById('editCameraVideo');
       if (editCameraStream) { editCameraStream.getTracks().forEach(t => t.stop()); editCameraStream = null; }
-      video.srcObject = null; editCameraOn = false; if (hideBox) boxHide('editCameraBox');
+      video.srcObject = null;
+      editCameraOn = false;
+      if (hideBox) boxHide('editCameraBox');
     }
     function boxHide(id) { document.getElementById(id).classList.add('hidden'); }
-    document.getElementById('editCamBtn').onclick = () => (editCameraOn ? captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox') : startEditCamera());
-    document.getElementById('editShutterBtn').onclick = () => captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox');
+    document.getElementById('editCamBtn').onclick = () =>
+      (editCameraOn ? captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox') : startEditCamera());
+    document.getElementById('editShutterBtn').onclick = () =>
+      captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'edit', 'editCameraBox');
     document.getElementById('editCloseCameraBtn').onclick = () => stopEditCamera(true);
 
-    // --- 音声認識（赤丸／四角表示） ---
-    function syncMicUi() {
-      const status = document.getElementById('micStatus'), btn = document.getElementById('toggleMicBtn');
-      if (micEnabled) { status.innerHTML = '<span class="rec-dot"></span>録音中'; btn.innerHTML = '<span class="rec-square"></span> 録音停止'; }
-      else { status.innerHTML = '<span class="rec-square"></span>停止中'; btn.innerHTML = '<span class="rec-dot"></span> 録音開始'; }
-    }
+    // --- 音声認識＋音声シャッター ---
     function initSpeech() {
       if (!SpeechRecognition) return;
       try {
-        recognition = new SpeechRecognition(); recognition.lang = 'ja-JP'; recognition.continuous = true; recognition.interimResults = false;
+        recognition = new SpeechRecognition();
+        recognition.lang = 'ja-JP';
+        recognition.continuous = true;
+        recognition.interimResults = false;
         recognition.onresult = (event) => {
-          let t = ''; for (let i = event.resultIndex; i < event.results.length; i++) if (event.results[i].isFinal) t += event.results[i][0].transcript;
-          const clean = t.trim(); if (!clean) return;
-          if (/シャッター|撮影して|写真撮って/.test(clean)) {
-            captureFromCamera(); const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim(); if (!rest) return;
-            const target = document.getElementById(activeVoiceTarget); target.value = (target.value ? target.value + ' ' : '') + rest; return;
+          let t = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (event.results[i].isFinal) t += event.results[i][0].transcript;
           }
-          const target = document.getElementById(activeVoiceTarget); target.value = (target.value ? target.value + ' ' : '') + clean;
+          const clean = t.trim();
+          if (!clean) return;
+          if (/シャッター|撮影して|写真撮って/.test(clean)) {
+            captureFromCamera();
+            const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim();
+            if (!rest) return;
+            const target = document.getElementById(activeVoiceTarget);
+            target.value = (target.value ? target.value + ' ' : '') + rest;
+            return;
+          }
+          const target = document.getElementById(activeVoiceTarget);
+          target.value = (target.value ? target.value + ' ' : '') + clean;
         };
         recognition.onend = () => { if (micEnabled) { try { recognition.start(); } catch (_) {} } };
         startMic();
       } catch (_) {}
     }
-    function startMic() { if (!recognition) return; micEnabled = true; syncMicUi(); try { recognition.start(); } catch (_) {} }
-    function stopMic() { micEnabled = false; syncMicUi(); try { recognition.stop(); } catch (_) {} }
+    function startMic() {
+      if (!recognition) return;
+      micEnabled = true;
+      document.getElementById('micStatus').textContent = '録音中（そのまま話せます）';
+      try { recognition.start(); } catch (_) {}
+    }
+    function stopMic() {
+      micEnabled = false;
+      document.getElementById('micStatus').textContent = '録音停止中';
+      try { recognition.stop(); } catch (_) {}
+    }
     document.getElementById('toggleMicBtn').onclick = () => (micEnabled ? stopMic() : startMic());
     document.getElementById('rawText').onfocus = () => { activeVoiceTarget = 'rawText'; };
     document.getElementById('editAppendRaw').onfocus = () => { activeVoiceTarget = 'editAppendRaw'; };
 
-    // --- 画像圧縮・サムネイル ---
+    // --- 画像圧縮・サムネイル（削除＆入れ替え対応） ---
     function blobToCompressedDataUrl(blob) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1011,7 +785,9 @@
           const img = new Image();
           img.onload = () => {
             const scale = Math.min(1, 800 / img.width);
-            const canvas = document.createElement('canvas'); canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.78), taken_at: new Date().toISOString() });
           };
@@ -1020,143 +796,176 @@
         reader.readAsDataURL(blob);
       });
     }
+
     function renderNewThumbs(containerId, list) {
-      const el = document.getElementById(containerId); el.innerHTML = '';
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
       list.forEach((p, i) => {
-        const card = document.createElement('div'); card.className = 'thumb-card';
-        card.innerHTML = `<div class="thumb-wrap"><img src="${escapeAttr(p.dataUrl)}" alt="" /><button type="button" class="thumb-del">×</button></div><div class="thumb-order"><button type="button" class="move-l">←</button><button type="button" class="move-r">→</button></div>`;
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${escapeAttr(p.dataUrl)}" alt="" />
+            <button type="button" class="thumb-del">×</button>
+          </div>
+          <div class="thumb-order">
+            <button type="button" class="move-l">←</button>
+            <button type="button" class="move-r">→</button>
+          </div>
+        `;
         card.querySelector('img').onclick = () => openLightbox(list.map(x => ({ image_url: x.dataUrl, caption: '' })), i);
         card.querySelector('.thumb-del').onclick = () => { list.splice(i, 1); renderNewThumbs(containerId, list); };
-        card.querySelector('.move-l').onclick = () => { if (i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; renderNewThumbs(containerId, list); } };
-        card.querySelector('.move-r').onclick = () => { if (i < list.length - 1) { [list[i], list[i + 1]] = [list[i + 1], list[i]]; renderNewThumbs(containerId, list); } };
+        card.querySelector('.move-l').onclick = () => {
+          if (i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; renderNewThumbs(containerId, list); }
+        };
+        card.querySelector('.move-r').onclick = () => {
+          if (i < list.length - 1) { [list[i], list[i + 1]] = [list[i + 1], list[i]]; renderNewThumbs(containerId, list); }
+        };
         el.appendChild(card);
       });
     }
+
     function renderExistingEditThumbs() {
-      const el = document.getElementById('existingPhotoThumbs'); el.innerHTML = '';
-      if (!existingEditPhotos.length) { el.innerHTML = '<span class="status">既存写真はありません</span>'; return; }
+      const el = document.getElementById('existingPhotoThumbs');
+      el.innerHTML = '';
+      if (!existingEditPhotos.length) {
+        el.innerHTML = '<span class="status">既存写真はありません</span>';
+        return;
+      }
       existingEditPhotos.forEach((p, i) => {
-        const card = document.createElement('div'); card.className = 'thumb-card';
-        card.innerHTML = `<div class="thumb-wrap"><img src="${escapeAttr(p.image_url)}" alt="" /><button type="button" class="thumb-del">×</button></div><div class="thumb-order"><button type="button" class="move-l">←</button><button type="button" class="move-r">→</button></div>`;
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${escapeAttr(p.image_url)}" alt="" />
+            <button type="button" class="thumb-del">×</button>
+          </div>
+          <div class="thumb-order">
+            <button type="button" class="move-l">←</button>
+            <button type="button" class="move-r">→</button>
+          </div>
+        `;
         card.querySelector('img').onclick = () => openLightbox(existingEditPhotos, i);
         card.querySelector('.thumb-del').onclick = () => { existingEditPhotos.splice(i, 1); renderExistingEditThumbs(); };
-        card.querySelector('.move-l').onclick = () => { if (i > 0) { [existingEditPhotos[i - 1], existingEditPhotos[i]] = [existingEditPhotos[i], existingEditPhotos[i - 1]]; renderExistingEditThumbs(); } };
-        card.querySelector('.move-r').onclick = () => { if (i < existingEditPhotos.length - 1) { [existingEditPhotos[i], existingEditPhotos[i + 1]] = [existingEditPhotos[i + 1], existingEditPhotos[i]]; renderExistingEditThumbs(); } };
+        card.querySelector('.move-l').onclick = () => {
+          if (i > 0) { [existingEditPhotos[i - 1], existingEditPhotos[i]] = [existingEditPhotos[i], existingEditPhotos[i - 1]]; renderExistingEditThumbs(); }
+        };
+        card.querySelector('.move-r').onclick = () => {
+          if (i < existingEditPhotos.length - 1) { [existingEditPhotos[i], existingEditPhotos[i + 1]] = [existingEditPhotos[i + 1], existingEditPhotos[i]]; renderExistingEditThumbs(); }
+        };
         el.appendChild(card);
       });
     }
+
     document.getElementById('pickPhotoBtn').onclick = () => document.getElementById('photoInput').click();
     document.getElementById('photoInput').onchange = async (e) => {
       const added = await Promise.all(Array.from(e.target.files).slice(0, 3 - draftPhotos.length).map(blobToCompressedDataUrl));
-      draftPhotos = draftPhotos.concat(added).slice(0, 3); renderNewThumbs('draftThumbs', draftPhotos); e.target.value = '';
+      draftPhotos = draftPhotos.concat(added).slice(0, 3);
+      renderNewThumbs('draftThumbs', draftPhotos);
+      e.target.value = '';
     };
     document.getElementById('editPhotoBtn').onclick = () => document.getElementById('editPhotoInput').click();
     document.getElementById('editPhotoInput').onchange = async (e) => {
       const added = await Promise.all(Array.from(e.target.files).slice(0, 5 - editPhotos.length).map(blobToCompressedDataUrl));
-      editPhotos = editPhotos.concat(added).slice(0, 5); renderNewThumbs('editThumbs', editPhotos); e.target.value = '';
+      editPhotos = editPhotos.concat(added).slice(0, 5);
+      renderNewThumbs('editThumbs', editPhotos);
+      e.target.value = '';
     };
+
     async function pasteInto(targetList, maxCount, containerId) {
       if (!navigator.clipboard || !navigator.clipboard.read) { showToast('Ctrl+V で貼り付けてください'); return; }
       try {
-        const items = await navigator.clipboard.read(); let added = 0;
+        const items = await navigator.clipboard.read();
+        let added = 0;
         for (const item of items) {
           const t = item.types.find(x => x.startsWith('image/'));
           if (!t || targetList.length >= maxCount) continue;
-          targetList.push(await blobToCompressedDataUrl(await item.getType(t))); added++;
+          targetList.push(await blobToCompressedDataUrl(await item.getType(t)));
+          added++;
         }
         if (added) { renderNewThumbs(containerId, targetList); showToast(`${added}枚追加しました`); }
       } catch (_) { showToast('Ctrl+V も試してください'); }
     }
     document.getElementById('pastePhotoBtn').onclick = () => pasteInto(draftPhotos, 3, 'draftThumbs');
     document.getElementById('editPastePhotoBtn').onclick = () => pasteInto(editPhotos, 5, 'editThumbs');
+
     window.addEventListener('paste', async (e) => {
       const isInput = !document.getElementById('inputView').classList.contains('hidden');
       const isEdit = !document.getElementById('editCard').classList.contains('hidden');
       if (!isInput && !isEdit) return;
-      const list = isEdit ? editPhotos : draftPhotos, max = isEdit ? 5 : 3, cid = isEdit ? 'editThumbs' : 'draftThumbs';
+      const list = isEdit ? editPhotos : draftPhotos;
+      const max = isEdit ? 5 : 3;
+      const cid = isEdit ? 'editThumbs' : 'draftThumbs';
       let added = 0;
       for (const item of ((e.clipboardData && e.clipboardData.items) || [])) {
         if (!item.type || !item.type.startsWith('image/') || list.length >= max) continue;
-        const blob = item.getAsFile(); if (blob) { list.push(await blobToCompressedDataUrl(blob)); added++; }
+        const blob = item.getAsFile();
+        if (blob) { list.push(await blobToCompressedDataUrl(blob)); added++; }
       }
       if (added) { renderNewThumbs(cid, list); showToast(`${added}枚貼り付けました`); }
     });
 
-    function switchTab(tab, opts = {}) {
+    // --- タブ切替 ---
+    function switchTab(tab) {
       const isInput = tab === 'input';
       document.getElementById('inputView').classList.toggle('hidden', !isInput);
       document.getElementById('browseView').classList.toggle('hidden', isInput);
       document.getElementById('tabInput').classList.toggle('active', isInput);
       document.getElementById('tabBrowse').classList.toggle('active', !isInput);
-      if (!isInput) {
-        stopCamera();
-        loadRecords();
-      } else {
-        stopEditCamera(true);
-        const isVideo = document.getElementById('recordType').value === 'video_lesson';
-        if (isVideo) {
-          stopCamera();
-        } else if (opts.autoStartCamera !== false) {
-          startCamera();
-        }
-      }
+      if (!isInput) { stopCamera(); loadRecords(); }
+      else { stopEditCamera(true); startCamera(); }
     }
     document.getElementById('tabInput').onclick = () => switchTab('input');
     document.getElementById('tabBrowse').onclick = () => switchTab('browse');
-    document.getElementById('recordType').onchange = (e) => {
-      const isVideo = e.target.value === 'video_lesson';
-      document.getElementById('videoFields').classList.toggle('hidden', !isVideo);
-      if (isVideo) stopCamera();
-      else startCamera();
-    };
+    document.getElementById('recordType').onchange = (e) =>
+      document.getElementById('videoFields').classList.toggle('hidden', e.target.value !== 'video_lesson');
 
     // --- 保存 ---
-    function clearInputDraft() {
-      draftPhotos = []; renderNewThumbs('draftThumbs', draftPhotos);
+    async function saveNewRecord(useAiFields) {
+      const recordType = document.getElementById('recordType').value;
+      const rawText = document.getElementById('rawText').value.trim();
+      const bodyText = useAiFields ? document.getElementById('aiText').value.trim() : rawText;
+      const subject = (useAiFields ? document.getElementById('aiSummary').value : document.getElementById('inputSubject').value).trim()
+        || deriveSubject({ text: bodyText });
+      const importance = parseInt(document.getElementById(useAiFields ? 'aiImportance' : 'inputImportance').value, 10) || 3;
+
+      await callGas({
+        action: 'create',
+        record_type: recordType,
+        genre: useAiFields ? document.getElementById('aiGenre').value : 'その他・未分類',
+        importance,
+        summary_short: subject,
+        text: bodyText,
+        raw_text: rawText,
+        source_url: document.getElementById('sourceUrl').value.trim(),
+        source_title: document.getElementById('sourceTitle').value.trim(),
+        photos: draftPhotos
+      });
+      draftPhotos = [];
+      renderNewThumbs('draftThumbs', draftPhotos);
       ['inputSubject', 'rawText', 'sourceUrl', 'sourceTitle', 'aiText', 'aiSummary'].forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('aiReviewCard').classList.add('hidden');
-    }
-    async function saveNewRecord(useAiFields) {
-      const recordType = document.getElementById('recordType').value, rawText = document.getElementById('rawText').value.trim();
-      const bodyText = useAiFields ? document.getElementById('aiText').value.trim() : rawText;
-      const subject = (useAiFields ? document.getElementById('aiSummary').value : document.getElementById('inputSubject').value).trim() || deriveSubject({ text: bodyText });
-      const importance = parseInt(document.getElementById(useAiFields ? 'aiImportance' : 'inputImportance').value, 10) || 3;
-      const genre = useAiFields ? document.getElementById('aiGenre').value : (document.getElementById('inputGenre').value || 'その他・未分類');
-      const res = await callGas({
-        action: 'create', record_type: recordType, genre, importance, summary_short: subject, text: bodyText, raw_text: rawText,
-        source_url: document.getElementById('sourceUrl').value.trim(), source_title: document.getElementById('sourceTitle').value.trim(), photos: draftPhotos
-      });
-      const createdId = res.record_id || (res.record && res.record.record_id) || '';
-      lastSavedRecord = { record_id: createdId, genre, importance, summary_short: subject, text: bodyText, created_at: new Date().toISOString() };
-      if (createdId) saveImportanceOverride(createdId, importance);
-      updateLastRecordUi(); clearInputDraft(); showToast('新規保存しました');
-    }
-    async function appendToLastRecord() {
-      if (!lastSavedRecord || !lastSavedRecord.record_id) return;
-      const appendRaw = document.getElementById('rawText').value.trim();
-      const importance = parseInt(document.getElementById('inputImportance').value, 10) || getImportance(lastSavedRecord);
-      const stamp = formatShortDate(new Date().toISOString()), baseText = lastSavedRecord.text || '';
-      const finalText = (appendRaw || draftPhotos.length > 0) ? `${baseText.trim()}${baseText.trim() ? '\n\n' : ''}[追記 ${stamp} | 写真:${draftPhotos.length}枚]\n${appendRaw}` : baseText;
-      await callGas({
-        action: 'update', record_id: lastSavedRecord.record_id, genre: lastSavedRecord.genre || 'その他・未分類', importance,
-        summary_short: document.getElementById('inputSubject').value.trim() || deriveSubject({ summary_short: lastSavedRecord.summary_short, text: finalText }),
-        text: finalText, append_raw_text: appendRaw, photos: draftPhotos
-      });
-      saveImportanceOverride(lastSavedRecord.record_id, importance);
-      lastSavedRecord.text = finalText; lastSavedRecord.importance = importance;
-      updateLastRecordUi(); clearInputDraft(); showToast('直前レコードに追記保存しました');
+      showToast('保存しました');
     }
     document.getElementById('directSaveBtn').onclick = () => saveNewRecord(false).catch(e => showToast(e.message));
     document.getElementById('saveNewBtn').onclick = () => saveNewRecord(true).catch(e => showToast(e.message));
-    document.getElementById('appendLastSaveBtn').onclick = () => appendToLastRecord().catch(e => showToast(e.message));
-    document.getElementById('clearDraftBtn').onclick = clearInputDraft;
+    document.getElementById('clearDraftBtn').onclick = () => {
+      draftPhotos = [];
+      renderNewThumbs('draftThumbs', draftPhotos);
+      ['inputSubject', 'rawText', 'sourceUrl', 'sourceTitle'].forEach(id => { document.getElementById(id).value = ''; });
+    };
+
     document.getElementById('aiFormatBtn').onclick = async () => {
       try {
         showToast('AIで整形中...');
-        const { result } = await callGas({ action: 'ai_format_new', record_type: document.getElementById('recordType').value, source_url: document.getElementById('sourceUrl').value.trim(), raw_text: document.getElementById('rawText').value.trim(), photos: draftPhotos });
-        const cat = findOrCreateCategoryByName(result.genre || document.getElementById('inputGenre').value);
-        populateGenreSelects();
-        document.getElementById('aiGenre').value = cat.name;
+        const { result } = await callGas({
+          action: 'ai_format_new',
+          record_type: document.getElementById('recordType').value,
+          source_url: document.getElementById('sourceUrl').value.trim(),
+          raw_text: document.getElementById('rawText').value.trim(),
+          photos: draftPhotos
+        });
+        if (genres.includes(result.genre)) document.getElementById('aiGenre').value = result.genre;
         document.getElementById('aiImportance').value = document.getElementById('inputImportance').value;
         document.getElementById('aiSubGenre').value = result.sub_genre || '';
         document.getElementById('aiSummary').value = result.summary_short || deriveSubject({ text: result.text || document.getElementById('rawText').value });
@@ -1165,214 +974,143 @@
       } catch (err) { showToast(err.message); }
     };
 
-    // --- 一覧 ---
+    // --- 一覧（確実な分類フィルタ＋重要度/日付ソート） ---
     async function loadRecords() {
       try {
         const data = await callGas({ action: 'list', genre: '' });
-        const impMap = readJsonMap(IMPORTANCE_STORAGE_KEY), parentMap = readJsonMap(PARENT_STORAGE_KEY);
-        recordsCache = (data.records || []).map(r => ({
-          ...r,
-          importance: impMap[r.record_id] !== undefined ? impMap[r.record_id] : r.importance,
-          parent_record_id: Object.prototype.hasOwnProperty.call(parentMap, r.record_id) ? parentMap[r.record_id] : (r.parent_record_id || '')
-        }));
-        recordsCache.forEach(r => { if (r.genre) findOrCreateCategoryByName(r.genre); });
-        if (!lastSavedRecord && recordsCache.length) { lastSavedRecord = recordsCache[0]; updateLastRecordUi(); }
-        populateGenreSelects(); renderGallery();
+        if (Array.isArray(data.genres) && data.genres.length) genres = data.genres;
+        recordsCache = data.records || [];
+        populateGenreSelects();
+        renderGallery();
         if (activeDetailId) openDetail(activeDetailId, false);
       } catch (err) { showToast('読み込み失敗: ' + err.message); }
     }
-    function compareRecords(a, b) {
-      if (sortMode === 'importance') { const diff = getImportance(b) - getImportance(a); if (diff !== 0) return diff; }
-      return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
-    }
-    function formatGenreDisplay(genreName) {
-      const cat = categories.find(c => c.name === genreName || getCategoryLabel(c) === genreName);
-      return cat ? getCategoryLabel(cat) : genreName;
-    }
-    function renderGalleryRowHtml(r, isChild, childCount) {
-      const photos = r.photos || [];
-      const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
-      const extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
-      const textLine = String(r.text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
-      const isOpen = expandedListParents.has(r.record_id);
-      const childBtn = (!isChild && viewMode === 'tree' && childCount > 0)
-        ? `<button type="button" class="child-count-btn ${isOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleListChildren('${escapeAttr(r.record_id)}')">+${childCount}</button>` : '';
-      return `
-        <div class="gallery-row ${isChild ? 'is-child' : ''}" draggable="true" data-id="${escapeAttr(r.record_id)}" onclick="openDetail('${escapeAttr(r.record_id)}')">
-          <div class="drag-handle" title="ドラッグ：親に重ねて子化 / 左へ引き抜いて解除">⋮⋮</div>
-          <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
-          <div class="imp-badge">★${getImportance(r)}</div>
-          <div class="g-genre"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span></div>
-          <div class="g-subject">${isChild ? '<span class="child-mark">└</span>' : ''}${escapeHtml(deriveSubject(r))}${childBtn}</div>
-          <div class="g-text">${escapeHtml(textLine)}</div>
-          <div class="g-thumbs">${mini}${extra}</div>
-        </div>
-      `;
-    }
-    window.toggleListChildren = (parentId) => {
-      if (expandedListParents.has(parentId)) expandedListParents.delete(parentId); else expandedListParents.add(parentId);
-      renderGallery();
-    };
-    function renderGallery() {
-      const el = document.getElementById('recordsGallery');
-      const filtered = recordsCache.filter(r => matchesGenreFilter(r.genre));
-      if (!filtered.length) { el.innerHTML = '<div class="card" style="margin:0;border:0;">該当する記録がありません。</div>'; return; }
-      if (viewMode === 'flat') {
-        el.innerHTML = filtered.slice().sort(compareRecords).map(r => renderGalleryRowHtml(r, false, 0)).join('');
-      } else {
-        const parents = filtered.filter(r => !isChildRecord(r)).sort(compareRecords);
-        let html = '';
-        parents.forEach(p => {
-          const kids = getChildrenOf(p.record_id).sort(compareRecords);
-          html += renderGalleryRowHtml(p, false, kids.length);
-          if (expandedListParents.has(p.record_id)) kids.forEach(k => { html += renderGalleryRowHtml(k, true, 0); });
-        });
-        el.innerHTML = html;
-      }
-      bindRowDragEvents();
-    }
-    function canAttachAsChild(dragId, targetId) {
-      if (!dragId || !targetId || dragId === targetId) return false;
-      const dragRec = recordsCache.find(r => r.record_id === dragId), targetRec = recordsCache.find(r => r.record_id === targetId);
-      if (!dragRec || !targetRec || isChildRecord(targetRec) || getChildrenOf(dragId).length > 0) return false;
-      return true;
-    }
-    function bindRowDragEvents() {
-      const wrap = document.getElementById('recordsGallery'), rows = wrap.querySelectorAll('.gallery-row');
-      rows.forEach(row => {
-        row.addEventListener('dragstart', (e) => {
-          draggedRecordId = row.dataset.id || ''; dragStartX = e.clientX || 0;
-          if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedRecordId); }
-        });
-        row.addEventListener('drag', (e) => {
-          if (!draggedRecordId || !e.clientX) return;
-          const rec = recordsCache.find(r => r.record_id === draggedRecordId), wrapRect = wrap.getBoundingClientRect();
-          row.classList.toggle('detach-ready', !!(rec && isChildRecord(rec) && ((e.clientX < wrapRect.left + 80) || ((dragStartX - e.clientX) > 140))));
-        });
-        row.addEventListener('dragover', (e) => {
-          if (!canAttachAsChild(draggedRecordId, row.dataset.id || '')) return;
-          e.preventDefault(); row.classList.add('drag-over');
-        });
-        row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
-        row.addEventListener('drop', async (e) => {
-          const targetId = row.dataset.id || '', childId = draggedRecordId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || '';
-          row.classList.remove('drag-over', 'detach-ready'); draggedRecordId = '';
-          if (!canAttachAsChild(childId, targetId)) return;
-          e.preventDefault(); e.stopPropagation(); await attachChildToParent(childId, targetId);
-        });
-        row.addEventListener('dragend', async (e) => {
-          const id = draggedRecordId || row.dataset.id || '', rec = recordsCache.find(r => r.record_id === id), wrapRect = wrap.getBoundingClientRect();
-          const pulledLeft = e.clientX > 0 && ((e.clientX < wrapRect.left + 80) || ((dragStartX - e.clientX) > 140));
-          rows.forEach(r => r.classList.remove('drag-over', 'detach-ready')); draggedRecordId = '';
-          if (rec && isChildRecord(rec) && pulledLeft) await detachChild(id);
-        });
+
+    function getFilteredSortedRecords() {
+      const filtered = activeGenre
+        ? recordsCache.filter(r => String(r.genre || '').trim() === activeGenre)
+        : recordsCache.slice();
+      return filtered.sort((a, b) => {
+        if (sortMode === 'importance') {
+          const diff = getImportance(b) - getImportance(a);
+          if (diff !== 0) return diff;
+        }
+        return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
       });
     }
-    async function attachChildToParent(childId, parentId) {
-      const child = recordsCache.find(r => r.record_id === childId), parent = recordsCache.find(r => r.record_id === parentId);
-      if (!child || !parent) return;
-      saveParentLink(childId, parentId); child.parent_record_id = parentId; expandedListParents.add(parentId);
-      renderGallery(); showToast(`「${deriveSubject(parent)}」の子として登録しました`);
-      try { await callGas({ action: 'update', record_id: childId, genre: child.genre, importance: getImportance(child), summary_short: child.summary_short || deriveSubject(child), text: child.text || '', parent_record_id: parentId }); } catch (_) {}
-    }
-    async function detachChild(childId) {
-      const child = recordsCache.find(r => r.record_id === childId); if (!child) return;
-      saveParentLink(childId, ''); child.parent_record_id = ''; detailOpenChildren.delete(childId);
-      renderGallery(); showToast('親から解除しました');
-      try { await callGas({ action: 'update', record_id: childId, parent_record_id: '' }); } catch (_) {}
+
+    function renderGallery() {
+      const el = document.getElementById('recordsGallery');
+      const list = getFilteredSortedRecords();
+      if (!list.length) {
+        el.innerHTML = '<div class="card" style="margin:0;border:0;">該当する記録がありません。</div>';
+        return;
+      }
+      el.innerHTML = list.map((r) => {
+        const photos = r.photos || [];
+        const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
+        const extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
+        const textLine = String(r.text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
+        return `
+          <div class="gallery-row" onclick="openDetail('${escapeAttr(r.record_id)}')">
+            <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
+            <div class="imp-badge">★${getImportance(r)}</div>
+            <div class="g-genre"><span class="pill">${escapeHtml(r.genre)}</span></div>
+            <div class="g-subject">${escapeHtml(deriveSubject(r))}</div>
+            <div class="g-text">${escapeHtml(textLine)}</div>
+            <div class="g-thumbs">${mini}${extra}</div>
+          </div>
+        `;
+      }).join('');
     }
 
-    // --- 詳細表示（親・子それぞれ独立した展開/収縮） ---
-    function parseBlocks(text, fallbackDate) {
-      const raw = String(text || '').trim(), markerRe = /\[追記\s+([^\]]+?)(?:\s*\|\s*写真:(\d+)枚)?\]/g, matches = [];
-      let m; while ((m = markerRe.exec(raw)) !== null) matches.push({ index: m.index, full: m[0], stamp: m[1].trim(), photoCount: m[2] ? parseInt(m[2], 10) : null });
-      const baseStamp = formatShortDate(fallbackDate);
-      if (!matches.length) return [{ label: baseStamp, body: raw, isAppend: false, photoCount: null }];
-      const blocks = [{ label: baseStamp, body: raw.slice(0, matches[0].index).trim(), isAppend: false, photoCount: null }];
+    // --- 詳細表示（塊表示） ---
+    function parseBlocks(text) {
+      const raw = String(text || '').trim();
+      const markerRe = /\[追記\s+([^\]]+?)(?:\s*\|\s*写真:(\d+)枚)?\]/g;
+      const matches = [];
+      let m;
+      while ((m = markerRe.exec(raw)) !== null) {
+        matches.push({ index: m.index, full: m[0], stamp: m[1].trim(), photoCount: m[2] ? parseInt(m[2], 10) : null });
+      }
+      if (!matches.length) return [{ label: '本文', body: raw, isAppend: false, photoCount: null }];
+      const blocks = [{ label: '本文', body: raw.slice(0, matches[0].index).trim(), isAppend: false, photoCount: null }];
       for (let i = 0; i < matches.length; i++) {
-        const start = matches[i].index + matches[i].full.length, end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
-        blocks.push({ label: matches[i].stamp, body: raw.slice(start, end).trim(), isAppend: true, photoCount: matches[i].photoCount });
+        const start = matches[i].index + matches[i].full.length;
+        const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
+        blocks.push({ label: `追記 (${matches[i].stamp})`, body: raw.slice(start, end).trim(), isAppend: true, photoCount: matches[i].photoCount });
       }
       return blocks;
     }
+
     function buildChunkedBlocks(record) {
-      const photos = (record.photos || []).slice(), blocks = parseBlocks(record.text || '', record.created_at || record.updated_at);
+      const photos = (record.photos || []).slice();
+      const blocks = parseBlocks(record.text || '');
       if (blocks.length === 1) return [{ ...blocks[0], photos }];
-      const result = blocks.map(b => ({ ...b, photos: [] })); let remaining = photos.slice();
-      for (let i = result.length - 1; i >= 0; i--) { const c = result[i].photoCount; if (typeof c === 'number' && c > 0) result[i].photos = remaining.splice(Math.max(0, remaining.length - c), c); }
+      const result = blocks.map(b => ({ ...b, photos: [] }));
+      let remaining = photos.slice();
+      for (let i = result.length - 1; i >= 0; i--) {
+        const c = result[i].photoCount;
+        if (typeof c === 'number' && c > 0) {
+          result[i].photos = remaining.splice(Math.max(0, remaining.length - c), c);
+        }
+      }
       if (remaining.length) result[0].photos = remaining.concat(result[0].photos);
       return result;
     }
-    function renderRecordBodyHtml(r) {
-      const allPhotos = r.photos || [], blocks = buildChunkedBlocks(r);
+
+    window.openDetail = (recordId, scrollTop = true) => {
+      const r = recordsCache.find(x => x.record_id === recordId);
+      if (!r) return;
+      activeDetailId = recordId;
+      document.getElementById('galleryListView').classList.add('hidden');
+      document.getElementById('editCard').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
+
+      const allPhotos = r.photos || [];
+      const blocks = buildChunkedBlocks(r);
       const blocksHtml = blocks.map(b => `
         <div class="entry-block ${b.isAppend ? 'is-append' : ''}">
-          ${b.label ? `<div class="entry-meta">${escapeHtml(b.label)}</div>` : ''}
+          <div class="entry-meta">${escapeHtml(b.label)}</div>
           ${b.body ? `<div class="entry-text">${escapeHtml(b.body)}</div>` : ''}
-          ${b.photos.length ? `<div class="equal-grid">${b.photos.map(p => `<img src="${escapeAttr(p.image_url)}" onclick="openLightboxByRecord('${escapeAttr(r.record_id)}', ${Math.max(0, allPhotos.indexOf(p))})" alt="" />`).join('')}</div>` : ''}
+          ${b.photos.length ? `<div class="equal-grid">${b.photos.map(p => {
+            const idx = allPhotos.indexOf(p);
+            return `<img src="${escapeAttr(p.image_url)}" onclick="openLightboxByRecord('${escapeAttr(r.record_id)}', ${idx >= 0 ? idx : 0})" alt="" />`;
+          }).join('')}</div>` : ''}
         </div>
       `).join('');
-      return `
+
+      document.getElementById('detailCard').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div style="display:flex;gap:6px;align-items:center;"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span><span class="imp-badge">★${getImportance(r)}</span></div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="pill">${escapeHtml(r.genre)}</span>
+            <span class="imp-badge">重要度 ${getImportance(r)} / 10</span>
+          </div>
           <span class="status">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</span>
         </div>
         <div class="detail-subject">${escapeHtml(deriveSubject(r))}</div>
         <div class="entry-stack">${blocksHtml}</div>
       `;
-    }
-    window.toggleDetailParent = () => { detailParentOpen = !detailParentOpen; if (activeDetailId) openDetail(activeDetailId, false); };
-    window.toggleDetailChild = (childId) => {
-      if (detailOpenChildren.has(childId)) detailOpenChildren.delete(childId); else detailOpenChildren.add(childId);
-      if (activeDetailId) openDetail(activeDetailId, false);
-    };
-    window.openDetail = (recordId, scrollTop = true) => {
-      const r = recordsCache.find(x => x.record_id === recordId); if (!r) return;
-      const isFirstOpen = activeDetailId !== recordId;
-      activeDetailId = recordId;
-      const pid = getParentId(r), parentRec = pid ? recordsCache.find(x => x.record_id === pid) : null, rootParent = parentRec || r;
-      if (isFirstOpen) { detailParentOpen = !parentRec; detailOpenChildren = parentRec ? new Set([r.record_id]) : new Set(); }
-      document.getElementById('galleryListView').classList.add('hidden');
-      document.getElementById('editCard').classList.add('hidden');
-      document.getElementById('detailView').classList.remove('hidden');
-
-      const detachBtn = document.getElementById('detachParentBtn'), detachTarget = parentRec ? r.record_id : '';
-      detachBtn.classList.toggle('hidden', !detachTarget);
-      detachBtn.onclick = async () => { await detachChild(detachTarget); openDetail(rootParent.record_id, false); };
-
-      document.getElementById('detailCard').innerHTML = `
-        <div class="collapse-bar" onclick="toggleDetailParent()">
-          <span class="collapse-title">${detailParentOpen ? '▼ ' : '▶ '}親：${escapeHtml(deriveSubject(rootParent))}</span>
-          <span class="imp-badge">★${getImportance(rootParent)}</span>
-        </div>
-        ${detailParentOpen ? `<div style="margin-top:10px;">${renderRecordBodyHtml(rootParent)}</div>` : ''}
-      `;
-      const kids = getChildrenOf(rootParent.record_id).sort(compareRecords), panel = document.getElementById('detailChildrenPanel');
-      if (kids.length) {
-        panel.classList.remove('hidden');
-        panel.innerHTML = kids.map(k => {
-          const isOpen = detailOpenChildren.has(k.record_id);
-          return `<div class="child-item"><div class="collapse-bar" onclick="toggleDetailChild('${escapeAttr(k.record_id)}')"><span class="collapse-title">${isOpen ? '▼ ' : '▶ '}子：${escapeHtml(deriveSubject(k))}</span><span class="imp-badge">★${getImportance(k)}</span></div>${isOpen ? `<div class="child-body">${renderRecordBodyHtml(k)}</div>` : ''}</div>`;
-        }).join('');
-      } else { panel.classList.add('hidden'); panel.innerHTML = ''; }
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    document.querySelectorAll('.back-to-list-btn').forEach(btn => {
-      btn.onclick = () => {
-        activeDetailId = '';
-        document.getElementById('detailView').classList.add('hidden');
-        document.getElementById('editCard').classList.add('hidden');
-        document.getElementById('galleryListView').classList.remove('hidden');
-      };
-    });
+    document.getElementById('backToGalleryBtn').onclick = () => {
+      activeDetailId = '';
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('editCard').classList.add('hidden');
+      document.getElementById('galleryListView').classList.remove('hidden');
+    };
     document.getElementById('detailEditBtn').onclick = () => { if (activeDetailId) openEdit(activeDetailId); };
 
-    // --- 編集・追記 ---
+    // --- 編集・追記（前文編集・既存写真削除/入替・追記保存） ---
     window.openEdit = (recordId) => {
-      const r = recordsCache.find(x => x.record_id === recordId); if (!r) return;
-      existingEditPhotos = (r.photos || []).map(p => ({ ...p })); editPhotos = [];
-      renderExistingEditThumbs(); renderNewThumbs('editThumbs', editPhotos); stopEditCamera(true);
+      const r = recordsCache.find(x => x.record_id === recordId);
+      if (!r) return;
+      existingEditPhotos = (r.photos || []).map(p => ({ ...p }));
+      editPhotos = [];
+      renderExistingEditThumbs();
+      renderNewThumbs('editThumbs', editPhotos);
+      stopEditCamera(true);
       document.getElementById('editRecordId').value = r.record_id;
       document.getElementById('editGenre').value = r.genre;
       document.getElementById('editImportance').value = String(getImportance(r));
@@ -1383,68 +1121,128 @@
       document.getElementById('editCard').scrollIntoView({ behavior: 'smooth' });
     };
     document.getElementById('closeEditBtn').onclick = () => { stopEditCamera(true); boxHide('editCard'); };
+
     document.getElementById('saveEditBtn').onclick = async () => {
-      const recordId = document.getElementById('editRecordId').value, target = recordsCache.find(x => x.record_id === recordId);
-      const baseText = document.getElementById('editText').value || '', appendRaw = (document.getElementById('editAppendRaw').value || '').trim();
+      const recordId = document.getElementById('editRecordId').value;
+      const baseText = document.getElementById('editText').value || '';
+      const appendRaw = (document.getElementById('editAppendRaw').value || '').trim();
       const stamp = formatShortDate(new Date().toISOString());
-      const finalText = (appendRaw || editPhotos.length > 0) ? `${baseText.trim()}${baseText.trim() ? '\n\n' : ''}[追記 ${stamp} | 写真:${editPhotos.length}枚]\n${appendRaw}` : baseText;
+      const finalText = (appendRaw || editPhotos.length > 0)
+        ? `${baseText.trim()}${baseText.trim() ? '\n\n' : ''}[追記 ${stamp} | 写真:${editPhotos.length}枚]\n${appendRaw}`
+        : baseText;
       const subject = document.getElementById('editSubject').value.trim() || deriveSubject({ text: finalText });
       const importance = parseInt(document.getElementById('editImportance').value, 10) || 3;
-      const parentId = target ? getParentId(target) : '';
+
       try {
-        await callGas({ action: 'update', record_id: recordId, genre: document.getElementById('editGenre').value, importance, parent_record_id: parentId, summary_short: subject, text: finalText, append_raw_text: appendRaw, keep_photos: existingEditPhotos, photos: editPhotos });
-        saveImportanceOverride(recordId, importance);
-        if (lastSavedRecord && lastSavedRecord.record_id === recordId) { lastSavedRecord.importance = importance; lastSavedRecord.text = finalText; lastSavedRecord.summary_short = subject; updateLastRecordUi(); }
-        stopEditCamera(true); boxHide('editCard'); showToast('上書き保存しました');
-        await loadRecords(); openDetail(recordId, false);
+        await callGas({
+          action: 'update',
+          record_id: recordId,
+          genre: document.getElementById('editGenre').value,
+          importance,
+          summary_short: subject,
+          text: finalText,
+          append_raw_text: appendRaw,
+          keep_photos: existingEditPhotos,
+          photos: editPhotos
+        });
+        stopEditCamera(true);
+        boxHide('editCard');
+        showToast('上書き保存しました');
+        await loadRecords();
+        openDetail(recordId, false);
       } catch (err) { showToast(err.message); }
     };
 
-    // --- ライトボックス ---
-    window.openLightboxByRecord = (recordId, idx) => { const r = recordsCache.find(x => x.record_id === recordId); if (r && r.photos && r.photos.length) openLightbox(r.photos, idx); };
+    // --- ライトボックス（スライド＋2本指ピンチズーム） ---
+    window.openLightboxByRecord = (recordId, idx) => {
+      const r = recordsCache.find(x => x.record_id === recordId);
+      if (r && r.photos && r.photos.length) openLightbox(r.photos, idx);
+    };
     function openLightbox(photos, idx) {
-      lbPhotos = photos || []; lbIndex = Math.max(0, Math.min(idx || 0, lbPhotos.length - 1));
-      document.getElementById('lbTrack').innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" alt="" /></div>`).join('');
-      document.getElementById('lightbox').classList.remove('hidden'); updateLightboxSlide(false);
+      lbPhotos = photos || [];
+      lbIndex = Math.max(0, Math.min(idx || 0, lbPhotos.length - 1));
+      const track = document.getElementById('lbTrack');
+      track.innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" alt="" /></div>`).join('');
+      document.getElementById('lightbox').classList.remove('hidden');
+      resetZoom();
+      updateLightboxSlide(false);
     }
-    function applyImageTransform() { const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`); if (img) img.style.transform = `translate(${panX}px, ${panY}px) scale(${currentScale.toFixed(2)})`; }
-    function resetZoom() { currentScale = 1; pinchStartScale = 1; panX = 0; panY = 0; document.querySelectorAll('#lbTrack img').forEach(img => { img.style.transform = 'translate(0px, 0px) scale(1)'; }); }
+    function resetZoom() {
+      currentScale = 1;
+      pinchStartScale = 1;
+      document.querySelectorAll('#lbTrack img').forEach(img => { img.style.transform = 'scale(1)'; });
+    }
     function updateLightboxSlide(animate = true) {
-      resetZoom(); const track = document.getElementById('lbTrack'); track.classList.toggle('dragging', !animate); track.style.transform = `translateX(${-lbIndex * 100}%)`;
+      resetZoom();
+      const track = document.getElementById('lbTrack');
+      track.classList.toggle('dragging', !animate);
+      track.style.transform = `translateX(${-lbIndex * 100}%)`;
       document.getElementById('lbCounter').textContent = `${lbIndex + 1} / ${lbPhotos.length}`;
       document.getElementById('lbCaption').textContent = (lbPhotos[lbIndex] && lbPhotos[lbIndex].caption) || '';
-      document.getElementById('lbPrev').classList.toggle('hidden', lbIndex <= 0); document.getElementById('lbNext').classList.toggle('hidden', lbIndex >= lbPhotos.length - 1);
+      document.getElementById('lbPrev').classList.toggle('hidden', lbIndex <= 0);
+      document.getElementById('lbNext').classList.toggle('hidden', lbIndex >= lbPhotos.length - 1);
     }
-    document.getElementById('lbResetZoom').onclick = resetZoom;
     document.getElementById('lbClose').onclick = () => boxHide('lightbox');
     document.getElementById('lbPrev').onclick = () => { if (lbIndex > 0) { lbIndex--; updateLightboxSlide(true); } };
     document.getElementById('lbNext').onclick = () => { if (lbIndex < lbPhotos.length - 1) { lbIndex++; updateLightboxSlide(true); } };
+
     const lbViewport = document.getElementById('lbViewport');
-    function getTouchDist(touches) { return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY); }
+    function getTouchDist(touches) {
+      const dx = touches[0].clientX - touches[1].clientX;
+      const dy = touches[0].clientY - touches[1].clientY;
+      return Math.hypot(dx, dy);
+    }
     lbViewport.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 2) { lbDragging = false; isPanning = false; pinchStartDist = getTouchDist(e.touches); pinchStartScale = currentScale; return; }
-      const now = Date.now(); if (now - lastTapTime < 280) { resetZoom(); lastTapTime = 0; return; } lastTapTime = now;
-      const t = e.touches[0]; if (currentScale > 1) { isPanning = true; panStartX = t.clientX - panX; panStartY = t.clientY - panY; return; }
-      if (lbPhotos.length <= 1) return; lbDragging = true; lbStartX = t.clientX; lbDeltaX = 0; document.getElementById('lbTrack').classList.add('dragging');
+      if (e.touches.length === 2) {
+        lbDragging = false;
+        pinchStartDist = getTouchDist(e.touches);
+        pinchStartScale = currentScale;
+        return;
+      }
+      const now = Date.now();
+      if (now - lastTapTime < 280) { resetZoom(); }
+      lastTapTime = now;
+      if (currentScale > 1 || lbPhotos.length <= 1) return;
+      lbDragging = true;
+      lbStartX = e.touches[0].clientX;
+      lbDeltaX = 0;
+      document.getElementById('lbTrack').classList.add('dragging');
     }, { passive: true });
+
     lbViewport.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 2 && pinchStartDist > 0) { currentScale = Math.max(1, Math.min(4, pinchStartScale * (getTouchDist(e.touches) / pinchStartDist))); applyImageTransform(); return; }
-      if (isPanning && currentScale > 1) { const t = e.touches[0]; panX = t.clientX - panStartX; panY = t.clientY - panStartY; applyImageTransform(); return; }
-      if (!lbDragging) return; lbDeltaX = e.touches[0].clientX - lbStartX; const w = lbViewport.clientWidth || 1;
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        const nextScale = Math.max(1, Math.min(4, pinchStartScale * (getTouchDist(e.touches) / pinchStartDist)));
+        currentScale = nextScale;
+        const activeImg = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
+        if (activeImg) activeImg.style.transform = `scale(${currentScale.toFixed(2)})`;
+        return;
+      }
+      if (!lbDragging) return;
+      lbDeltaX = e.touches[0].clientX - lbStartX;
+      const w = lbViewport.clientWidth || 1;
       document.getElementById('lbTrack').style.transform = `translateX(${(-lbIndex * 100) + (lbDeltaX / w) * 100}%)`;
     }, { passive: true });
+
     lbViewport.addEventListener('touchend', (e) => {
-      if (e.touches.length < 2) pinchStartDist = 0; if (isPanning) { isPanning = false; return; } if (!lbDragging) return; lbDragging = false;
-      if (lbDeltaX < -55 && lbIndex < lbPhotos.length - 1) lbIndex++; else if (lbDeltaX > 55 && lbIndex > 0) lbIndex--; updateLightboxSlide(true);
+      if (e.touches.length < 2) pinchStartDist = 0;
+      if (!lbDragging) return;
+      lbDragging = false;
+      if (lbDeltaX < -55 && lbIndex < lbPhotos.length - 1) lbIndex++;
+      else if (lbDeltaX > 55 && lbIndex > 0) lbIndex--;
+      updateLightboxSlide(true);
     }, { passive: true });
-    lbViewport.addEventListener('mousedown', (e) => { if (currentScale <= 1 || e.button !== 0) return; isPanning = true; panStartX = e.clientX - panX; panStartY = e.clientY - panY; const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`); if (img) img.classList.add('panning'); });
-    window.addEventListener('mousemove', (e) => { if (!isPanning) return; panX = e.clientX - panStartX; panY = e.clientY - panStartY; applyImageTransform(); });
-    window.addEventListener('mouseup', () => { if (!isPanning) return; isPanning = false; const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`); if (img) img.classList.remove('panning'); });
 
-    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-    function escapeAttr(s) { return String(s || '').replace(/"/g, '&quot;'); }
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(s) {
+      return String(s || '').replace(/"/g, '&quot;');
+    }
 
-    initImportanceSelects(); populateGenreSelects(); syncControlButtons(); updateLastRecordUi(); syncMicUi(); initSpeech(); startCamera();
+    initImportanceSelects();
+    populateGenreSelects();
+    initSpeech();
+    startCamera();
   </script>
 </body>
 </html>
