@@ -88,6 +88,8 @@
     }
     textarea { min-height: 92px; resize: vertical; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .inline-add { display: flex; gap: 8px; align-items: center; }
+    .inline-add input { flex: 1; font-size: 14px; padding: 9px 10px; }
     button {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -423,13 +425,20 @@
           <input type="text" id="sourceTitle" placeholder="動画タイトル" />
         </div>
 
+        <label>分類カテゴリー</label>
+        <select id="inputGenre"></select>
+        <div class="inline-add" style="margin-top:6px;">
+          <input type="text" id="quickAddCatName" placeholder="新しい分類名を追加（例：米づくり）" />
+          <button type="button" class="soft" id="quickAddCatBtn">＋ 追加</button>
+        </div>
+
         <div class="camera-box" id="cameraBox">
           <video id="cameraVideo" autoplay playsinline muted></video>
           <div class="camera-bar">
-            <span id="cameraStatus">カメラ起動中...</span>
+            <span id="cameraStatus">カメラ待機中</span>
             <div style="display:flex;gap:6px;">
               <button type="button" class="primary" id="shutterBtn" style="padding:6px 12px;font-size:13px;">📷 シャッター</button>
-              <button type="button" id="toggleCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオフ</button>
+              <button type="button" id="toggleCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオン</button>
             </div>
           </div>
         </div>
@@ -475,9 +484,7 @@
         <textarea id="aiText"></textarea>
         <div class="row">
           <button type="button" class="primary" id="saveNewBtn">新規で保存</button>
-          <button type="button" class="soft" id="findSimilarBtn">🔍 似た記録を探す</button>
         </div>
-        <div id="similarBox"></div>
       </div>
     </section>
 
@@ -485,6 +492,7 @@
       <div class="toolbar">
         <div class="genre-bar" id="genreBar" title="ドラッグで順番を入れ替えられます"></div>
         <div class="controls-right">
+          <button type="button" class="primary hidden" id="createFromGenreBtn">＋ 新規作成</button>
           <button type="button" class="soft" id="toggleGenreMgrBtn">分類の追加・階層化</button>
           <div class="seg-group">
             <button type="button" class="primary" id="modeTreeBtn">親子モード</button>
@@ -772,8 +780,25 @@
       });
       return allowedNames.has(String(genreValue || '').trim());
     }
+    function getSelectedCategoryObj() {
+      if (!activeFilter.startsWith('cat:')) return null;
+      return getCategoryById(activeFilter.slice(4));
+    }
+    function syncCreateFromGenreButton() {
+      const btn = document.getElementById('createFromGenreBtn');
+      const cat = getSelectedCategoryObj();
+      if (!cat) {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      btn.textContent = `＋ 新規作成（${cat.name}）`;
+    }
     function populateGenreSelects() {
+      const prevInput = document.getElementById('inputGenre').value;
       const options = categories.map(c => `<option value="${escapeAttr(c.name)}">${escapeHtml(getCategoryLabel(c))}</option>`).join('');
+      document.getElementById('inputGenre').innerHTML = options;
+      if (prevInput && categories.some(c => c.name === prevInput)) document.getElementById('inputGenre').value = prevInput;
       document.getElementById('aiGenre').innerHTML = options;
       document.getElementById('editGenre').innerHTML = options;
 
@@ -826,6 +851,7 @@
           saveCategories(); populateGenreSelects();
         });
       });
+      syncCreateFromGenreButton();
     }
     window.setGenreFilter = (key) => {
       activeFilter = key; activeDetailId = '';
@@ -835,13 +861,31 @@
       populateGenreSelects(); renderGallery();
     };
     document.getElementById('toggleGenreMgrBtn').onclick = () => document.getElementById('genreManager').classList.toggle('hidden');
+    function addCategory(name, parentId = '') {
+      const clean = String(name || '').trim();
+      if (!clean) return null;
+      const existing = categories.find(c => c.name === clean && (c.parentId || '') === (parentId || ''));
+      if (existing) return existing;
+      const created = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name: clean, parentId: parentId || '' };
+      categories.push(created);
+      saveCategories(); populateGenreSelects();
+      return created;
+    }
+    document.getElementById('quickAddCatBtn').onclick = () => {
+      const input = document.getElementById('quickAddCatName');
+      const created = addCategory(input.value, '');
+      if (!created) return;
+      document.getElementById('inputGenre').value = created.name;
+      input.value = '';
+      showToast(`分類「${created.name}」を追加しました`);
+    };
     document.getElementById('addCatBtn').onclick = () => {
       const name = document.getElementById('newCatName').value.trim();
       const parentId = document.getElementById('newCatParent').value;
-      if (!name) return;
-      categories.push({ id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name, parentId });
-      saveCategories(); document.getElementById('newCatName').value = '';
-      populateGenreSelects(); showToast('分類を追加しました');
+      const created = addCategory(name, parentId);
+      if (!created) return;
+      document.getElementById('newCatName').value = '';
+      showToast('分類を追加しました');
     };
     document.getElementById('updateCatParentBtn').onclick = () => {
       const targetId = document.getElementById('editCatTarget').value;
@@ -850,6 +894,16 @@
       if (!cat || parentId === targetId) return;
       cat.parentId = parentId;
       saveCategories(); populateGenreSelects(); renderGallery(); showToast('階層を更新しました');
+    };
+    document.getElementById('createFromGenreBtn').onclick = () => {
+      const cat = getSelectedCategoryObj();
+      if (!cat) return;
+      clearInputDraft();
+      document.getElementById('recordType').value = 'standard';
+      document.getElementById('videoFields').classList.add('hidden');
+      document.getElementById('inputGenre').value = cat.name;
+      switchTab('input', { autoStartCamera: true });
+      showToast(`「${cat.name}」を選択して入力画面を開きました`);
     };
 
     function syncControlButtons() {
@@ -1028,17 +1082,33 @@
       if (added) { renderNewThumbs(cid, list); showToast(`${added}枚貼り付けました`); }
     });
 
-    function switchTab(tab) {
+    function switchTab(tab, opts = {}) {
       const isInput = tab === 'input';
       document.getElementById('inputView').classList.toggle('hidden', !isInput);
       document.getElementById('browseView').classList.toggle('hidden', isInput);
       document.getElementById('tabInput').classList.toggle('active', isInput);
       document.getElementById('tabBrowse').classList.toggle('active', !isInput);
-      if (!isInput) { stopCamera(); loadRecords(); } else { stopEditCamera(true); startCamera(); }
+      if (!isInput) {
+        stopCamera();
+        loadRecords();
+      } else {
+        stopEditCamera(true);
+        const isVideo = document.getElementById('recordType').value === 'video_lesson';
+        if (isVideo) {
+          stopCamera();
+        } else if (opts.autoStartCamera !== false) {
+          startCamera();
+        }
+      }
     }
     document.getElementById('tabInput').onclick = () => switchTab('input');
     document.getElementById('tabBrowse').onclick = () => switchTab('browse');
-    document.getElementById('recordType').onchange = (e) => document.getElementById('videoFields').classList.toggle('hidden', e.target.value !== 'video_lesson');
+    document.getElementById('recordType').onchange = (e) => {
+      const isVideo = e.target.value === 'video_lesson';
+      document.getElementById('videoFields').classList.toggle('hidden', !isVideo);
+      if (isVideo) stopCamera();
+      else startCamera();
+    };
 
     // --- 保存 ---
     function clearInputDraft() {
@@ -1051,7 +1121,7 @@
       const bodyText = useAiFields ? document.getElementById('aiText').value.trim() : rawText;
       const subject = (useAiFields ? document.getElementById('aiSummary').value : document.getElementById('inputSubject').value).trim() || deriveSubject({ text: bodyText });
       const importance = parseInt(document.getElementById(useAiFields ? 'aiImportance' : 'inputImportance').value, 10) || 3;
-      const genre = useAiFields ? document.getElementById('aiGenre').value : 'その他・未分類';
+      const genre = useAiFields ? document.getElementById('aiGenre').value : (document.getElementById('inputGenre').value || 'その他・未分類');
       const res = await callGas({
         action: 'create', record_type: recordType, genre, importance, summary_short: subject, text: bodyText, raw_text: rawText,
         source_url: document.getElementById('sourceUrl').value.trim(), source_title: document.getElementById('sourceTitle').value.trim(), photos: draftPhotos
@@ -1084,7 +1154,7 @@
       try {
         showToast('AIで整形中...');
         const { result } = await callGas({ action: 'ai_format_new', record_type: document.getElementById('recordType').value, source_url: document.getElementById('sourceUrl').value.trim(), raw_text: document.getElementById('rawText').value.trim(), photos: draftPhotos });
-        const cat = findOrCreateCategoryByName(result.genre);
+        const cat = findOrCreateCategoryByName(result.genre || document.getElementById('inputGenre').value);
         populateGenreSelects();
         document.getElementById('aiGenre').value = cat.name;
         document.getElementById('aiImportance').value = document.getElementById('inputImportance').value;
