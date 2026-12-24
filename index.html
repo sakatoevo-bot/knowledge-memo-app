@@ -213,24 +213,46 @@
     .genre-chip {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .genre-chip button {
-      border: 0;
-      border-radius: 0;
-      white-space: nowrap;
+      padding: 6px 10px;
       font-size: 13px;
-      padding: 7px 11px;
-      background: transparent;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: grab;
+      flex-shrink: 0;
+      transition: background 0.12s ease, box-shadow 0.12s ease;
     }
-    .genre-chip.active { background: var(--accent); border-color: var(--accent); }
-    .genre-chip.active button { color: #fff; }
-    .genre-move-btn { padding: 7px 5px !important; font-size: 11px !important; opacity: 0.7; }
-    .genre-move-btn:hover { opacity: 1; }
+    .genre-chip:active { cursor: grabbing; }
+    .genre-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .genre-chip.drag-over {
+      box-shadow: inset 0 0 0 2px var(--accent);
+      background: var(--accent-soft);
+    }
+    .genre-grip { opacity: 0.55; font-size: 11px; }
+    .genre-manager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .genre-manager input, .genre-manager select {
+      width: auto;
+      min-width: 150px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
     .controls-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .seg-group {
       display: inline-flex;
@@ -250,7 +272,7 @@
     }
     .gallery-row {
       display: grid;
-      grid-template-columns: 24px 78px 52px 132px minmax(180px, 320px) 1fr auto;
+      grid-template-columns: 24px 78px 52px 150px minmax(180px, 320px) 1fr auto;
       align-items: center;
       gap: 10px;
       padding: 6px 12px;
@@ -441,7 +463,7 @@
 
       <div class="card hidden" id="aiReviewCard">
         <span class="pill">AI下書き確認</span>
-        <label>ジャンル（階層は「農業/米づくり」のように / 区切りも可）</label>
+        <label>ジャンル</label>
         <select id="aiGenre"></select>
         <label>重要度（1〜10・初期値3）</label>
         <select id="aiImportance"></select>
@@ -461,8 +483,9 @@
 
     <section id="browseView" class="hidden">
       <div class="toolbar">
-        <div class="genre-bar" id="genreBar"></div>
+        <div class="genre-bar" id="genreBar" title="ドラッグで順番を入れ替えられます"></div>
         <div class="controls-right">
+          <button type="button" class="soft" id="toggleGenreMgrBtn">分類の追加・階層化</button>
           <div class="seg-group">
             <button type="button" class="primary" id="modeTreeBtn">親子モード</button>
             <button type="button" id="modeFlatBtn">並列モード</button>
@@ -472,6 +495,20 @@
             <button type="button" id="sortDateBtn">新しい順</button>
           </div>
         </div>
+      </div>
+
+      <div class="genre-manager hidden" id="genreManager">
+        <input type="text" id="newCatName" placeholder="分類名（例：米づくり）" />
+        <select id="newCatParent">
+          <option value="">親なし（大分類）</option>
+        </select>
+        <button type="button" class="primary" id="addCatBtn">追加</button>
+        <span style="border-left:1px solid var(--border);height:24px;"></span>
+        <select id="editCatTarget"></select>
+        <select id="editCatParent">
+          <option value="">親なし（大分類）</option>
+        </select>
+        <button type="button" id="updateCatParentBtn">親を変更</button>
       </div>
 
       <div id="galleryListView">
@@ -563,18 +600,27 @@
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzyi7p9WiZShDpju0KDFqKRF6Aum8pVKDQuZXAgZw48VK7bh3HAKT6JiiIGbbuzu5tWmg/exec';
-    const DEFAULT_GENRES = [
-      'スイカの受粉日', '農業系の教訓', '普通の教訓', '米づくり',
-      '農業系のやること', 'やること', '買うもの', '農業資材・設備メモ',
-      '料理', 'デジタル教訓', 'その他・未分類'
+    const DEFAULT_CATEGORIES = [
+      { id: 'c1', name: '農業', parentId: '' },
+      { id: 'c2', name: 'スイカの受粉日', parentId: 'c1' },
+      { id: 'c3', name: '農業系の教訓', parentId: 'c1' },
+      { id: 'c4', name: '米づくり', parentId: 'c1' },
+      { id: 'c5', name: '農業系のやること', parentId: 'c1' },
+      { id: 'c6', name: '農業資材・設備メモ', parentId: 'c1' },
+      { id: 'c7', name: '普通の教訓', parentId: '' },
+      { id: 'c8', name: 'やること', parentId: '' },
+      { id: 'c9', name: '買うもの', parentId: '' },
+      { id: 'c10', name: '料理', parentId: '' },
+      { id: 'c11', name: 'デジタル教訓', parentId: '' },
+      { id: 'c12', name: 'その他・未分類', parentId: '' }
     ];
     const IMPORTANCE_STORAGE_KEY = 'km_importance_overrides_v1';
     const PARENT_STORAGE_KEY = 'km_parent_links_v1';
-    const GENRE_ORDER_STORAGE_KEY = 'km_genre_order_v1';
+    const CATEGORY_TREE_KEY = 'km_category_tree_v1';
 
-    let genres = loadSavedGenreOrder();
+    let categories = loadCategories();
     let recordsCache = [];
-    let activeGenre = ''; // '' | 'parent:農業' | 'exact:米づくり'
+    let activeFilter = ''; // '' | 'cat:c1'
     let sortMode = 'importance';
     let viewMode = 'tree';
     let expandedListParents = new Set();
@@ -584,6 +630,7 @@
     let lastSavedRecord = null;
     let draggedRecordId = '';
     let dragStartX = 0;
+    let draggedCatId = '';
 
     let draftPhotos = [];
     let existingEditPhotos = [];
@@ -617,26 +664,40 @@
 
     function readJsonMap(key) { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) { return {}; } }
     function writeJsonMap(key, map) { try { localStorage.setItem(key, JSON.stringify(map)); } catch (_) {} }
-    function loadSavedGenreOrder() {
+    function loadCategories() {
       try {
-        const arr = JSON.parse(localStorage.getItem(GENRE_ORDER_STORAGE_KEY) || 'null');
-        return Array.isArray(arr) && arr.length ? arr : [...DEFAULT_GENRES];
-      } catch (_) { return [...DEFAULT_GENRES]; }
+        const arr = JSON.parse(localStorage.getItem(CATEGORY_TREE_KEY) || 'null');
+        return Array.isArray(arr) && arr.length ? arr : DEFAULT_CATEGORIES.map(x => ({ ...x }));
+      } catch (_) { return DEFAULT_CATEGORIES.map(x => ({ ...x })); }
     }
-    function saveGenreOrder() {
-      try { localStorage.setItem(GENRE_ORDER_STORAGE_KEY, JSON.stringify(genres)); } catch (_) {}
+    function saveCategories() {
+      try { localStorage.setItem(CATEGORY_TREE_KEY, JSON.stringify(categories)); } catch (_) {}
     }
+    function getCategoryById(id) { return categories.find(c => c.id === id) || null; }
+    function getCategoryLabel(cat) {
+      if (!cat) return '';
+      const parent = cat.parentId ? getCategoryById(cat.parentId) : null;
+      return parent ? `${parent.name} / ${cat.name}` : cat.name;
+    }
+    function findOrCreateCategoryByName(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return categories[categories.length - 1];
+      const existing = categories.find(c => c.name === clean || getCategoryLabel(c) === clean);
+      if (existing) return existing;
+      const created = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: clean, parentId: '' };
+      categories.push(created);
+      saveCategories();
+      return created;
+    }
+
     function saveImportanceOverride(recordId, val) {
       if (!recordId) return;
-      const map = readJsonMap(IMPORTANCE_STORAGE_KEY);
-      map[recordId] = val;
-      writeJsonMap(IMPORTANCE_STORAGE_KEY, map);
+      const map = readJsonMap(IMPORTANCE_STORAGE_KEY); map[recordId] = val; writeJsonMap(IMPORTANCE_STORAGE_KEY, map);
     }
     function saveParentLink(childId, parentId) {
       if (!childId) return;
       const map = readJsonMap(PARENT_STORAGE_KEY);
-      if (parentId) map[childId] = parentId;
-      else delete map[childId];
+      if (parentId) map[childId] = parentId; else delete map[childId];
       writeJsonMap(PARENT_STORAGE_KEY, map);
     }
     function getParentId(r) {
@@ -652,27 +713,18 @@
 
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+      el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
     }
-
     async function callGas(payload) {
-      const res = await fetch(GAS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || '通信エラー');
       return data;
     }
 
     function initImportanceSelects() {
-      const opts = Array.from({ length: 10 }, (_, i) => i + 1)
-        .map(n => `<option value="${n}" ${n === 3 ? 'selected' : ''}>重要度 ${n}</option>`)
-        .join('');
+      const opts = Array.from({ length: 10 }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === 3 ? 'selected' : ''}>重要度 ${n}</option>`).join('');
       ['inputImportance', 'aiImportance', 'editImportance'].forEach(id => { document.getElementById(id).innerHTML = opts; });
     }
     function getImportance(r) {
@@ -696,75 +748,109 @@
       return first.length > 28 ? first.slice(0, 28) + '…' : first;
     }
     function updateLastRecordUi() {
-      const btn = document.getElementById('appendLastSaveBtn');
-      const hint = document.getElementById('lastRecordHint');
+      const btn = document.getElementById('appendLastSaveBtn'), hint = document.getElementById('lastRecordHint');
       if (lastSavedRecord && lastSavedRecord.record_id) {
-        btn.disabled = false;
-        hint.textContent = `直前レコード：${deriveSubject(lastSavedRecord)}（★${getImportance(lastSavedRecord)}）`;
-      } else {
-        btn.disabled = true;
-        hint.textContent = '直前レコード：なし';
-      }
+        btn.disabled = false; hint.textContent = `直前レコード：${deriveSubject(lastSavedRecord)}（★${getImportance(lastSavedRecord)}）`;
+      } else { btn.disabled = true; hint.textContent = '直前レコード：なし'; }
     }
 
-    // --- 分類（階層対応＋順番変更） ---
-    function getGenreRoot(g) {
-      const parts = String(g || '').split('/').map(s => s.trim()).filter(Boolean);
-      return parts.length > 1 ? parts[0] : '';
+    // --- 分類バー（ドラッグ並び替え＆階層フィルタ） ---
+    function getMatchingCategoryIds(catId) {
+      const ids = new Set([catId]);
+      categories.forEach(c => { if (c.parentId === catId) ids.add(c.id); });
+      return ids;
     }
     function matchesGenreFilter(genreValue) {
-      if (!activeGenre) return true;
-      const g = String(genreValue || '').trim();
-      if (activeGenre.startsWith('parent:')) {
-        const root = activeGenre.slice('parent:'.length);
-        return g === root || g.startsWith(root + '/');
-      }
-      if (activeGenre.startsWith('exact:')) {
-        return g === activeGenre.slice('exact:'.length);
-      }
-      return g === activeGenre;
-    }
-    function moveGenre(idx, delta) {
-      const next = idx + delta;
-      if (next < 0 || next >= genres.length) return;
-      [genres[idx], genres[next]] = [genres[next], genres[idx]];
-      saveGenreOrder();
-      populateGenreSelects();
+      if (!activeFilter) return true;
+      const catId = activeFilter.startsWith('cat:') ? activeFilter.slice(4) : '';
+      if (!catId) return true;
+      const allowedIds = getMatchingCategoryIds(catId);
+      const allowedNames = new Set();
+      allowedIds.forEach(id => {
+        const c = getCategoryById(id);
+        if (c) { allowedNames.add(c.name); allowedNames.add(getCategoryLabel(c)); }
+      });
+      return allowedNames.has(String(genreValue || '').trim());
     }
     function populateGenreSelects() {
-      const options = genres.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join('');
+      const options = categories.map(c => `<option value="${escapeAttr(c.name)}">${escapeHtml(getCategoryLabel(c))}</option>`).join('');
       document.getElementById('aiGenre').innerHTML = options;
       document.getElementById('editGenre').innerHTML = options;
 
+      const rootOptions = '<option value="">親なし（大分類）</option>' + categories
+        .filter(c => !c.parentId)
+        .map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+      document.getElementById('newCatParent').innerHTML = rootOptions;
+      document.getElementById('editCatParent').innerHTML = rootOptions;
+      document.getElementById('editCatTarget').innerHTML = categories
+        .map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(getCategoryLabel(c))}</option>`).join('');
+
       const bar = document.getElementById('genreBar');
-      const roots = Array.from(new Set(genres.map(getGenreRoot).filter(Boolean)));
-      let html = `<div class="genre-chip ${activeGenre === '' ? 'active' : ''}"><button type="button" onclick="setGenreFilter('')">すべて</button></div>`;
-      roots.forEach(root => {
-        const key = 'parent:' + root;
-        html += `<div class="genre-chip ${activeGenre === key ? 'active' : ''}"><button type="button" onclick="setGenreFilter('${escapeAttr(key)}')">📁 ${escapeHtml(root)}</button></div>`;
-      });
-      genres.forEach((g, idx) => {
-        const key = 'exact:' + g;
+      let html = `<div class="genre-chip ${activeFilter === '' ? 'active' : ''}" onclick="setGenreFilter('')">すべて</div>`;
+      categories.forEach(c => {
+        const key = 'cat:' + c.id;
+        const prefix = c.parentId ? '└ ' : '';
         html += `
-          <div class="genre-chip ${activeGenre === key ? 'active' : ''}">
-            <button type="button" onclick="setGenreFilter('${escapeAttr(key)}')">${escapeHtml(g)}</button>
-            <button type="button" class="genre-move-btn" title="前へ" onclick="event.stopPropagation();moveGenreUi(${idx},-1)">‹</button>
-            <button type="button" class="genre-move-btn" title="次へ" onclick="event.stopPropagation();moveGenreUi(${idx},1)">›</button>
+          <div class="genre-chip ${activeFilter === key ? 'active' : ''}"
+               draggable="true"
+               data-cat-id="${escapeAttr(c.id)}"
+               onclick="setGenreFilter('${escapeAttr(key)}')">
+            <span class="genre-grip">⋮⋮</span>
+            <span>${escapeHtml(prefix + c.name)}</span>
           </div>
         `;
       });
       bar.innerHTML = html;
+
+      bar.querySelectorAll('.genre-chip[data-cat-id]').forEach(chip => {
+        chip.addEventListener('dragstart', (e) => {
+          draggedCatId = chip.dataset.catId || '';
+          if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedCatId); }
+        });
+        chip.addEventListener('dragover', (e) => {
+          if (!draggedCatId || draggedCatId === chip.dataset.catId) return;
+          e.preventDefault(); chip.classList.add('drag-over');
+        });
+        chip.addEventListener('dragleave', () => chip.classList.remove('drag-over'));
+        chip.addEventListener('drop', (e) => {
+          const targetId = chip.dataset.catId || '';
+          const srcId = draggedCatId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || '';
+          chip.classList.remove('drag-over'); draggedCatId = '';
+          if (!srcId || !targetId || srcId === targetId) return;
+          e.preventDefault(); e.stopPropagation();
+          const fromIdx = categories.findIndex(x => x.id === srcId);
+          const toIdx = categories.findIndex(x => x.id === targetId);
+          if (fromIdx < 0 || toIdx < 0) return;
+          const [moved] = categories.splice(fromIdx, 1);
+          categories.splice(toIdx, 0, moved);
+          saveCategories(); populateGenreSelects();
+        });
+      });
     }
     window.setGenreFilter = (key) => {
-      activeGenre = key;
-      activeDetailId = '';
+      activeFilter = key; activeDetailId = '';
       document.getElementById('detailView').classList.add('hidden');
       document.getElementById('editCard').classList.add('hidden');
       document.getElementById('galleryListView').classList.remove('hidden');
-      populateGenreSelects();
-      renderGallery();
+      populateGenreSelects(); renderGallery();
     };
-    window.moveGenreUi = (idx, delta) => { moveGenre(idx, delta); };
+    document.getElementById('toggleGenreMgrBtn').onclick = () => document.getElementById('genreManager').classList.toggle('hidden');
+    document.getElementById('addCatBtn').onclick = () => {
+      const name = document.getElementById('newCatName').value.trim();
+      const parentId = document.getElementById('newCatParent').value;
+      if (!name) return;
+      categories.push({ id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name, parentId });
+      saveCategories(); document.getElementById('newCatName').value = '';
+      populateGenreSelects(); showToast('分類を追加しました');
+    };
+    document.getElementById('updateCatParentBtn').onclick = () => {
+      const targetId = document.getElementById('editCatTarget').value;
+      const parentId = document.getElementById('editCatParent').value;
+      const cat = getCategoryById(targetId);
+      if (!cat || parentId === targetId) return;
+      cat.parentId = parentId;
+      saveCategories(); populateGenreSelects(); renderGallery(); showToast('階層を更新しました');
+    };
 
     function syncControlButtons() {
       document.getElementById('modeTreeBtn').classList.toggle('primary', viewMode === 'tree');
@@ -779,49 +865,31 @@
 
     // --- カメラ＆シャッター ---
     async function startCamera() {
-      const video = document.getElementById('cameraVideo');
-      const status = document.getElementById('cameraStatus');
-      const shutterBtn = document.getElementById('shutterBtn');
+      const video = document.getElementById('cameraVideo'), status = document.getElementById('cameraStatus'), shutterBtn = document.getElementById('shutterBtn');
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { shutterBtn.classList.add('hidden'); return; }
       try {
         if (cameraStream) stopCamera();
         cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-        video.srcObject = cameraStream;
-        video.classList.remove('hidden');
-        await video.play().catch(() => {});
-        cameraOn = true;
-        status.textContent = 'カメラON';
-        document.getElementById('toggleCameraBtn').textContent = 'カメラをオフ';
-        shutterBtn.classList.remove('hidden');
+        video.srcObject = cameraStream; video.classList.remove('hidden'); await video.play().catch(() => {});
+        cameraOn = true; status.textContent = 'カメラON'; document.getElementById('toggleCameraBtn').textContent = 'カメラをオフ'; shutterBtn.classList.remove('hidden');
       } catch (_) { cameraOn = false; status.textContent = 'カメラOFF'; shutterBtn.classList.add('hidden'); }
     }
     function stopCamera() {
       const video = document.getElementById('cameraVideo');
       if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
       video.srcObject = null; video.classList.add('hidden'); cameraOn = false;
-      document.getElementById('cameraStatus').textContent = 'カメラOFF';
-      document.getElementById('toggleCameraBtn').textContent = 'カメラをオン';
-      document.getElementById('shutterBtn').classList.add('hidden');
+      document.getElementById('cameraStatus').textContent = 'カメラOFF'; document.getElementById('toggleCameraBtn').textContent = 'カメラをオン'; document.getElementById('shutterBtn').classList.add('hidden');
     }
-    function triggerFlash(boxId) {
-      const box = document.getElementById(boxId);
-      if (!box) return;
-      box.classList.add('flash');
-      setTimeout(() => box.classList.remove('flash'), 140);
-    }
+    function triggerFlash(boxId) { const box = document.getElementById(boxId); if (!box) return; box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 140); }
     function captureFromVideo(videoEl, maxCount, targetList, containerId, boxId) {
       if (shutterLock || targetList.length >= maxCount || !videoEl || !videoEl.srcObject) return false;
       shutterLock = true; setTimeout(() => { shutterLock = false; }, 300);
       const vw = videoEl.videoWidth || 1280, vh = videoEl.videoHeight || 720, scale = Math.min(1, 800 / vw);
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(vw * scale); canvas.height = Math.round(vh * scale);
+      const canvas = document.createElement('canvas'); canvas.width = Math.round(vw * scale); canvas.height = Math.round(vh * scale);
       canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-      if (!dataUrl || dataUrl === 'data:,') return false;
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78); if (!dataUrl || dataUrl === 'data:,') return false;
       targetList.push({ dataUrl, taken_at: new Date().toISOString() });
-      renderNewThumbs(containerId, targetList); triggerFlash(boxId);
-      showToast(`撮影しました（${targetList.length} / ${maxCount}）`);
-      return true;
+      renderNewThumbs(containerId, targetList); triggerFlash(boxId); showToast(`撮影しました（${targetList.length} / ${maxCount}）`); return true;
     }
     function captureFromCamera() {
       const isEdit = !document.getElementById('editCard').classList.contains('hidden');
@@ -834,8 +902,7 @@
     document.getElementById('camActionBtn').onclick = captureFromCamera;
 
     async function startEditCamera() {
-      const box = document.getElementById('editCameraBox'), video = document.getElementById('editCameraVideo');
-      box.classList.remove('hidden');
+      const box = document.getElementById('editCameraBox'), video = document.getElementById('editCameraVideo'); box.classList.remove('hidden');
       try {
         if (editCameraStream) stopEditCamera(false);
         editCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
@@ -855,36 +922,22 @@
 
     // --- 音声認識（赤丸／四角表示） ---
     function syncMicUi() {
-      const status = document.getElementById('micStatus');
-      const btn = document.getElementById('toggleMicBtn');
-      if (micEnabled) {
-        status.innerHTML = '<span class="rec-dot"></span>録音中';
-        btn.innerHTML = '<span class="rec-square"></span> 録音停止';
-      } else {
-        status.innerHTML = '<span class="rec-square"></span>停止中';
-        btn.innerHTML = '<span class="rec-dot"></span> 録音開始';
-      }
+      const status = document.getElementById('micStatus'), btn = document.getElementById('toggleMicBtn');
+      if (micEnabled) { status.innerHTML = '<span class="rec-dot"></span>録音中'; btn.innerHTML = '<span class="rec-square"></span> 録音停止'; }
+      else { status.innerHTML = '<span class="rec-square"></span>停止中'; btn.innerHTML = '<span class="rec-dot"></span> 録音開始'; }
     }
     function initSpeech() {
       if (!SpeechRecognition) return;
       try {
-        recognition = new SpeechRecognition();
-        recognition.lang = 'ja-JP'; recognition.continuous = true; recognition.interimResults = false;
+        recognition = new SpeechRecognition(); recognition.lang = 'ja-JP'; recognition.continuous = true; recognition.interimResults = false;
         recognition.onresult = (event) => {
-          let t = '';
-          for (let i = event.resultIndex; i < event.results.length; i++) if (event.results[i].isFinal) t += event.results[i][0].transcript;
-          const clean = t.trim();
-          if (!clean) return;
+          let t = ''; for (let i = event.resultIndex; i < event.results.length; i++) if (event.results[i].isFinal) t += event.results[i][0].transcript;
+          const clean = t.trim(); if (!clean) return;
           if (/シャッター|撮影して|写真撮って/.test(clean)) {
-            captureFromCamera();
-            const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim();
-            if (!rest) return;
-            const target = document.getElementById(activeVoiceTarget);
-            target.value = (target.value ? target.value + ' ' : '') + rest;
-            return;
+            captureFromCamera(); const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim(); if (!rest) return;
+            const target = document.getElementById(activeVoiceTarget); target.value = (target.value ? target.value + ' ' : '') + rest; return;
           }
-          const target = document.getElementById(activeVoiceTarget);
-          target.value = (target.value ? target.value + ' ' : '') + clean;
+          const target = document.getElementById(activeVoiceTarget); target.value = (target.value ? target.value + ' ' : '') + clean;
         };
         recognition.onend = () => { if (micEnabled) { try { recognition.start(); } catch (_) {} } };
         startMic();
@@ -904,8 +957,7 @@
           const img = new Image();
           img.onload = () => {
             const scale = Math.min(1, 800 / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas'); canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.78), taken_at: new Date().toISOString() });
           };
@@ -995,18 +1047,17 @@
       document.getElementById('aiReviewCard').classList.add('hidden');
     }
     async function saveNewRecord(useAiFields) {
-      const recordType = document.getElementById('recordType').value;
-      const rawText = document.getElementById('rawText').value.trim();
+      const recordType = document.getElementById('recordType').value, rawText = document.getElementById('rawText').value.trim();
       const bodyText = useAiFields ? document.getElementById('aiText').value.trim() : rawText;
       const subject = (useAiFields ? document.getElementById('aiSummary').value : document.getElementById('inputSubject').value).trim() || deriveSubject({ text: bodyText });
       const importance = parseInt(document.getElementById(useAiFields ? 'aiImportance' : 'inputImportance').value, 10) || 3;
+      const genre = useAiFields ? document.getElementById('aiGenre').value : 'その他・未分類';
       const res = await callGas({
-        action: 'create', record_type: recordType, genre: useAiFields ? document.getElementById('aiGenre').value : 'その他・未分類',
-        importance, summary_short: subject, text: bodyText, raw_text: rawText,
+        action: 'create', record_type: recordType, genre, importance, summary_short: subject, text: bodyText, raw_text: rawText,
         source_url: document.getElementById('sourceUrl').value.trim(), source_title: document.getElementById('sourceTitle').value.trim(), photos: draftPhotos
       });
       const createdId = res.record_id || (res.record && res.record.record_id) || '';
-      lastSavedRecord = { record_id: createdId, genre: useAiFields ? document.getElementById('aiGenre').value : 'その他・未分類', importance, summary_short: subject, text: bodyText, created_at: new Date().toISOString() };
+      lastSavedRecord = { record_id: createdId, genre, importance, summary_short: subject, text: bodyText, created_at: new Date().toISOString() };
       if (createdId) saveImportanceOverride(createdId, importance);
       updateLastRecordUi(); clearInputDraft(); showToast('新規保存しました');
     }
@@ -1033,7 +1084,9 @@
       try {
         showToast('AIで整形中...');
         const { result } = await callGas({ action: 'ai_format_new', record_type: document.getElementById('recordType').value, source_url: document.getElementById('sourceUrl').value.trim(), raw_text: document.getElementById('rawText').value.trim(), photos: draftPhotos });
-        if (genres.includes(result.genre)) document.getElementById('aiGenre').value = result.genre;
+        const cat = findOrCreateCategoryByName(result.genre);
+        populateGenreSelects();
+        document.getElementById('aiGenre').value = cat.name;
         document.getElementById('aiImportance').value = document.getElementById('inputImportance').value;
         document.getElementById('aiSubGenre').value = result.sub_genre || '';
         document.getElementById('aiSummary').value = result.summary_short || deriveSubject({ text: result.text || document.getElementById('rawText').value });
@@ -1046,16 +1099,13 @@
     async function loadRecords() {
       try {
         const data = await callGas({ action: 'list', genre: '' });
-        if (Array.isArray(data.genres) && data.genres.length && !localStorage.getItem(GENRE_ORDER_STORAGE_KEY)) {
-          genres = data.genres;
-        }
-        const impMap = readJsonMap(IMPORTANCE_STORAGE_KEY);
-        const parentMap = readJsonMap(PARENT_STORAGE_KEY);
+        const impMap = readJsonMap(IMPORTANCE_STORAGE_KEY), parentMap = readJsonMap(PARENT_STORAGE_KEY);
         recordsCache = (data.records || []).map(r => ({
           ...r,
           importance: impMap[r.record_id] !== undefined ? impMap[r.record_id] : r.importance,
           parent_record_id: Object.prototype.hasOwnProperty.call(parentMap, r.record_id) ? parentMap[r.record_id] : (r.parent_record_id || '')
         }));
+        recordsCache.forEach(r => { if (r.genre) findOrCreateCategoryByName(r.genre); });
         if (!lastSavedRecord && recordsCache.length) { lastSavedRecord = recordsCache[0]; updateLastRecordUi(); }
         populateGenreSelects(); renderGallery();
         if (activeDetailId) openDetail(activeDetailId, false);
@@ -1064,6 +1114,10 @@
     function compareRecords(a, b) {
       if (sortMode === 'importance') { const diff = getImportance(b) - getImportance(a); if (diff !== 0) return diff; }
       return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
+    }
+    function formatGenreDisplay(genreName) {
+      const cat = categories.find(c => c.name === genreName || getCategoryLabel(c) === genreName);
+      return cat ? getCategoryLabel(cat) : genreName;
     }
     function renderGalleryRowHtml(r, isChild, childCount) {
       const photos = r.photos || [];
@@ -1078,7 +1132,7 @@
           <div class="drag-handle" title="ドラッグ：親に重ねて子化 / 左へ引き抜いて解除">⋮⋮</div>
           <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
           <div class="imp-badge">★${getImportance(r)}</div>
-          <div class="g-genre"><span class="pill">${escapeHtml(r.genre)}</span></div>
+          <div class="g-genre"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span></div>
           <div class="g-subject">${isChild ? '<span class="child-mark">└</span>' : ''}${escapeHtml(deriveSubject(r))}${childBtn}</div>
           <div class="g-text">${escapeHtml(textLine)}</div>
           <div class="g-thumbs">${mini}${extra}</div>
@@ -1190,7 +1244,7 @@
       `).join('');
       return `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div style="display:flex;gap:6px;align-items:center;"><span class="pill">${escapeHtml(r.genre)}</span><span class="imp-badge">★${getImportance(r)}</span></div>
+          <div style="display:flex;gap:6px;align-items:center;"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span><span class="imp-badge">★${getImportance(r)}</span></div>
           <span class="status">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</span>
         </div>
         <div class="detail-subject">${escapeHtml(deriveSubject(r))}</div>
@@ -1207,16 +1261,12 @@
       const isFirstOpen = activeDetailId !== recordId;
       activeDetailId = recordId;
       const pid = getParentId(r), parentRec = pid ? recordsCache.find(x => x.record_id === pid) : null, rootParent = parentRec || r;
-      if (isFirstOpen) {
-        detailParentOpen = !parentRec;
-        detailOpenChildren = parentRec ? new Set([r.record_id]) : new Set();
-      }
+      if (isFirstOpen) { detailParentOpen = !parentRec; detailOpenChildren = parentRec ? new Set([r.record_id]) : new Set(); }
       document.getElementById('galleryListView').classList.add('hidden');
       document.getElementById('editCard').classList.add('hidden');
       document.getElementById('detailView').classList.remove('hidden');
 
-      const detachBtn = document.getElementById('detachParentBtn');
-      const detachTarget = parentRec ? r.record_id : '';
+      const detachBtn = document.getElementById('detachParentBtn'), detachTarget = parentRec ? r.record_id : '';
       detachBtn.classList.toggle('hidden', !detachTarget);
       detachBtn.onclick = async () => { await detachChild(detachTarget); openDetail(rootParent.record_id, false); };
 
@@ -1227,22 +1277,12 @@
         </div>
         ${detailParentOpen ? `<div style="margin-top:10px;">${renderRecordBodyHtml(rootParent)}</div>` : ''}
       `;
-
-      const kids = getChildrenOf(rootParent.record_id).sort(compareRecords);
-      const panel = document.getElementById('detailChildrenPanel');
+      const kids = getChildrenOf(rootParent.record_id).sort(compareRecords), panel = document.getElementById('detailChildrenPanel');
       if (kids.length) {
         panel.classList.remove('hidden');
         panel.innerHTML = kids.map(k => {
           const isOpen = detailOpenChildren.has(k.record_id);
-          return `
-            <div class="child-item">
-              <div class="collapse-bar" onclick="toggleDetailChild('${escapeAttr(k.record_id)}')">
-                <span class="collapse-title">${isOpen ? '▼ ' : '▶ '}子：${escapeHtml(deriveSubject(k))}</span>
-                <span class="imp-badge">★${getImportance(k)}</span>
-              </div>
-              ${isOpen ? `<div class="child-body">${renderRecordBodyHtml(k)}</div>` : ''}
-            </div>
-          `;
+          return `<div class="child-item"><div class="collapse-bar" onclick="toggleDetailChild('${escapeAttr(k.record_id)}')"><span class="collapse-title">${isOpen ? '▼ ' : '▶ '}子：${escapeHtml(deriveSubject(k))}</span><span class="imp-badge">★${getImportance(k)}</span></div>${isOpen ? `<div class="child-body">${renderRecordBodyHtml(k)}</div>` : ''}</div>`;
         }).join('');
       } else { panel.classList.add('hidden'); panel.innerHTML = ''; }
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
