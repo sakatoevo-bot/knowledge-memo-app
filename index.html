@@ -21,7 +21,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 84px;
+      padding-bottom: 80px;
     }
     header {
       position: sticky;
@@ -29,10 +29,10 @@
       z-index: 20;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
+      padding: 8px 16px;
     }
     .header-inner {
-      max-width: 1520px;
+      max-width: 1560px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -58,45 +58,51 @@
     .tabs button {
       border: 0;
       background: transparent;
-      padding: 12px 8px;
+      padding: 11px 8px;
       font-size: 14px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
     }
-    .tabs button.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-    main { width: min(1520px, 96vw); margin: 0 auto; padding: 14px 0; }
+    .tabs button.active { color: var(--accent); background: var(--accent-soft); }
+    main { width: min(1560px, 97vw); margin: 0 auto; padding: 10px 0; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
     }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; font-weight: 600; }
     select, input[type="text"], input[type="url"], textarea {
       width: 100%;
-      max-width: 680px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px;
-      font-size: 15px;
+      padding: 8px 10px;
+      font-size: 14px;
       background: #fff;
       color: var(--ink);
     }
-    textarea { min-height: 92px; resize: vertical; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-    .inline-add { display: flex; gap: 8px; align-items: center; max-width: 680px; margin-top: 6px; }
-    .inline-add input { flex: 1; max-width: none; font-size: 14px; padding: 9px 10px; }
+    textarea { min-height: 78px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+    .inline-add { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+    .inline-add input { flex: 1; font-size: 13px; padding: 8px 10px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
 
     button {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 14px;
+      padding: 8px 12px;
+      font-size: 13px;
       font-weight: 600;
       background: #fff;
       color: var(--ink);
@@ -106,30 +112,42 @@
     button.soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
     button.danger { background: #fff5f5; color: var(--danger); border-color: #f0c2c2; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .camera-box {
-      margin-top: 10px;
-      max-width: 680px;
+
+    .media-stage {
+      position: relative;
+      margin-top: 8px;
       border-radius: 10px;
       overflow: hidden;
       background: #111;
       border: 1px solid var(--border);
       transition: filter 0.12s ease;
     }
-    .camera-box.flash { filter: brightness(1.65); }
-    .camera-box video { width: 100%; max-height: 320px; display: block; object-fit: cover; }
+    .media-stage.flash { filter: brightness(1.65); }
+    .media-stage video { width: 100%; max-height: 290px; display: block; object-fit: cover; }
+    .overlay-capture-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 4;
+      background: rgba(31, 111, 80, 0.94);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
     .camera-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 8px;
+      padding: 6px 10px;
       background: #1b2420;
       color: #fff;
       font-size: 12px;
     }
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .thumb-card {
-      width: 104px;
+      width: 106px;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 4px;
@@ -137,8 +155,8 @@
     }
     .thumb-wrap { position: relative; }
     .thumb-wrap img {
-      width: 94px;
-      height: 82px;
+      width: 96px;
+      height: 76px;
       object-fit: cover;
       border-radius: 6px;
       cursor: pointer;
@@ -146,19 +164,20 @@
     }
     .thumb-del {
       position: absolute;
-      top: 4px;
-      right: 4px;
+      top: 3px;
+      right: 3px;
       width: 22px;
       height: 22px;
       padding: 0;
       border-radius: 999px;
       font-size: 12px;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       color: #fff;
       border: 0;
     }
     .thumb-order { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
-    .thumb-order button { padding: 3px 0; font-size: 12px; }
+    .thumb-order button { padding: 2px 0; font-size: 12px; }
+
     .pill {
       display: inline-block;
       font-size: 11px;
@@ -193,24 +212,21 @@
       border: 1px solid #b9d7c9;
       vertical-align: middle;
     }
-    .child-count-btn.open {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .child-count-btn.open { background: var(--accent); color: #fff; border-color: var(--accent); }
+
     .toolbar {
       display: flex;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .genre-bar {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 6px 2px 10px;
+      padding: 4px 2px 8px;
       flex: 1;
       min-width: 240px;
       align-items: center;
@@ -222,88 +238,59 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
-      padding: 6px 10px;
+      padding: 5px 10px;
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .genre-chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .genre-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* 分類編集：1つの箱（クリックで絞り込み・ダブルクリックで名称変更・ドラッグで順番入替/子化/左解除） */
+    /* 分類編集：1つの箱 */
     .genre-single-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .genre-single-top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
       margin-bottom: 10px;
     }
-    .genre-single-top input { width: 240px; max-width: 100%; padding: 8px 10px; font-size: 13px; }
-    .genre-single-list {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fff;
-    }
+    .genre-single-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .genre-single-top input { width: 240px; max-width: 100%; padding: 7px 10px; font-size: 13px; }
+    .genre-single-list { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
     .genre-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
       font-weight: 600;
       cursor: grab;
-      transition: background 0.12s ease, box-shadow 0.12s ease;
     }
     .genre-row:last-child { border-bottom: 0; }
     .genre-row:hover { background: #f3f8f5; }
     .genre-row.active { background: var(--accent-soft); color: var(--accent); }
     .genre-row.is-child { padding-left: 34px; background: #f7faf8; }
-    .genre-row.is-child.active { background: #d9ece2; }
     .genre-row.drag-over { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
     .genre-row.detach-ready { background: #fff3f3; box-shadow: inset 0 0 0 2px var(--danger); }
 
     .controls-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .seg-group {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fff;
-    }
-    .seg-group button { border: 0; border-radius: 0; font-size: 12px; padding: 7px 11px; white-space: nowrap; }
+    .seg-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+    .seg-group button { border: 0; border-radius: 0; font-size: 12px; padding: 6px 10px; white-space: nowrap; }
 
     /* 1行ギャラリー表 */
-    .gallery-table-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
+    .gallery-table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
     .gallery-row {
       display: grid;
       grid-template-columns: 24px 78px 52px 150px minmax(180px, 320px) 1fr auto;
       align-items: center;
       gap: 10px;
       padding: 6px 12px;
-      height: 56px;
+      height: 54px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.12s ease, box-shadow 0.12s ease;
     }
     .gallery-row:last-child { border-bottom: 0; }
     .gallery-row:hover { background: #f3f8f5; }
@@ -317,147 +304,78 @@
     .g-subject { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .g-text { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .g-thumbs { display: flex; gap: 4px; align-items: center; }
-    .g-thumbs img { width: 42px; height: 42px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
+    .g-thumbs img { width: 40px; height: 40px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
     .g-more { font-size: 11px; color: var(--muted); font-weight: 700; padding: 0 3px; }
 
-    /* 詳細ビュー */
-    .detail-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
+    /* 詳細・時系列ブロック */
+    .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .detail-top-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .collapse-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: #eef4f1;
-      border: 1px solid #c9dbd2;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 10px; background: #eef4f1; border: 1px solid #c9dbd2;
+      cursor: pointer; font-size: 14px; font-weight: 700;
     }
-    .collapse-bar:hover { background: #e2efe8; }
     .collapse-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .detail-subject { font-size: 19px; font-weight: 700; margin-top: 8px; }
+    .detail-subject { font-size: 18px; font-weight: 700; margin-top: 6px; }
     .video-link-card {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f6faf8;
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+      margin-top: 8px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: #f6faf8;
     }
-    .video-link-card img {
-      width: 192px;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-    .entry-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .video-link-card img { width: 176px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .entry-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .entry-block {
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px 12px;
       background: #fafcfb;
     }
     .entry-block.is-append { border-left-color: #4f8a73; }
-    .entry-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .entry-text { white-space: pre-wrap; font-size: 15px; line-height: 1.55; }
-    .equal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    .entry-meta { font-size: 11px; color: var(--muted); margin-bottom: 5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .entry-text { white-space: pre-wrap; font-size: 14px; line-height: 1.5; }
+    .entry-textarea { width: 100%; min-height: 68px; font-size: 14px; margin-bottom: 6px; }
+    .equal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
+    .photo-tile { position: relative; }
+    .photo-tile img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 8px; border: 1px solid var(--border); cursor: pointer; display: block;
     }
-    .equal-grid img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: block;
-    }
-    .children-panel { margin-top: 12px; }
-    .child-item {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      background: #fff;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-    .child-body { padding: 12px 14px 14px; border-top: 1px solid var(--border); background: #fafcfb; }
+    .photo-tile .thumb-del { top: 6px; right: 6px; }
+    .children-panel { margin-top: 10px; }
+    .child-item { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; background: #fff; margin-bottom: 8px; overflow: hidden; }
+    .child-body { padding: 10px 12px; border-top: 1px solid var(--border); background: #fafcfb; }
     .hidden { display: none !important; }
 
-    /* ライトボックス＆手書き注釈 */
+    /* ライトボックス＆注釈レイヤー */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.96);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px;
-      user-select: none;
+      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.96); color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 12px; user-select: none;
     }
     .lightbox-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; z-index: 3; }
     .draw-toolbar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 10px;
-      border-radius: 10px;
-      margin-top: 8px;
+      display: flex; gap: 7px; align-items: center; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.14); padding: 6px 10px; border-radius: 10px; margin-top: 6px;
     }
     .draw-toolbar button { padding: 5px 10px; font-size: 12px; }
     .draw-toolbar button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .color-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      border: 2px solid #fff;
-      padding: 0;
-    }
+    .color-dot { width: 24px; height: 24px; border-radius: 999px; border: 2px solid #fff; padding: 0; }
     .color-dot.active { outline: 3px solid #ffd166; }
     .lb-viewport { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; touch-action: none; }
     .lb-track { display: flex; height: 100%; width: 100%; transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform; }
     .lb-track.dragging { transition: none; }
     .lb-slide { flex: 0 0 100%; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 8px; }
-    .lb-slide img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 6px; transform-origin: center center; cursor: grab; }
-    .draw-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      touch-action: none;
-      cursor: crosshair;
-    }
+    .lb-stage { position: relative; display: inline-flex; align-items: center; justify-content: center; max-width: 100%; max-height: 76vh; }
+    .lb-stage img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 6px; display: block; }
+    .lb-overlay-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .draw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; touch-action: none; cursor: crosshair; }
     .lb-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.16); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; font-size: 20px; z-index: 3; }
     .lb-prev { left: 12px; }
     .lb-next { right: 12px; }
-    .lightbox-caption { font-size: 13px; text-align: center; color: #e5ece8; min-height: 24px; }
-    .toast { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); background: #1b2420; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 13px; z-index: 120; }
+    .lightbox-caption { font-size: 13px; text-align: center; color: #e5ece8; min-height: 22px; }
+    .toast { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); background: #1b2420; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 13px; z-index: 120; }
 
     @media (max-width: 760px) {
-      main { width: 100%; padding: 10px; }
+      main { width: 100%; padding: 8px; }
       .gallery-row { grid-template-columns: 20px 58px 44px 1fr auto; gap: 6px; padding: 6px 8px; }
       .g-genre, .g-text { display: none; }
       .g-thumbs img { width: 36px; height: 36px; }
@@ -478,89 +396,96 @@
   <div class="toast hidden" id="toast"></div>
 
   <main>
+    <!-- 入力画面（2カラムで省スペース化） -->
     <section id="inputView">
       <div class="card">
-        <span class="pill" id="modeBadge">クイック入力</span>
-        <label>入力種別</label>
-        <select id="recordType">
-          <option value="standard">通常メモ・教訓・タスク</option>
-          <option value="video_lesson">Web・動画（PC情報）</option>
-        </select>
+        <div class="two-col">
+          <div>
+            <span class="pill" id="modeBadge">クイック入力</span>
+            <label>入力種別</label>
+            <select id="recordType">
+              <option value="standard">通常メモ・教訓・タスク</option>
+              <option value="video_lesson">Web・動画（PC情報）</option>
+            </select>
 
-        <div id="videoFields" class="hidden">
-          <label>動画・Webリンク（URL）</label>
-          <input type="url" id="sourceUrl" placeholder="https://youtu.be/... または https://..." />
-          <div class="row">
-            <button type="button" class="soft" id="shareScreenBtn">🖥️ 画面を共有</button>
-            <button type="button" class="primary" id="captureScreenBtn" disabled>📸 キャプチャー</button>
-            <button type="button" id="stopScreenBtn" disabled>共有停止</button>
-          </div>
-          <video id="screenVideo" autoplay playsinline muted class="hidden" style="width:100%;max-width:680px;max-height:240px;margin-top:8px;border-radius:8px;background:#111;"></video>
-        </div>
+            <label>分類カテゴリー</label>
+            <select id="inputGenre"></select>
+            <div class="inline-add">
+              <input type="text" id="quickAddCatName" placeholder="新しい分類名を追加（例：米づくり）" />
+              <button type="button" class="soft" id="quickAddCatBtn">＋ 追加</button>
+            </div>
 
-        <label>分類カテゴリー</label>
-        <select id="inputGenre"></select>
-        <div class="inline-add">
-          <input type="text" id="quickAddCatName" placeholder="新しい分類名を追加（例：米づくり）" />
-          <button type="button" class="soft" id="quickAddCatBtn">＋ 追加</button>
-        </div>
+            <label>重要度（1〜10・初期値3）</label>
+            <select id="inputImportance"></select>
 
-        <div class="camera-box" id="cameraBox">
-          <video id="cameraVideo" autoplay playsinline muted></video>
-          <div class="camera-bar">
-            <span id="cameraStatus">カメラ待機中</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="primary" id="shutterBtn" style="padding:6px 12px;font-size:13px;">📷 シャッター</button>
-              <button type="button" id="toggleCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオン</button>
+            <label>件名（任意・空なら本文から自動生成）</label>
+            <input type="text" id="inputSubject" placeholder="例：スイカ受粉メモ" />
+
+            <div id="videoFields" class="hidden">
+              <label>動画・Webリンク（URL）</label>
+              <input type="url" id="sourceUrl" placeholder="https://youtu.be/... または https://..." />
+              <div class="row">
+                <button type="button" class="soft" id="shareScreenBtn">🖥️ 画面を共有</button>
+                <button type="button" id="stopScreenBtn" disabled>共有停止</button>
+              </div>
+              <div class="media-stage hidden" id="screenStage">
+                <video id="screenVideo" autoplay playsinline muted></video>
+                <button type="button" class="primary overlay-capture-btn" id="captureScreenBtn" disabled>📸 キャプチャー</button>
+              </div>
             </div>
           </div>
+
+          <div>
+            <div class="media-stage" id="cameraBox">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <button type="button" class="primary overlay-capture-btn" id="shutterBtn">📸 キャプチャー</button>
+              <div class="camera-bar">
+                <span id="cameraStatus">カメラ待機中</span>
+                <button type="button" id="toggleCameraBtn" style="padding:4px 10px;font-size:12px;">カメラをオン</button>
+              </div>
+            </div>
+
+            <label>音声メモ</label>
+            <textarea id="rawText" placeholder="話した内容がここに入ります（誤変換のままでOK）"></textarea>
+
+            <label>画像を追加（通常最大3枚／Web・動画最大5枚）</label>
+            <div class="row" style="margin-top:4px;">
+              <button type="button" class="soft" id="camActionBtn">📷 撮影</button>
+              <button type="button" id="pickPhotoBtn">🖼️ 写真選択</button>
+              <button type="button" id="pastePhotoBtn">📋 貼付</button>
+              <button type="button" id="clearDraftBtn" class="danger">クリア</button>
+              <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
+            </div>
+            <div class="thumbs" id="draftThumbs"></div>
+          </div>
         </div>
-
-        <label>重要度（1〜10・初期値3）</label>
-        <select id="inputImportance"></select>
-
-        <label>件名（任意・空なら本文から自動生成）</label>
-        <input type="text" id="inputSubject" placeholder="例：スイカ受粉メモ" />
-
-        <label>音声メモ（起動時から自動反映・「シャッター」で撮影）</label>
-        <textarea id="rawText" placeholder="話した内容がここに入ります（誤変換のままでOK）"></textarea>
-
-        <label>画像を追加（通常最大3枚／Web・動画最大5枚）</label>
-        <div class="row" style="margin-top:4px;">
-          <button type="button" class="soft" id="camActionBtn">📷 カメラを使う</button>
-          <button type="button" id="pickPhotoBtn">🖼️ 写真を選択</button>
-          <button type="button" id="pastePhotoBtn">📋 クリップボード貼付</button>
-          <button type="button" id="clearDraftBtn" class="danger">クリア</button>
-          <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
-        </div>
-        <div class="thumbs" id="draftThumbs"></div>
 
         <div class="row">
           <button type="button" class="primary" id="aiFormatBtn">✨ AIで整形・ジャンル判定</button>
           <button type="button" id="directSaveBtn">そのまま新規保存</button>
           <button type="button" class="soft" id="appendLastSaveBtn" disabled>直前に追記保存</button>
+          <span class="status" id="lastRecordHint">直前レコード：なし</span>
         </div>
-        <div class="status" id="lastRecordHint" style="margin-top:6px;">直前レコード：なし</div>
       </div>
 
       <div class="card hidden" id="aiReviewCard">
         <span class="pill">AI下書き確認</span>
-        <label>ジャンル</label>
-        <select id="aiGenre"></select>
-        <label>重要度（1〜10・初期値3）</label>
-        <select id="aiImportance"></select>
-        <label>サブジャンル（任意）</label>
-        <input type="text" id="aiSubGenre" />
-        <label>件名</label>
-        <input type="text" id="aiSummary" />
-        <label>整形済み本文</label>
-        <textarea id="aiText"></textarea>
-        <div class="row">
-          <button type="button" class="primary" id="saveNewBtn">新規で保存</button>
+        <div class="two-col">
+          <div>
+            <label>ジャンル</label><select id="aiGenre"></select>
+            <label>重要度</label><select id="aiImportance"></select>
+            <label>件名</label><input type="text" id="aiSummary" />
+          </div>
+          <div>
+            <label>サブジャンル</label><input type="text" id="aiSubGenre" />
+            <label>整形済み本文</label><textarea id="aiText"></textarea>
+          </div>
         </div>
+        <div class="row"><button type="button" class="primary" id="saveNewBtn">新規で保存</button></div>
       </div>
     </section>
 
+    <!-- 閲覧・編集画面 -->
     <section id="browseView" class="hidden">
       <div class="toolbar">
         <div class="genre-bar" id="genreBar"></div>
@@ -578,12 +503,11 @@
         </div>
       </div>
 
-      <!-- 分類編集：1つの箱（クリックで絞り込み・ダブルクリックで名称変更・ドラッグで順番入替/子化/左解除） -->
       <div class="genre-single-box hidden" id="genreManager">
         <div class="genre-single-top">
           <input type="text" id="newCatName" placeholder="新しい分類名（例：米づくり）" />
           <button type="button" class="primary" id="addCatBtn">追加</button>
-          <span class="status">※ クリックで絞り込み／ダブルクリックで名称変更／ドラッグで順番入替・親に重ねて子化／左へ引き抜いて解除</span>
+          <span class="status">※ クリックで絞り込み／ダブルクリックで名称変更／ドラッグで順番入替・子化／左へ引き抜いて解除</span>
         </div>
         <div class="genre-single-list" id="genreSingleList"></div>
       </div>
@@ -597,69 +521,69 @@
           <button type="button" class="back-to-list-btn">← 一覧表へ戻る</button>
           <div class="detail-top-right">
             <button type="button" class="danger hidden" id="detachParentBtn">親から解除</button>
+            <button type="button" class="danger" id="deleteRecordBtn">レコード削除</button>
             <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
-            <button type="button" class="back-to-list-btn">← 一覧表へ戻る</button>
           </div>
         </div>
         <div class="card" id="detailCard"></div>
         <div class="children-panel hidden" id="detailChildrenPanel"></div>
       </div>
 
+      <!-- 編集・追記画面（2カラム＋時系列ブロック＋最下部に追加欄） -->
       <div class="card hidden" id="editCard">
-        <span class="pill">編集・追記モード</span>
-        <input type="hidden" id="editRecordId" />
-        <label>ジャンル</label>
-        <select id="editGenre"></select>
-
-        <div id="editVideoFields" class="hidden">
-          <label>動画・Webリンク（URL）</label>
-          <input type="url" id="editSourceUrl" placeholder="https://youtu.be/... または https://..." />
-          <div class="row">
-            <button type="button" class="soft" id="editShareScreenBtn">🖥️ 画面を共有</button>
-            <button type="button" class="primary" id="editCaptureScreenBtn" disabled>📸 キャプチャー</button>
-            <button type="button" id="editStopScreenBtn" disabled>共有停止</button>
+        <div class="detail-top">
+          <span class="pill">編集・追記モード</span>
+          <div class="row" style="margin:0;">
+            <button type="button" class="primary" id="saveEditBtn">上書き保存</button>
+            <button type="button" id="closeEditBtn">キャンセル</button>
           </div>
-          <video id="editScreenVideo" autoplay playsinline muted class="hidden" style="width:100%;max-width:680px;max-height:240px;margin-top:8px;border-radius:8px;background:#111;"></video>
         </div>
+        <input type="hidden" id="editRecordId" />
 
-        <label>重要度（1〜10・初期値3）</label>
-        <select id="editImportance"></select>
+        <div class="two-col">
+          <div>
+            <label>時系列の記録（各ブロックの文章と写真をそのまま編集・削除できます）</label>
+            <div class="entry-stack" id="editTimelineStack"></div>
 
-        <label>件名</label>
-        <input type="text" id="editSubject" />
-
-        <label>既存本文（前の部分も直接編集できます）</label>
-        <textarea id="editText"></textarea>
-
-        <label>既存の写真（クリックで拡大・手書き／削除・入替可能）</label>
-        <div class="thumbs" id="existingPhotoThumbs"></div>
-
-        <label>追記する言葉（下の追加写真とセットになります）</label>
-        <textarea id="editAppendRaw" placeholder="追加したい内容を入力または発話"></textarea>
-
-        <div class="camera-box hidden" id="editCameraBox">
-          <video id="editCameraVideo" autoplay playsinline muted></video>
-          <div class="camera-bar">
-            <span id="editCameraStatus">カメラ待機中</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="primary" id="editShutterBtn" style="padding:6px 12px;font-size:13px;">📷 シャッター</button>
-              <button type="button" id="editCloseCameraBtn" style="padding:6px 12px;font-size:13px;">カメラをオフ</button>
+            <div class="entry-block is-append" style="margin-top:12px;">
+              <div class="entry-meta">一番下に追加する言葉・写真・キャプチャー</div>
+              <textarea id="editAppendRaw" placeholder="追加したい内容を入力または発話"></textarea>
+              <div class="row" style="margin-top:4px;">
+                <button type="button" class="soft" id="editCamBtn">📷 カメラ</button>
+                <button type="button" id="editPhotoBtn">🖼️ 写真選択</button>
+                <button type="button" id="editPastePhotoBtn">📋 貼付</button>
+                <input type="file" id="editPhotoInput" accept="image/*" multiple class="hidden" />
+              </div>
+              <div class="media-stage hidden" id="editCameraBox">
+                <video id="editCameraVideo" autoplay playsinline muted></video>
+                <button type="button" class="primary overlay-capture-btn" id="editShutterBtn">📸 キャプチャー</button>
+                <div class="camera-bar">
+                  <span id="editCameraStatus">カメラ待機中</span>
+                  <button type="button" id="editCloseCameraBtn" style="padding:4px 10px;font-size:12px;">オフ</button>
+                </div>
+              </div>
+              <div class="thumbs" id="editThumbs"></div>
             </div>
           </div>
-        </div>
 
-        <label>写真を追加（1回の追記で最大5枚）</label>
-        <div class="row" style="margin-top:4px;">
-          <button type="button" class="soft" id="editCamBtn">📷 カメラを使う</button>
-          <button type="button" id="editPhotoBtn">🖼️ 写真を選択</button>
-          <button type="button" id="editPastePhotoBtn">📋 クリップボード貼付</button>
-          <input type="file" id="editPhotoInput" accept="image/*" multiple class="hidden" />
-        </div>
-        <div class="thumbs" id="editThumbs"></div>
+          <div>
+            <label>ジャンル</label><select id="editGenre"></select>
+            <label>重要度（1〜10・初期値3）</label><select id="editImportance"></select>
+            <label>件名</label><input type="text" id="editSubject" />
 
-        <div class="row">
-          <button type="button" class="primary" id="saveEditBtn">上書き保存</button>
-          <button type="button" id="closeEditBtn">キャンセル</button>
+            <div id="editVideoFields" class="hidden">
+              <label>動画・Webリンク（URL）</label>
+              <input type="url" id="editSourceUrl" placeholder="https://youtu.be/... または https://..." />
+              <div class="row">
+                <button type="button" class="soft" id="editShareScreenBtn">🖥️ 画面を共有</button>
+                <button type="button" id="editStopScreenBtn" disabled>共有停止</button>
+              </div>
+              <div class="media-stage hidden" id="editScreenStage">
+                <video id="editScreenVideo" autoplay playsinline muted></video>
+                <button type="button" class="primary overlay-capture-btn" id="editCaptureScreenBtn" disabled>📸 キャプチャー</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -671,6 +595,8 @@
         <span id="lbCounter">1 / 1</span>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <button type="button" class="soft" id="lbToggleDraw">✏️ 手書き</button>
+          <button type="button" id="lbUndoBtn" style="padding:5px 10px;font-size:12px;">↩ 戻す</button>
+          <button type="button" class="danger" id="lbDeletePhotoBtn" style="padding:5px 10px;font-size:12px;">× 画像削除</button>
           <button type="button" id="lbResetZoom" style="padding:5px 10px;font-size:12px;">リセット</button>
           <button type="button" id="lbClose">✕ 閉じる</button>
         </div>
@@ -697,7 +623,7 @@
       <canvas class="draw-canvas hidden" id="drawCanvas"></canvas>
       <button type="button" class="lb-nav-btn lb-next" id="lbNext" aria-label="次へ">›</button>
     </div>
-    <div class="lightbox-caption" id="lbCaption">※ ダブルクリックで手書き注釈モード</div>
+    <div class="lightbox-caption" id="lbCaption">※ ダブルクリックで手書き注釈モード（Ctrl+Zで1手戻す）</div>
   </div>
 
   <nav class="tabs">
@@ -724,6 +650,8 @@
     const IMPORTANCE_STORAGE_KEY = 'km_importance_overrides_v1';
     const PARENT_STORAGE_KEY = 'km_parent_links_v1';
     const CATEGORY_TREE_KEY = 'km_category_tree_v1';
+    const ANNOTATIONS_STORAGE_KEY = 'km_photo_annotations_v1';
+    const DELETED_RECORDS_KEY = 'km_deleted_records_v1';
 
     let categories = loadCategories();
     let recordsCache = [];
@@ -740,20 +668,15 @@
     let dragStartX = 0;
 
     let draftPhotos = [];
-    let existingEditPhotos = [];
+    let editBlocks = [];
     let editPhotos = [];
 
-    let cameraStream = null;
-    let cameraOn = false;
-    let screenStream = null;
-    let editScreenStream = null;
-    let editCameraStream = null;
-    let editCameraOn = false;
+    let cameraStream = null, cameraOn = false;
+    let screenStream = null, editScreenStream = null;
+    let editCameraStream = null, editCameraOn = false;
     let shutterLock = false;
 
-    let lbPhotos = [];
-    let lbIndex = 0;
-    let lbContext = null;
+    let lbPhotos = [], lbIndex = 0, lbContext = null;
     let lbStartX = 0, lbDeltaX = 0, lbDragging = false;
     let pinchStartDist = 0, pinchStartScale = 1, currentScale = 1;
     let panX = 0, panY = 0, panStartX = 0, panStartY = 0, isPanning = false, lastTapTime = 0;
@@ -763,20 +686,30 @@
     let drawSize = 5;
     let drawTool = 'pen';
     let isDrawing = false;
-    let drawLastX = 0, drawLastY = 0;
+    let currentStroke = null;
+    let draftStrokes = [];
+    let undoStack = [];
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let recognition = null;
-    let micEnabled = false;
-    let activeVoiceTarget = 'rawText';
+    let recognition = null, micEnabled = false, activeVoiceTarget = 'rawText';
 
     function readJsonMap(key) { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) { return {}; } }
     function writeJsonMap(key, map) { try { localStorage.setItem(key, JSON.stringify(map)); } catch (_) {} }
+    function readJsonSet(key) { try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (_) { return new Set(); } }
+    function writeJsonSet(key, set) { try { localStorage.setItem(key, JSON.stringify([...set])); } catch (_) {} }
+
+    function photoKey(url) { return String(url || '').trim(); }
+    function getAnnotations(url) { const m = readJsonMap(ANNOTATIONS_STORAGE_KEY); return Array.isArray(m[photoKey(url)]) ? m[photoKey(url)] : []; }
+    function setAnnotations(url, strokes) {
+      const k = photoKey(url); if (!k) return;
+      const m = readJsonMap(ANNOTATIONS_STORAGE_KEY);
+      if (strokes && strokes.length) m[k] = strokes; else delete m[k];
+      writeJsonMap(ANNOTATIONS_STORAGE_KEY, m);
+    }
+
     function loadCategories() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(CATEGORY_TREE_KEY) || 'null');
-        return Array.isArray(arr) && arr.length ? arr : DEFAULT_CATEGORIES.map(x => ({ ...x }));
-      } catch (_) { return DEFAULT_CATEGORIES.map(x => ({ ...x })); }
+      try { const arr = JSON.parse(localStorage.getItem(CATEGORY_TREE_KEY) || 'null'); return Array.isArray(arr) && arr.length ? arr : DEFAULT_CATEGORIES.map(x => ({ ...x })); }
+      catch (_) { return DEFAULT_CATEGORIES.map(x => ({ ...x })); }
     }
     function saveCategories() { try { localStorage.setItem(CATEGORY_TREE_KEY, JSON.stringify(categories)); } catch (_) {} }
     function getCategoryById(id) { return categories.find(c => c.id === id) || null; }
@@ -786,8 +719,7 @@
       return parent ? `${parent.name} / ${cat.name}` : cat.name;
     }
     function findOrCreateCategoryByName(name) {
-      const clean = String(name || '').trim();
-      if (!clean) return categories[categories.length - 1];
+      const clean = String(name || '').trim(); if (!clean) return categories[categories.length - 1];
       const existing = categories.find(c => c.name === clean || getCategoryLabel(c) === clean);
       if (existing) return existing;
       const created = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: clean, parentId: '' };
@@ -805,16 +737,16 @@
       return ordered;
     }
 
-    function saveImportanceOverride(recordId, val) { if (!recordId) return; const map = readJsonMap(IMPORTANCE_STORAGE_KEY); map[recordId] = val; writeJsonMap(IMPORTANCE_STORAGE_KEY, map); }
-    function saveParentLink(childId, parentId) { if (!childId) return; const map = readJsonMap(PARENT_STORAGE_KEY); if (parentId) map[childId] = parentId; else delete map[childId]; writeJsonMap(PARENT_STORAGE_KEY, map); }
-    function getParentId(r) { const map = readJsonMap(PARENT_STORAGE_KEY); if (r && r.record_id && Object.prototype.hasOwnProperty.call(map, r.record_id)) return String(map[r.record_id] || '').trim(); return String((r && r.parent_record_id) || '').trim(); }
+    function saveImportanceOverride(recordId, val) { if (!recordId) return; const m = readJsonMap(IMPORTANCE_STORAGE_KEY); m[recordId] = val; writeJsonMap(IMPORTANCE_STORAGE_KEY, m); }
+    function saveParentLink(childId, parentId) { if (!childId) return; const m = readJsonMap(PARENT_STORAGE_KEY); if (parentId) m[childId] = parentId; else delete m[childId]; writeJsonMap(PARENT_STORAGE_KEY, m); }
+    function getParentId(r) { const m = readJsonMap(PARENT_STORAGE_KEY); if (r && r.record_id && Object.prototype.hasOwnProperty.call(m, r.record_id)) return String(m[r.record_id] || '').trim(); return String((r && r.parent_record_id) || '').trim(); }
     function isChildRecord(r) { const pid = getParentId(r); return !!(pid && pid !== r.record_id && recordsCache.some(x => x.record_id === pid)); }
     function getChildrenOf(parentId) { return recordsCache.filter(r => getParentId(r) === parentId); }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
     }
     async function callGas(payload) {
       const res = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
@@ -828,15 +760,13 @@
       ['inputImportance', 'aiImportance', 'editImportance'].forEach(id => { document.getElementById(id).innerHTML = opts; });
     }
     function getImportance(r) {
-      const overrides = readJsonMap(IMPORTANCE_STORAGE_KEY);
-      if (r && r.record_id && overrides[r.record_id] !== undefined) return parseInt(overrides[r.record_id], 10) || 3;
-      const n = parseInt(r && r.importance, 10);
-      return (!isNaN(n) && n >= 1 && n <= 10) ? n : 3;
+      const ov = readJsonMap(IMPORTANCE_STORAGE_KEY);
+      if (r && r.record_id && ov[r.record_id] !== undefined) return parseInt(ov[r.record_id], 10) || 3;
+      const n = parseInt(r && r.importance, 10); return (!isNaN(n) && n >= 1 && n <= 10) ? n : 3;
     }
     function formatShortDate(iso) {
       if (!iso) return '';
-      const d = new Date(iso);
-      if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+      const d = new Date(iso); if (isNaN(d.getTime())) return String(iso).slice(0, 10);
       return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
     function deriveSubject(record) {
@@ -849,29 +779,18 @@
     }
     function updateLastRecordUi() {
       const btn = document.getElementById('appendLastSaveBtn'), hint = document.getElementById('lastRecordHint');
-      if (lastSavedRecord && lastSavedRecord.record_id) {
-        btn.disabled = false; hint.textContent = `直前レコード：${deriveSubject(lastSavedRecord)}（★${getImportance(lastSavedRecord)}）`;
-      } else { btn.disabled = true; hint.textContent = '直前レコード：なし'; }
+      if (lastSavedRecord && lastSavedRecord.record_id) { btn.disabled = false; hint.textContent = `直前：${deriveSubject(lastSavedRecord)}（★${getImportance(lastSavedRecord)}）`; }
+      else { btn.disabled = true; hint.textContent = '直前レコード：なし'; }
     }
-    function extractYouTubeId(url) {
-      const s = String(url || '').trim();
-      const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : '';
-    }
+    function extractYouTubeId(url) { const m = String(url || '').trim().match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ''; }
 
-    // --- 分類バー＆1つの箱の階層編集 ---
-    function getMatchingCategoryIds(catId) {
-      const ids = new Set([catId]);
-      categories.forEach(c => { if (c.parentId === catId) ids.add(c.id); });
-      return ids;
-    }
+    // --- 分類 ---
+    function getMatchingCategoryIds(catId) { const ids = new Set([catId]); categories.forEach(c => { if (c.parentId === catId) ids.add(c.id); }); return ids; }
     function matchesGenreFilter(genreValue) {
       if (!activeFilter) return true;
-      const catId = activeFilter.startsWith('cat:') ? activeFilter.slice(4) : '';
-      if (!catId) return true;
-      const allowedIds = getMatchingCategoryIds(catId);
+      const catId = activeFilter.startsWith('cat:') ? activeFilter.slice(4) : ''; if (!catId) return true;
       const allowedNames = new Set();
-      allowedIds.forEach(id => { const c = getCategoryById(id); if (c) { allowedNames.add(c.name); allowedNames.add(getCategoryLabel(c)); } });
+      getMatchingCategoryIds(catId).forEach(id => { const c = getCategoryById(id); if (c) { allowedNames.add(c.name); allowedNames.add(getCategoryLabel(c)); } });
       return allowedNames.has(String(genreValue || '').trim());
     }
     function getSelectedCategoryObj() { return activeFilter.startsWith('cat:') ? getCategoryById(activeFilter.slice(4)) : null; }
@@ -880,193 +799,83 @@
       if (!cat) { btn.classList.add('hidden'); return; }
       btn.classList.remove('hidden'); btn.textContent = `＋ 新規作成（${cat.name}）`;
     }
-
     async function renameCategoryAndRecords(catId, newName) {
-      const cat = getCategoryById(catId);
-      const clean = String(newName || '').trim();
+      const cat = getCategoryById(catId), clean = String(newName || '').trim();
       if (!cat || !clean || cat.name === clean) return;
-      const oldName = cat.name;
-      const oldLabel = getCategoryLabel(cat);
-      cat.name = clean;
-      const newLabel = getCategoryLabel(cat);
-      saveCategories();
-
+      const oldName = cat.name, oldLabel = getCategoryLabel(cat); cat.name = clean; const newLabel = getCategoryLabel(cat); saveCategories();
       const targets = recordsCache.filter(r => r.genre === oldName || r.genre === oldLabel);
       targets.forEach(r => { r.genre = r.genre === oldLabel ? newLabel : clean; });
-      populateGenreSelects();
-      renderGallery();
-      showToast(`「${oldName}」を「${clean}」に変更しました`);
-
-      for (const r of targets) {
-        try {
-          await callGas({
-            action: 'update', record_id: r.record_id, genre: r.genre, importance: getImportance(r),
-            parent_record_id: getParentId(r), summary_short: r.summary_short || deriveSubject(r),
-            source_title: r.summary_short || deriveSubject(r), text: r.text || ''
-          });
-        } catch (_) {}
-      }
+      populateGenreSelects(); renderGallery(); showToast(`「${oldName}」を「${clean}」に変更しました`);
+      for (const r of targets) { try { await callGas({ action: 'update', record_id: r.record_id, genre: r.genre, importance: getImportance(r), parent_record_id: getParentId(r), summary_short: r.summary_short || deriveSubject(r), source_title: r.summary_short || deriveSubject(r), text: r.text || '' }); } catch (_) {} }
     }
-
     function renderGenreSingleList() {
-      const listEl = document.getElementById('genreSingleList');
-      const ordered = getOrderedCategories(categories);
+      const listEl = document.getElementById('genreSingleList'), ordered = getOrderedCategories(categories);
       listEl.innerHTML = ordered.map(c => {
-        const isChild = !!c.parentId;
-        const parent = isChild ? getCategoryById(c.parentId) : null;
-        const isActive = activeFilter === 'cat:' + c.id;
-        return `
-          <div class="genre-row ${isChild ? 'is-child' : ''} ${isActive ? 'active' : ''}" draggable="true" data-cid="${escapeAttr(c.id)}">
-            <div>
-              <span class="drag-handle">⋮⋮</span>
-              ${isChild ? '<span class="child-mark">└</span>' : ''}
-              <span class="cat-name-text">${escapeHtml(c.name)}</span>
-              ${parent ? `<span class="status" style="margin-left:8px;">親: ${escapeHtml(parent.name)}</span>` : ''}
-            </div>
-            <span class="status">ダブルクリックで名称変更</span>
-          </div>
-        `;
+        const isChild = !!c.parentId, parent = isChild ? getCategoryById(c.parentId) : null, isActive = activeFilter === 'cat:' + c.id;
+        return `<div class="genre-row ${isChild ? 'is-child' : ''} ${isActive ? 'active' : ''}" draggable="true" data-cid="${escapeAttr(c.id)}"><div><span class="drag-handle">⋮⋮</span>${isChild ? '<span class="child-mark">└</span>' : ''}<span>${escapeHtml(c.name)}</span>${parent ? `<span class="status" style="margin-left:8px;">親: ${escapeHtml(parent.name)}</span>` : ''}</div><span class="status">ダブルクリックで名称変更</span></div>`;
       }).join('');
-
       const rows = listEl.querySelectorAll('.genre-row');
       rows.forEach(row => {
         const cid = row.dataset.cid || '';
         row.addEventListener('click', () => setGenreFilter('cat:' + cid));
-        row.addEventListener('dblclick', (e) => {
-          e.stopPropagation();
-          const cat = getCategoryById(cid);
-          if (!cat) return;
-          const next = prompt('分類名を変更してください（紐づくレコードも連動します）', cat.name);
-          if (next !== null) renameCategoryAndRecords(cid, next);
-        });
-        row.addEventListener('dragstart', (e) => {
-          draggedCategoryId = cid;
-          dragStartX = e.clientX || 0;
-          if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedCategoryId); }
-        });
-        row.addEventListener('drag', (e) => {
-          if (!draggedCategoryId || !e.clientX) return;
-          const cat = getCategoryById(draggedCategoryId);
-          const listRect = listEl.getBoundingClientRect();
-          const pulledLeft = (e.clientX < listRect.left + 70) || ((dragStartX - e.clientX) > 130);
-          row.classList.toggle('detach-ready', !!(cat && cat.parentId && pulledLeft));
-        });
-        row.addEventListener('dragover', (e) => {
-          const src = getCategoryById(draggedCategoryId), target = getCategoryById(cid);
-          if (!src || !target || src.id === target.id) return;
-          e.preventDefault(); row.classList.add('drag-over');
-        });
+        row.addEventListener('dblclick', (e) => { e.stopPropagation(); const cat = getCategoryById(cid); if (!cat) return; const next = prompt('分類名を変更してください（紐づくレコードも連動します）', cat.name); if (next !== null) renameCategoryAndRecords(cid, next); });
+        row.addEventListener('dragstart', (e) => { draggedCategoryId = cid; dragStartX = e.clientX || 0; if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedCategoryId); } });
+        row.addEventListener('drag', (e) => { if (!draggedCategoryId || !e.clientX) return; const cat = getCategoryById(draggedCategoryId), rect = listEl.getBoundingClientRect(); row.classList.toggle('detach-ready', !!(cat && cat.parentId && ((e.clientX < rect.left + 70) || ((dragStartX - e.clientX) > 130)))); });
+        row.addEventListener('dragover', (e) => { const src = getCategoryById(draggedCategoryId), target = getCategoryById(cid); if (!src || !target || src.id === target.id) return; e.preventDefault(); row.classList.add('drag-over'); });
         row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
         row.addEventListener('drop', (e) => {
-          const src = getCategoryById(draggedCategoryId), target = getCategoryById(cid);
-          row.classList.remove('drag-over', 'detach-ready'); draggedCategoryId = '';
-          if (!src || !target || src.id === target.id) return;
-          e.preventDefault(); e.stopPropagation();
-
-          const hasKids = categories.some(x => x.parentId === src.id);
-          if (!target.parentId && !hasKids && src.parentId !== target.id) {
-            src.parentId = target.id;
-            categories = getOrderedCategories(categories);
-            saveCategories(); populateGenreSelects(); renderGallery();
-            showToast(`「${src.name}」を「${target.name}」の子分類にしました`);
-            return;
+          const src = getCategoryById(draggedCategoryId), target = getCategoryById(cid); row.classList.remove('drag-over', 'detach-ready'); draggedCategoryId = '';
+          if (!src || !target || src.id === target.id) return; e.preventDefault(); e.stopPropagation();
+          if (!target.parentId && !categories.some(x => x.parentId === src.id) && src.parentId !== target.id) {
+            src.parentId = target.id; categories = getOrderedCategories(categories); saveCategories(); populateGenreSelects(); renderGallery(); showToast(`「${src.name}」を「${target.name}」の子分類にしました`); return;
           }
-
           const moveIds = (!src.parentId) ? [src.id, ...categories.filter(x => x.parentId === src.id).map(x => x.id)] : [src.id];
-          const moveSet = new Set(moveIds);
-          const remaining = categories.filter(x => !moveSet.has(x.id));
-          const moving = categories.filter(x => moveSet.has(x.id));
-          let idx = remaining.findIndex(x => x.id === target.id);
-          if (idx < 0) idx = remaining.length;
-          if (target.parentId && src.parentId !== target.parentId) {
-            while (idx < remaining.length && remaining[idx].parentId === target.parentId) idx++;
-          }
-          remaining.splice(idx, 0, ...moving);
-          categories = getOrderedCategories(remaining);
-          saveCategories(); populateGenreSelects(); renderGallery();
-          showToast('分類の順番を変更しました');
+          const moveSet = new Set(moveIds), remaining = categories.filter(x => !moveSet.has(x.id)), moving = categories.filter(x => moveSet.has(x.id));
+          let idx = remaining.findIndex(x => x.id === target.id); if (idx < 0) idx = remaining.length;
+          if (target.parentId && src.parentId !== target.parentId) { while (idx < remaining.length && remaining[idx].parentId === target.parentId) idx++; }
+          remaining.splice(idx, 0, ...moving); categories = getOrderedCategories(remaining); saveCategories(); populateGenreSelects(); renderGallery(); showToast('分類の順番を変更しました');
         });
         row.addEventListener('dragend', (e) => {
-          const id = draggedCategoryId || cid;
-          const cat = getCategoryById(id);
-          const listRect = listEl.getBoundingClientRect();
-          const pulledLeft = e.clientX > 0 && ((e.clientX < listRect.left + 70) || ((dragStartX - e.clientX) > 130));
-          rows.forEach(r => r.classList.remove('drag-over', 'detach-ready'));
-          draggedCategoryId = '';
-          if (cat && cat.parentId && pulledLeft) {
-            cat.parentId = '';
-            categories = getOrderedCategories(categories);
-            saveCategories(); populateGenreSelects(); renderGallery();
-            showToast(`「${cat.name}」を親から解除しました`);
-          }
+          const id = draggedCategoryId || cid, cat = getCategoryById(id), rect = listEl.getBoundingClientRect();
+          const pulledLeft = e.clientX > 0 && ((e.clientX < rect.left + 70) || ((dragStartX - e.clientX) > 130));
+          rows.forEach(r => r.classList.remove('drag-over', 'detach-ready')); draggedCategoryId = '';
+          if (cat && cat.parentId && pulledLeft) { cat.parentId = ''; categories = getOrderedCategories(categories); saveCategories(); populateGenreSelects(); renderGallery(); showToast(`「${cat.name}」を親から解除しました`); }
         });
       });
     }
-
     function populateGenreSelects() {
       categories = getOrderedCategories(categories); saveCategories();
       const prevInput = document.getElementById('inputGenre').value;
       const options = categories.map(c => `<option value="${escapeAttr(c.name)}">${escapeHtml(getCategoryLabel(c))}</option>`).join('');
       document.getElementById('inputGenre').innerHTML = options;
       if (prevInput && categories.some(c => c.name === prevInput)) document.getElementById('inputGenre').value = prevInput;
-      document.getElementById('aiGenre').innerHTML = options;
-      document.getElementById('editGenre').innerHTML = options;
-
-      const bar = document.getElementById('genreBar');
+      document.getElementById('aiGenre').innerHTML = options; document.getElementById('editGenre').innerHTML = options;
       let html = `<div class="genre-chip ${activeFilter === '' ? 'active' : ''}" onclick="setGenreFilter('')">すべて</div>`;
-      categories.forEach(c => {
-        const key = 'cat:' + c.id;
-        html += `<div class="genre-chip ${activeFilter === key ? 'active' : ''}" onclick="setGenreFilter('${escapeAttr(key)}')">${escapeHtml((c.parentId ? '└ ' : '') + c.name)}</div>`;
-      });
-      bar.innerHTML = html;
-      renderGenreSingleList();
-      syncCreateFromGenreButton();
+      categories.forEach(c => { const key = 'cat:' + c.id; html += `<div class="genre-chip ${activeFilter === key ? 'active' : ''}" onclick="setGenreFilter('${escapeAttr(key)}')">${escapeHtml((c.parentId ? '└ ' : '') + c.name)}</div>`; });
+      document.getElementById('genreBar').innerHTML = html; renderGenreSingleList(); syncCreateFromGenreButton();
     }
-    window.setGenreFilter = (key) => {
-      activeFilter = key; activeDetailId = '';
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('editCard').classList.add('hidden');
-      document.getElementById('galleryListView').classList.remove('hidden');
-      populateGenreSelects(); renderGallery();
-    };
+    window.setGenreFilter = (key) => { activeFilter = key; activeDetailId = ''; document.getElementById('detailView').classList.add('hidden'); document.getElementById('editCard').classList.add('hidden'); document.getElementById('galleryListView').classList.remove('hidden'); populateGenreSelects(); renderGallery(); };
     document.getElementById('toggleGenreMgrBtn').onclick = () => document.getElementById('genreManager').classList.toggle('hidden');
     function addCategory(name) {
       const clean = String(name || '').trim(); if (!clean) return null;
-      const existing = categories.find(c => c.name === clean);
-      if (existing) return existing;
+      const existing = categories.find(c => c.name === clean); if (existing) return existing;
       const created = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name: clean, parentId: '' };
-      categories.push(created); categories = getOrderedCategories(categories); saveCategories(); populateGenreSelects();
-      return created;
+      categories.push(created); categories = getOrderedCategories(categories); saveCategories(); populateGenreSelects(); return created;
     }
-    document.getElementById('quickAddCatBtn').onclick = () => {
-      const input = document.getElementById('quickAddCatName'), created = addCategory(input.value); if (!created) return;
-      document.getElementById('inputGenre').value = created.name; input.value = ''; showToast(`分類「${created.name}」を追加しました`);
-    };
-    document.getElementById('addCatBtn').onclick = () => {
-      const input = document.getElementById('newCatName'), created = addCategory(input.value); if (!created) return;
-      input.value = ''; showToast(`分類「${created.name}」を追加しました`);
-    };
-    document.getElementById('createFromGenreBtn').onclick = () => {
-      const cat = getSelectedCategoryObj(); if (!cat) return;
-      clearInputDraft();
-      document.getElementById('recordType').value = 'standard';
-      document.getElementById('videoFields').classList.add('hidden');
-      document.getElementById('inputGenre').value = cat.name;
-      switchTab('input', { autoStartCamera: true });
-    };
+    document.getElementById('quickAddCatBtn').onclick = () => { const c = addCategory(document.getElementById('quickAddCatName').value); if (!c) return; document.getElementById('inputGenre').value = c.name; document.getElementById('quickAddCatName').value = ''; showToast(`分類「${c.name}」を追加しました`); };
+    document.getElementById('addCatBtn').onclick = () => { const c = addCategory(document.getElementById('newCatName').value); if (!c) return; document.getElementById('newCatName').value = ''; showToast(`分類「${c.name}」を追加しました`); };
+    document.getElementById('createFromGenreBtn').onclick = () => { const cat = getSelectedCategoryObj(); if (!cat) return; clearInputDraft(); document.getElementById('recordType').value = 'standard'; document.getElementById('videoFields').classList.add('hidden'); document.getElementById('inputGenre').value = cat.name; switchTab('input', { autoStartCamera: true }); };
 
     function syncControlButtons() {
-      document.getElementById('modeTreeBtn').classList.toggle('primary', viewMode === 'tree');
-      document.getElementById('modeFlatBtn').classList.toggle('primary', viewMode === 'flat');
-      document.getElementById('sortImportanceBtn').classList.toggle('primary', sortMode === 'importance');
-      document.getElementById('sortDateBtn').classList.toggle('primary', sortMode === 'date');
+      document.getElementById('modeTreeBtn').classList.toggle('primary', viewMode === 'tree'); document.getElementById('modeFlatBtn').classList.toggle('primary', viewMode === 'flat');
+      document.getElementById('sortImportanceBtn').classList.toggle('primary', sortMode === 'importance'); document.getElementById('sortDateBtn').classList.toggle('primary', sortMode === 'date');
     }
     document.getElementById('modeTreeBtn').onclick = () => { viewMode = 'tree'; syncControlButtons(); renderGallery(); };
     document.getElementById('modeFlatBtn').onclick = () => { viewMode = 'flat'; syncControlButtons(); renderGallery(); };
     document.getElementById('sortImportanceBtn').onclick = () => { sortMode = 'importance'; syncControlButtons(); renderGallery(); };
     document.getElementById('sortDateBtn').onclick = () => { sortMode = 'date'; syncControlButtons(); renderGallery(); };
 
-    // --- カメラ＆画面共有キャプチャー ---
+    // --- カメラ＆画面共有 ---
     function getMaxDraftPhotos() { return document.getElementById('recordType').value === 'video_lesson' ? 5 : 3; }
     async function startCamera() {
       const video = document.getElementById('cameraVideo'), status = document.getElementById('cameraStatus'), shutterBtn = document.getElementById('shutterBtn');
@@ -1079,14 +888,12 @@
       } catch (_) { cameraOn = false; status.textContent = 'カメラOFF'; shutterBtn.classList.add('hidden'); }
     }
     function stopCamera() {
-      const video = document.getElementById('cameraVideo');
-      if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
-      video.srcObject = null; video.classList.add('hidden'); cameraOn = false;
-      document.getElementById('cameraStatus').textContent = 'カメラOFF'; document.getElementById('toggleCameraBtn').textContent = 'カメラをオン'; document.getElementById('shutterBtn').classList.add('hidden');
+      const video = document.getElementById('cameraVideo'); if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+      video.srcObject = null; cameraOn = false; document.getElementById('cameraStatus').textContent = 'カメラOFF'; document.getElementById('toggleCameraBtn').textContent = 'カメラをオン';
     }
     function stopScreenShare() {
       if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
-      const v = document.getElementById('screenVideo'); v.srcObject = null; v.classList.add('hidden');
+      document.getElementById('screenVideo').srcObject = null; document.getElementById('screenStage').classList.add('hidden');
       document.getElementById('captureScreenBtn').disabled = true; document.getElementById('stopScreenBtn').disabled = true;
     }
     async function requestScreenShare(isEdit = false) {
@@ -1095,53 +902,44 @@
         if (isEdit) {
           stopEditScreenShare();
           editScreenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
-          const v = document.getElementById('editScreenVideo'); v.srcObject = editScreenStream; v.classList.remove('hidden'); await v.play().catch(() => {});
+          const v = document.getElementById('editScreenVideo'); v.srcObject = editScreenStream; document.getElementById('editScreenStage').classList.remove('hidden'); await v.play().catch(() => {});
           document.getElementById('editCaptureScreenBtn').disabled = false; document.getElementById('editStopScreenBtn').disabled = false;
           editScreenStream.getVideoTracks()[0].onended = stopEditScreenShare;
         } else {
           stopScreenShare();
           screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
-          const v = document.getElementById('screenVideo'); v.srcObject = screenStream; v.classList.remove('hidden'); await v.play().catch(() => {});
+          const v = document.getElementById('screenVideo'); v.srcObject = screenStream; document.getElementById('screenStage').classList.remove('hidden'); await v.play().catch(() => {});
           document.getElementById('captureScreenBtn').disabled = false; document.getElementById('stopScreenBtn').disabled = false;
           screenStream.getVideoTracks()[0].onended = stopScreenShare;
         }
         return true;
-      } catch (_) {
-        showToast('「画面を共有」ボタンを押して画面を選択してください');
-        return false;
-      }
+      } catch (_) { showToast('「画面を共有」ボタンを押して画面を選択してください'); return false; }
     }
     function stopEditScreenShare() {
       if (editScreenStream) { editScreenStream.getTracks().forEach(t => t.stop()); editScreenStream = null; }
-      const v = document.getElementById('editScreenVideo'); v.srcObject = null; v.classList.add('hidden');
+      document.getElementById('editScreenVideo').srcObject = null; document.getElementById('editScreenStage').classList.add('hidden');
       document.getElementById('editCaptureScreenBtn').disabled = true; document.getElementById('editStopScreenBtn').disabled = true;
     }
     document.getElementById('shareScreenBtn').onclick = () => requestScreenShare(false);
     document.getElementById('stopScreenBtn').onclick = stopScreenShare;
     document.getElementById('captureScreenBtn').onclick = () => {
-      const max = getMaxDraftPhotos();
-      if (!screenStream || draftPhotos.length >= max) { showToast(`最大${max}枚までです`); return; }
-      const v = document.getElementById('screenVideo');
-      const vw = v.videoWidth || 1280, vh = v.videoHeight || 720, scale = Math.min(1, 1024 / vw);
+      const max = getMaxDraftPhotos(); if (!screenStream || draftPhotos.length >= max) { showToast(`最大${max}枚までです`); return; }
+      const v = document.getElementById('screenVideo'), vw = v.videoWidth || 1280, vh = v.videoHeight || 720, scale = Math.min(1, 1024 / vw);
       const canvas = document.createElement('canvas'); canvas.width = Math.round(vw * scale); canvas.height = Math.round(vh * scale);
       canvas.getContext('2d').drawImage(v, 0, 0, canvas.width, canvas.height);
       draftPhotos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.8), taken_at: new Date().toISOString() });
-      renderNewThumbs('draftThumbs', draftPhotos, { type: 'draft' });
-      showToast(`画面をキャプチャーしました（${draftPhotos.length} / ${max}）`);
+      renderNewThumbs('draftThumbs', draftPhotos, { type: 'draft' }); showToast(`キャプチャーしました（${draftPhotos.length} / ${max}）`);
     };
     document.getElementById('editShareScreenBtn').onclick = () => requestScreenShare(true);
     document.getElementById('editStopScreenBtn').onclick = stopEditScreenShare;
     document.getElementById('editCaptureScreenBtn').onclick = () => {
       if (!editScreenStream || editPhotos.length >= 5) { showToast('最大5枚までです'); return; }
-      const v = document.getElementById('editScreenVideo');
-      const vw = v.videoWidth || 1280, vh = v.videoHeight || 720, scale = Math.min(1, 1024 / vw);
+      const v = document.getElementById('editScreenVideo'), vw = v.videoWidth || 1280, vh = v.videoHeight || 720, scale = Math.min(1, 1024 / vw);
       const canvas = document.createElement('canvas'); canvas.width = Math.round(vw * scale); canvas.height = Math.round(vh * scale);
       canvas.getContext('2d').drawImage(v, 0, 0, canvas.width, canvas.height);
       editPhotos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.8), taken_at: new Date().toISOString() });
-      renderNewThumbs('editThumbs', editPhotos, { type: 'edit_new' });
-      showToast(`画面をキャプチャーしました（${editPhotos.length} / 5）`);
+      renderNewThumbs('editThumbs', editPhotos, { type: 'edit_new' }); showToast(`キャプチャーしました（${editPhotos.length} / 5）`);
     };
-
     function triggerFlash(boxId) { const box = document.getElementById(boxId); if (!box) return; box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 140); }
     function captureFromVideo(videoEl, maxCount, targetList, containerId, boxId, ctx) {
       if (shutterLock || targetList.length >= maxCount || !videoEl || !videoEl.srcObject) return false;
@@ -1167,16 +965,14 @@
       try {
         if (editCameraStream) stopEditCamera(false);
         editCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-        video.srcObject = editCameraStream; video.classList.remove('hidden'); await video.play().catch(() => {});
+        video.srcObject = editCameraStream; await video.play().catch(() => {});
         editCameraOn = true; document.getElementById('editCameraStatus').textContent = 'カメラON（追記用）';
       } catch (_) { editCameraOn = false; }
     }
     function stopEditCamera(hideBox = true) {
-      const video = document.getElementById('editCameraVideo');
-      if (editCameraStream) { editCameraStream.getTracks().forEach(t => t.stop()); editCameraStream = null; }
-      video.srcObject = null; editCameraOn = false; if (hideBox) boxHide('editCameraBox');
+      const video = document.getElementById('editCameraVideo'); if (editCameraStream) { editCameraStream.getTracks().forEach(t => t.stop()); editCameraStream = null; }
+      video.srcObject = null; editCameraOn = false; if (hideBox) document.getElementById('editCameraBox').classList.add('hidden');
     }
-    function boxHide(id) { document.getElementById(id).classList.add('hidden'); }
     document.getElementById('editCamBtn').onclick = () => (editCameraOn ? captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox', { type: 'edit_new' }) : startEditCamera());
     document.getElementById('editShutterBtn').onclick = () => captureFromVideo(document.getElementById('editCameraVideo'), 5, editPhotos, 'editThumbs', 'editCameraBox', { type: 'edit_new' });
     document.getElementById('editCloseCameraBtn').onclick = () => stopEditCamera(true);
@@ -1194,10 +990,7 @@
         recognition.onresult = (event) => {
           let t = ''; for (let i = event.resultIndex; i < event.results.length; i++) if (event.results[i].isFinal) t += event.results[i][0].transcript;
           const clean = t.trim(); if (!clean) return;
-          if (/シャッター|撮影して|写真撮って/.test(clean)) {
-            captureFromCamera(); const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim(); if (!rest) return;
-            const target = document.getElementById(activeVoiceTarget); target.value = (target.value ? target.value + ' ' : '') + rest; return;
-          }
+          if (/シャッター|撮影して|写真撮って/.test(clean)) { captureFromCamera(); const rest = clean.replace(/シャッター|撮影して|写真撮って/g, '').trim(); if (!rest) return; const target = document.getElementById(activeVoiceTarget); target.value = (target.value ? target.value + ' ' : '') + rest; return; }
           const target = document.getElementById(activeVoiceTarget); target.value = (target.value ? target.value + ' ' : '') + clean;
         };
         recognition.onend = () => { if (micEnabled) { try { recognition.start(); } catch (_) {} } };
@@ -1210,7 +1003,7 @@
     document.getElementById('rawText').onfocus = () => { activeVoiceTarget = 'rawText'; };
     document.getElementById('editAppendRaw').onfocus = () => { activeVoiceTarget = 'editAppendRaw'; };
 
-    // --- 画像圧縮・サムネイル ---
+    // --- 画像・サムネイル ---
     function blobToCompressedDataUrl(blob) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1239,95 +1032,43 @@
         el.appendChild(card);
       });
     }
-    function renderExistingEditThumbs() {
-      const el = document.getElementById('existingPhotoThumbs'); el.innerHTML = '';
-      if (!existingEditPhotos.length) { el.innerHTML = '<span class="status">既存写真はありません</span>'; return; }
-      existingEditPhotos.forEach((p, i) => {
-        const card = document.createElement('div'); card.className = 'thumb-card';
-        card.innerHTML = `<div class="thumb-wrap"><img src="${escapeAttr(p.image_url)}" alt="" /><button type="button" class="thumb-del">×</button></div><div class="thumb-order"><button type="button" class="move-l">←</button><button type="button" class="move-r">→</button></div>`;
-        card.querySelector('img').onclick = () => openLightbox(existingEditPhotos, i, { type: 'edit_existing' });
-        card.querySelector('.thumb-del').onclick = () => { existingEditPhotos.splice(i, 1); renderExistingEditThumbs(); };
-        card.querySelector('.move-l').onclick = () => { if (i > 0) { [existingEditPhotos[i - 1], existingEditPhotos[i]] = [existingEditPhotos[i], existingEditPhotos[i - 1]]; renderExistingEditThumbs(); } };
-        card.querySelector('.move-r').onclick = () => { if (i < existingEditPhotos.length - 1) { [existingEditPhotos[i], existingEditPhotos[i + 1]] = [existingEditPhotos[i + 1], existingEditPhotos[i]]; renderExistingEditThumbs(); } };
-        el.appendChild(card);
-      });
-    }
     document.getElementById('pickPhotoBtn').onclick = () => document.getElementById('photoInput').click();
-    document.getElementById('photoInput').onchange = async (e) => {
-      const max = getMaxDraftPhotos();
-      const added = await Promise.all(Array.from(e.target.files).slice(0, max - draftPhotos.length).map(blobToCompressedDataUrl));
-      draftPhotos = draftPhotos.concat(added).slice(0, max); renderNewThumbs('draftThumbs', draftPhotos, { type: 'draft' }); e.target.value = '';
-    };
+    document.getElementById('photoInput').onchange = async (e) => { const max = getMaxDraftPhotos(); const added = await Promise.all(Array.from(e.target.files).slice(0, max - draftPhotos.length).map(blobToCompressedDataUrl)); draftPhotos = draftPhotos.concat(added).slice(0, max); renderNewThumbs('draftThumbs', draftPhotos, { type: 'draft' }); e.target.value = ''; };
     document.getElementById('editPhotoBtn').onclick = () => document.getElementById('editPhotoInput').click();
-    document.getElementById('editPhotoInput').onchange = async (e) => {
-      const added = await Promise.all(Array.from(e.target.files).slice(0, 5 - editPhotos.length).map(blobToCompressedDataUrl));
-      editPhotos = editPhotos.concat(added).slice(0, 5); renderNewThumbs('editThumbs', editPhotos, { type: 'edit_new' }); e.target.value = '';
-    };
+    document.getElementById('editPhotoInput').onchange = async (e) => { const added = await Promise.all(Array.from(e.target.files).slice(0, 5 - editPhotos.length).map(blobToCompressedDataUrl)); editPhotos = editPhotos.concat(added).slice(0, 5); renderNewThumbs('editThumbs', editPhotos, { type: 'edit_new' }); e.target.value = ''; };
     async function pasteInto(targetList, maxCount, containerId, ctx) {
       if (!navigator.clipboard || !navigator.clipboard.read) { showToast('Ctrl+V で貼り付けてください'); return; }
-      try {
-        const items = await navigator.clipboard.read(); let added = 0;
-        for (const item of items) {
-          const t = item.types.find(x => x.startsWith('image/'));
-          if (!t || targetList.length >= maxCount) continue;
-          targetList.push(await blobToCompressedDataUrl(await item.getType(t))); added++;
-        }
-        if (added) { renderNewThumbs(containerId, targetList, ctx); showToast(`${added}枚追加しました`); }
-      } catch (_) { showToast('Ctrl+V も試してください'); }
+      try { const items = await navigator.clipboard.read(); let added = 0; for (const item of items) { const t = item.types.find(x => x.startsWith('image/')); if (!t || targetList.length >= maxCount) continue; targetList.push(await blobToCompressedDataUrl(await item.getType(t))); added++; } if (added) { renderNewThumbs(containerId, targetList, ctx); showToast(`${added}枚追加しました`); } } catch (_) { showToast('Ctrl+V も試してください'); }
     }
     document.getElementById('pastePhotoBtn').onclick = () => pasteInto(draftPhotos, getMaxDraftPhotos(), 'draftThumbs', { type: 'draft' });
     document.getElementById('editPastePhotoBtn').onclick = () => pasteInto(editPhotos, 5, 'editThumbs', { type: 'edit_new' });
     window.addEventListener('paste', async (e) => {
-      const isInput = !document.getElementById('inputView').classList.contains('hidden');
-      const isEdit = !document.getElementById('editCard').classList.contains('hidden');
+      const isInput = !document.getElementById('inputView').classList.contains('hidden'), isEdit = !document.getElementById('editCard').classList.contains('hidden');
       if (!isInput && !isEdit) return;
       const list = isEdit ? editPhotos : draftPhotos, max = isEdit ? 5 : getMaxDraftPhotos(), cid = isEdit ? 'editThumbs' : 'draftThumbs';
-      let added = 0;
-      for (const item of ((e.clipboardData && e.clipboardData.items) || [])) {
-        if (!item.type || !item.type.startsWith('image/') || list.length >= max) continue;
-        const blob = item.getAsFile(); if (blob) { list.push(await blobToCompressedDataUrl(blob)); added++; }
-      }
+      let added = 0; for (const item of ((e.clipboardData && e.clipboardData.items) || [])) { if (!item.type || !item.type.startsWith('image/') || list.length >= max) continue; const blob = item.getAsFile(); if (blob) { list.push(await blobToCompressedDataUrl(blob)); added++; } }
       if (added) { renderNewThumbs(cid, list, isEdit ? { type: 'edit_new' } : { type: 'draft' }); showToast(`${added}枚貼り付けました`); }
     });
 
     function switchTab(tab, opts = {}) {
       const isInput = tab === 'input';
-      document.getElementById('inputView').classList.toggle('hidden', !isInput);
-      document.getElementById('browseView').classList.toggle('hidden', isInput);
-      document.getElementById('tabInput').classList.toggle('active', isInput);
-      document.getElementById('tabBrowse').classList.toggle('active', !isInput);
+      document.getElementById('inputView').classList.toggle('hidden', !isInput); document.getElementById('browseView').classList.toggle('hidden', isInput);
+      document.getElementById('tabInput').classList.toggle('active', isInput); document.getElementById('tabBrowse').classList.toggle('active', !isInput);
       if (!isInput) { stopCamera(); stopScreenShare(); loadRecords(); }
-      else {
-        stopEditCamera(true); stopEditScreenShare();
-        const isVideo = document.getElementById('recordType').value === 'video_lesson';
-        if (isVideo) stopCamera(); else if (opts.autoStartCamera !== false) startCamera();
-      }
+      else { stopEditCamera(true); stopEditScreenShare(); const isVideo = document.getElementById('recordType').value === 'video_lesson'; if (isVideo) stopCamera(); else if (opts.autoStartCamera !== false) startCamera(); }
     }
     document.getElementById('tabInput').onclick = () => switchTab('input');
     document.getElementById('tabBrowse').onclick = () => switchTab('browse');
-    document.getElementById('recordType').onchange = async (e) => {
-      const isVideo = e.target.value === 'video_lesson';
-      document.getElementById('videoFields').classList.toggle('hidden', !isVideo);
-      if (isVideo) { stopCamera(); await requestScreenShare(false); }
-      else { stopScreenShare(); startCamera(); }
-    };
+    document.getElementById('recordType').onchange = async (e) => { const isVideo = e.target.value === 'video_lesson'; document.getElementById('videoFields').classList.toggle('hidden', !isVideo); if (isVideo) { stopCamera(); await requestScreenShare(false); } else { stopScreenShare(); startCamera(); } };
 
     // --- 保存 ---
-    function clearInputDraft() {
-      draftPhotos = []; renderNewThumbs('draftThumbs', draftPhotos, { type: 'draft' });
-      ['inputSubject', 'rawText', 'sourceUrl', 'aiText', 'aiSummary'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('aiReviewCard').classList.add('hidden');
-    }
+    function clearInputDraft() { draftPhotos = []; renderNewThumbs('draftThumbs', draftPhotos, { type: 'draft' }); ['inputSubject', 'rawText', 'sourceUrl', 'aiText', 'aiSummary'].forEach(id => { document.getElementById(id).value = ''; }); document.getElementById('aiReviewCard').classList.add('hidden'); }
     async function saveNewRecord(useAiFields) {
-      const recordType = document.getElementById('recordType').value, rawText = document.getElementById('rawText').value.trim();
-      const bodyText = useAiFields ? document.getElementById('aiText').value.trim() : rawText;
+      const recordType = document.getElementById('recordType').value, rawText = document.getElementById('rawText').value.trim(), bodyText = useAiFields ? document.getElementById('aiText').value.trim() : rawText;
       const subject = (useAiFields ? document.getElementById('aiSummary').value : document.getElementById('inputSubject').value).trim() || deriveSubject({ text: bodyText });
       const importance = parseInt(document.getElementById(useAiFields ? 'aiImportance' : 'inputImportance').value, 10) || 3;
       const genre = useAiFields ? document.getElementById('aiGenre').value : (document.getElementById('inputGenre').value || 'その他・未分類');
-      const res = await callGas({
-        action: 'create', record_type: recordType, genre, importance, summary_short: subject, text: bodyText, raw_text: rawText,
-        source_url: document.getElementById('sourceUrl').value.trim(), source_title: subject, photos: draftPhotos
-      });
+      const res = await callGas({ action: 'create', record_type: recordType, genre, importance, summary_short: subject, text: bodyText, raw_text: rawText, source_url: document.getElementById('sourceUrl').value.trim(), source_title: subject, photos: draftPhotos });
       const createdId = res.record_id || (res.record && res.record.record_id) || '';
       lastSavedRecord = { record_id: createdId, genre, importance, summary_short: subject, text: bodyText, created_at: new Date().toISOString() };
       if (createdId) saveImportanceOverride(createdId, importance);
@@ -1335,17 +1076,11 @@
     }
     async function appendToLastRecord() {
       if (!lastSavedRecord || !lastSavedRecord.record_id) return;
-      const appendRaw = document.getElementById('rawText').value.trim();
-      const importance = parseInt(document.getElementById('inputImportance').value, 10) || getImportance(lastSavedRecord);
+      const appendRaw = document.getElementById('rawText').value.trim(), importance = parseInt(document.getElementById('inputImportance').value, 10) || getImportance(lastSavedRecord);
       const stamp = formatShortDate(new Date().toISOString()), baseText = lastSavedRecord.text || '';
       const finalText = (appendRaw || draftPhotos.length > 0) ? `${baseText.trim()}${baseText.trim() ? '\n\n' : ''}[追記 ${stamp} | 写真:${draftPhotos.length}枚]\n${appendRaw}` : baseText;
-      await callGas({
-        action: 'update', record_id: lastSavedRecord.record_id, genre: lastSavedRecord.genre || 'その他・未分類', importance,
-        summary_short: document.getElementById('inputSubject').value.trim() || deriveSubject({ summary_short: lastSavedRecord.summary_short, text: finalText }),
-        text: finalText, append_raw_text: appendRaw, photos: draftPhotos
-      });
-      saveImportanceOverride(lastSavedRecord.record_id, importance);
-      lastSavedRecord.text = finalText; lastSavedRecord.importance = importance;
+      await callGas({ action: 'update', record_id: lastSavedRecord.record_id, genre: lastSavedRecord.genre || 'その他・未分類', importance, summary_short: document.getElementById('inputSubject').value.trim() || deriveSubject({ summary_short: lastSavedRecord.summary_short, text: finalText }), text: finalText, append_raw_text: appendRaw, photos: draftPhotos });
+      saveImportanceOverride(lastSavedRecord.record_id, importance); lastSavedRecord.text = finalText; lastSavedRecord.importance = importance;
       updateLastRecordUi(); clearInputDraft(); showToast('直前レコードに追記保存しました');
     }
     document.getElementById('directSaveBtn').onclick = () => saveNewRecord(false).catch(e => showToast(e.message));
@@ -1356,14 +1091,10 @@
       try {
         showToast('AIで整形中...');
         const { result } = await callGas({ action: 'ai_format_new', record_type: document.getElementById('recordType').value, source_url: document.getElementById('sourceUrl').value.trim(), raw_text: document.getElementById('rawText').value.trim(), photos: draftPhotos });
-        const cat = findOrCreateCategoryByName(result.genre || document.getElementById('inputGenre').value);
-        populateGenreSelects();
-        document.getElementById('aiGenre').value = cat.name;
-        document.getElementById('aiImportance').value = document.getElementById('inputImportance').value;
-        document.getElementById('aiSubGenre').value = result.sub_genre || '';
-        document.getElementById('aiSummary').value = result.summary_short || deriveSubject({ text: result.text || document.getElementById('rawText').value });
-        document.getElementById('aiText').value = result.text || document.getElementById('rawText').value;
-        document.getElementById('aiReviewCard').classList.remove('hidden');
+        const cat = findOrCreateCategoryByName(result.genre || document.getElementById('inputGenre').value); populateGenreSelects();
+        document.getElementById('aiGenre').value = cat.name; document.getElementById('aiImportance').value = document.getElementById('inputImportance').value;
+        document.getElementById('aiSubGenre').value = result.sub_genre || ''; document.getElementById('aiSummary').value = result.summary_short || deriveSubject({ text: result.text || document.getElementById('rawText').value });
+        document.getElementById('aiText').value = result.text || document.getElementById('rawText').value; document.getElementById('aiReviewCard').classList.remove('hidden');
       } catch (err) { showToast(err.message); }
     };
 
@@ -1371,8 +1102,8 @@
     async function loadRecords() {
       try {
         const data = await callGas({ action: 'list', genre: '' });
-        const impMap = readJsonMap(IMPORTANCE_STORAGE_KEY), parentMap = readJsonMap(PARENT_STORAGE_KEY);
-        recordsCache = (data.records || []).map(r => ({
+        const impMap = readJsonMap(IMPORTANCE_STORAGE_KEY), parentMap = readJsonMap(PARENT_STORAGE_KEY), deletedSet = readJsonSet(DELETED_RECORDS_KEY);
+        recordsCache = (data.records || []).filter(r => !deletedSet.has(r.record_id)).map(r => ({
           ...r,
           importance: impMap[r.record_id] !== undefined ? impMap[r.record_id] : r.importance,
           parent_record_id: Object.prototype.hasOwnProperty.call(parentMap, r.record_id) ? parentMap[r.record_id] : (r.parent_record_id || '')
@@ -1380,105 +1111,60 @@
         recordsCache.forEach(r => { if (r.genre) findOrCreateCategoryByName(r.genre); });
         if (!lastSavedRecord && recordsCache.length) { lastSavedRecord = recordsCache[0]; updateLastRecordUi(); }
         populateGenreSelects(); renderGallery();
-        if (activeDetailId) openDetail(activeDetailId, false);
+        if (activeDetailId && recordsCache.some(x => x.record_id === activeDetailId)) openDetail(activeDetailId, false);
       } catch (err) { showToast('読み込み失敗: ' + err.message); }
     }
-    function compareRecords(a, b) {
-      if (sortMode === 'importance') { const diff = getImportance(b) - getImportance(a); if (diff !== 0) return diff; }
-      return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
-    }
-    function formatGenreDisplay(genreName) {
-      const cat = categories.find(c => c.name === genreName || getCategoryLabel(c) === genreName);
-      return cat ? getCategoryLabel(cat) : genreName;
-    }
+    function compareRecords(a, b) { if (sortMode === 'importance') { const diff = getImportance(b) - getImportance(a); if (diff !== 0) return diff; } return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0); }
+    function formatGenreDisplay(genreName) { const cat = categories.find(c => c.name === genreName || getCategoryLabel(c) === genreName); return cat ? getCategoryLabel(cat) : genreName; }
     function renderGalleryRowHtml(r, isChild, childCount) {
-      const photos = r.photos || [];
-      const mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join('');
-      const extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
-      const textLine = String(r.text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
-      const isOpen = expandedListParents.has(r.record_id);
-      const childBtn = (!isChild && viewMode === 'tree' && childCount > 0)
-        ? `<button type="button" class="child-count-btn ${isOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleListChildren('${escapeAttr(r.record_id)}')">+${childCount}</button>` : '';
-      return `
-        <div class="gallery-row ${isChild ? 'is-child' : ''}" draggable="true" data-id="${escapeAttr(r.record_id)}" onclick="openDetail('${escapeAttr(r.record_id)}')">
-          <div class="drag-handle" title="ドラッグ：親に重ねて子化 / 左へ引き抜いて解除">⋮⋮</div>
-          <div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div>
-          <div class="imp-badge">★${getImportance(r)}</div>
-          <div class="g-genre"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span></div>
-          <div class="g-subject">${isChild ? '<span class="child-mark">└</span>' : ''}${escapeHtml(deriveSubject(r))}${childBtn}</div>
-          <div class="g-text">${escapeHtml(textLine)}</div>
-          <div class="g-thumbs">${mini}${extra}</div>
-        </div>
-      `;
+      const photos = r.photos || [], mini = photos.slice(0, 2).map(p => `<img src="${escapeAttr(p.image_url)}" alt="" />`).join(''), extra = photos.length > 2 ? `<span class="g-more">+${photos.length - 2}</span>` : '';
+      const textLine = String(r.text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim(), isOpen = expandedListParents.has(r.record_id);
+      const childBtn = (!isChild && viewMode === 'tree' && childCount > 0) ? `<button type="button" class="child-count-btn ${isOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleListChildren('${escapeAttr(r.record_id)}')">+${childCount}</button>` : '';
+      return `<div class="gallery-row ${isChild ? 'is-child' : ''}" draggable="true" data-id="${escapeAttr(r.record_id)}" onclick="openDetail('${escapeAttr(r.record_id)}')"><div class="drag-handle">⋮⋮</div><div class="g-date">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</div><div class="imp-badge">★${getImportance(r)}</div><div class="g-genre"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span></div><div class="g-subject">${isChild ? '<span class="child-mark">└</span>' : ''}${escapeHtml(deriveSubject(r))}${childBtn}</div><div class="g-text">${escapeHtml(textLine)}</div><div class="g-thumbs">${mini}${extra}</div></div>`;
     }
     window.toggleListChildren = (parentId) => { if (expandedListParents.has(parentId)) expandedListParents.delete(parentId); else expandedListParents.add(parentId); renderGallery(); };
     function renderGallery() {
       const el = document.getElementById('recordsGallery'), filtered = recordsCache.filter(r => matchesGenreFilter(r.genre));
       if (!filtered.length) { el.innerHTML = '<div class="card" style="margin:0;border:0;">該当する記録がありません。</div>'; return; }
-      if (viewMode === 'flat') {
-        el.innerHTML = filtered.slice().sort(compareRecords).map(r => renderGalleryRowHtml(r, false, 0)).join('');
-      } else {
-        const parents = filtered.filter(r => !isChildRecord(r)).sort(compareRecords);
-        let html = '';
+      if (viewMode === 'flat') el.innerHTML = filtered.slice().sort(compareRecords).map(r => renderGalleryRowHtml(r, false, 0)).join('');
+      else {
+        const parents = filtered.filter(r => !isChildRecord(r)).sort(compareRecords); let html = '';
         parents.forEach(p => { const kids = getChildrenOf(p.record_id).sort(compareRecords); html += renderGalleryRowHtml(p, false, kids.length); if (expandedListParents.has(p.record_id)) kids.forEach(k => { html += renderGalleryRowHtml(k, true, 0); }); });
         el.innerHTML = html;
       }
       bindRowDragEvents();
     }
-    function canAttachAsChild(dragId, targetId) {
-      if (!dragId || !targetId || dragId === targetId) return false;
-      const dragRec = recordsCache.find(r => r.record_id === dragId), targetRec = recordsCache.find(r => r.record_id === targetId);
-      return !!(dragRec && targetRec && !isChildRecord(targetRec) && getChildrenOf(dragId).length === 0);
-    }
+    function canAttachAsChild(dragId, targetId) { if (!dragId || !targetId || dragId === targetId) return false; const d = recordsCache.find(r => r.record_id === dragId), t = recordsCache.find(r => r.record_id === targetId); return !!(d && t && !isChildRecord(t) && getChildrenOf(dragId).length === 0); }
     function bindRowDragEvents() {
       const wrap = document.getElementById('recordsGallery'), rows = wrap.querySelectorAll('.gallery-row');
       rows.forEach(row => {
         row.addEventListener('dragstart', (e) => { draggedRecordId = row.dataset.id || ''; dragStartX = e.clientX || 0; if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedRecordId); } });
-        row.addEventListener('drag', (e) => {
-          if (!draggedRecordId || !e.clientX) return;
-          const rec = recordsCache.find(r => r.record_id === draggedRecordId), wrapRect = wrap.getBoundingClientRect();
-          row.classList.toggle('detach-ready', !!(rec && isChildRecord(rec) && ((e.clientX < wrapRect.left + 80) || ((dragStartX - e.clientX) > 140))));
-        });
+        row.addEventListener('drag', (e) => { if (!draggedRecordId || !e.clientX) return; const rec = recordsCache.find(r => r.record_id === draggedRecordId), rect = wrap.getBoundingClientRect(); row.classList.toggle('detach-ready', !!(rec && isChildRecord(rec) && ((e.clientX < rect.left + 80) || ((dragStartX - e.clientX) > 140)))); });
         row.addEventListener('dragover', (e) => { if (!canAttachAsChild(draggedRecordId, row.dataset.id || '')) return; e.preventDefault(); row.classList.add('drag-over'); });
         row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
-        row.addEventListener('drop', async (e) => {
-          const targetId = row.dataset.id || '', childId = draggedRecordId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || '';
-          row.classList.remove('drag-over', 'detach-ready'); draggedRecordId = '';
-          if (!canAttachAsChild(childId, targetId)) return; e.preventDefault(); e.stopPropagation(); await attachChildToParent(childId, targetId);
-        });
-        row.addEventListener('dragend', async (e) => {
-          const id = draggedRecordId || row.dataset.id || '', rec = recordsCache.find(r => r.record_id === id), wrapRect = wrap.getBoundingClientRect();
-          const pulledLeft = e.clientX > 0 && ((e.clientX < wrapRect.left + 80) || ((dragStartX - e.clientX) > 140));
-          rows.forEach(r => r.classList.remove('drag-over', 'detach-ready')); draggedRecordId = '';
-          if (rec && isChildRecord(rec) && pulledLeft) await detachChild(id);
-        });
+        row.addEventListener('drop', async (e) => { const targetId = row.dataset.id || '', childId = draggedRecordId || (e.dataTransfer && e.dataTransfer.getData('text/plain')) || ''; row.classList.remove('drag-over', 'detach-ready'); draggedRecordId = ''; if (!canAttachAsChild(childId, targetId)) return; e.preventDefault(); e.stopPropagation(); await attachChildToParent(childId, targetId); });
+        row.addEventListener('dragend', async (e) => { const id = draggedRecordId || row.dataset.id || '', rec = recordsCache.find(r => r.record_id === id), rect = wrap.getBoundingClientRect(); const pulledLeft = e.clientX > 0 && ((e.clientX < rect.left + 80) || ((dragStartX - e.clientX) > 140)); rows.forEach(r => r.classList.remove('drag-over', 'detach-ready')); draggedRecordId = ''; if (rec && isChildRecord(rec) && pulledLeft) await detachChild(id); });
       });
     }
     async function attachChildToParent(childId, parentId) {
-      const child = recordsCache.find(r => r.record_id === childId), parent = recordsCache.find(r => r.record_id === parentId);
-      if (!child || !parent) return;
-      saveParentLink(childId, parentId); child.parent_record_id = parentId; expandedListParents.add(parentId);
-      renderGallery(); showToast(`「${deriveSubject(parent)}」の子として登録しました`);
+      const child = recordsCache.find(r => r.record_id === childId), parent = recordsCache.find(r => r.record_id === parentId); if (!child || !parent) return;
+      saveParentLink(childId, parentId); child.parent_record_id = parentId; expandedListParents.add(parentId); renderGallery(); showToast(`「${deriveSubject(parent)}」の子として登録しました`);
       try { await callGas({ action: 'update', record_id: childId, genre: child.genre, importance: getImportance(child), summary_short: child.summary_short || deriveSubject(child), text: child.text || '', parent_record_id: parentId }); } catch (_) {}
     }
     async function detachChild(childId) {
       const child = recordsCache.find(r => r.record_id === childId); if (!child) return;
-      saveParentLink(childId, ''); child.parent_record_id = ''; detailOpenChildren.delete(childId);
-      renderGallery(); showToast('親から解除しました');
+      saveParentLink(childId, ''); child.parent_record_id = ''; detailOpenChildren.delete(childId); renderGallery(); showToast('親から解除しました');
       try { await callGas({ action: 'update', record_id: childId, parent_record_id: '' }); } catch (_) {}
     }
 
-    // --- 詳細表示 ---
+    // --- 時系列ブロック分割 ---
     function parseBlocks(text, fallbackDate) {
       const raw = String(text || '').trim(), markerRe = /\[追記\s+([^\]]+?)(?:\s*\|\s*写真:(\d+)枚)?\]/g, matches = [];
       let m; while ((m = markerRe.exec(raw)) !== null) matches.push({ index: m.index, full: m[0], stamp: m[1].trim(), photoCount: m[2] ? parseInt(m[2], 10) : null });
       const baseStamp = formatShortDate(fallbackDate);
       if (!matches.length) return [{ label: baseStamp, body: raw, isAppend: false, photoCount: null }];
       const blocks = [{ label: baseStamp, body: raw.slice(0, matches[0].index).trim(), isAppend: false, photoCount: null }];
-      for (let i = 0; i < matches.length; i++) {
-        const start = matches[i].index + matches[i].full.length, end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
-        blocks.push({ label: matches[i].stamp, body: raw.slice(start, end).trim(), isAppend: true, photoCount: matches[i].photoCount });
-      }
+      for (let i = 0; i < matches.length; i++) { const start = matches[i].index + matches[i].full.length, end = i + 1 < matches.length ? matches[i + 1].index : raw.length; blocks.push({ label: matches[i].stamp, body: raw.slice(start, end).trim(), isAppend: true, photoCount: matches[i].photoCount }); }
       return blocks;
     }
     function buildChunkedBlocks(record) {
@@ -1490,10 +1176,8 @@
       return result;
     }
     function renderVideoLinkHtml(r) {
-      const url = String(r.source_url || '').trim();
-      if (!url) return '';
-      const vid = extractYouTubeId(url);
-      const thumb = vid ? `<img src="https://img.youtube.com/vi/${escapeAttr(vid)}/mqdefault.jpg" alt="" />` : '';
+      const url = String(r.source_url || '').trim(); if (!url) return '';
+      const vid = extractYouTubeId(url), thumb = vid ? `<img src="https://img.youtube.com/vi/${escapeAttr(vid)}/mqdefault.jpg" alt="" />` : '';
       return `<div class="video-link-card">${thumb}<div style="flex:1;min-width:200px;"><div class="status">動画・Webリンク</div><a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" style="font-size:14px;font-weight:700;color:var(--accent);word-break:break-all;">${escapeHtml(url)}</a></div></div>`;
     }
     function renderRecordBodyHtml(r) {
@@ -1502,19 +1186,13 @@
         <div class="entry-block ${b.isAppend ? 'is-append' : ''}">
           ${b.label ? `<div class="entry-meta">${escapeHtml(b.label)}</div>` : ''}
           ${b.body ? `<div class="entry-text">${escapeHtml(b.body)}</div>` : ''}
-          ${b.photos.length ? `<div class="equal-grid">${b.photos.map(p => `<img src="${escapeAttr(p.image_url)}" onclick="openLightboxByRecord('${escapeAttr(r.record_id)}', ${Math.max(0, allPhotos.indexOf(p))})" alt="" />`).join('')}</div>` : ''}
+          ${b.photos.length ? `<div class="equal-grid">${b.photos.map(p => `<div class="photo-tile"><img src="${escapeAttr(p.image_url)}" onclick="openLightboxByRecord('${escapeAttr(r.record_id)}', ${Math.max(0, allPhotos.indexOf(p))})" alt="" /></div>`).join('')}</div>` : ''}
         </div>
       `).join('');
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div style="display:flex;gap:6px;align-items:center;"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span><span class="imp-badge">★${getImportance(r)}</span></div>
-          <span class="status">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</span>
-        </div>
-        <div class="detail-subject">${escapeHtml(deriveSubject(r))}</div>
-        ${renderVideoLinkHtml(r)}
-        <div class="entry-stack">${blocksHtml}</div>
-      `;
+      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="display:flex;gap:6px;align-items:center;"><span class="pill">${escapeHtml(formatGenreDisplay(r.genre))}</span><span class="imp-badge">★${getImportance(r)}</span></div><span class="status">${escapeHtml(formatShortDate(r.created_at || r.updated_at))}</span></div><div class="detail-subject">${escapeHtml(deriveSubject(r))}</div>${renderVideoLinkHtml(r)}<div class="entry-stack">${blocksHtml}</div>`;
     }
+
+    // --- 詳細＆レコード削除 ---
     window.toggleDetailParent = () => { detailParentOpen = !detailParentOpen; if (activeDetailId) openDetail(activeDetailId, false); };
     window.toggleDetailChild = (childId) => { if (detailOpenChildren.has(childId)) detailOpenChildren.delete(childId); else detailOpenChildren.add(childId); if (activeDetailId) openDetail(activeDetailId, false); };
     window.openDetail = (recordId, scrollTop = true) => {
@@ -1522,205 +1200,208 @@
       const isFirstOpen = activeDetailId !== recordId; activeDetailId = recordId;
       const pid = getParentId(r), parentRec = pid ? recordsCache.find(x => x.record_id === pid) : null, rootParent = parentRec || r;
       if (isFirstOpen) { detailParentOpen = !parentRec; detailOpenChildren = parentRec ? new Set([r.record_id]) : new Set(); }
-      document.getElementById('galleryListView').classList.add('hidden');
-      document.getElementById('editCard').classList.add('hidden');
-      document.getElementById('detailView').classList.remove('hidden');
+      document.getElementById('galleryListView').classList.add('hidden'); document.getElementById('editCard').classList.add('hidden'); document.getElementById('detailView').classList.remove('hidden');
 
       const detachBtn = document.getElementById('detachParentBtn'), detachTarget = parentRec ? r.record_id : '';
       detachBtn.classList.toggle('hidden', !detachTarget);
       detachBtn.onclick = async () => { await detachChild(detachTarget); openDetail(rootParent.record_id, false); };
 
-      document.getElementById('detailCard').innerHTML = `
-        <div class="collapse-bar" onclick="toggleDetailParent()">
-          <span class="collapse-title">${detailParentOpen ? '▼ ' : '▶ '}親：${escapeHtml(deriveSubject(rootParent))}</span>
-          <span class="imp-badge">★${getImportance(rootParent)}</span>
-        </div>
-        ${detailParentOpen ? `<div style="margin-top:10px;">${renderRecordBodyHtml(rootParent)}</div>` : ''}
-      `;
+      document.getElementById('deleteRecordBtn').onclick = async () => {
+        const kids = getChildrenOf(r.record_id);
+        if (kids.length > 0) { alert('子供がいますよ。先に子供を親から戻してください。'); return; }
+        if (!confirm(`「${deriveSubject(r)}」を削除しますか？`)) return;
+        const delSet = readJsonSet(DELETED_RECORDS_KEY); delSet.add(r.record_id); writeJsonSet(DELETED_RECORDS_KEY, delSet);
+        recordsCache = recordsCache.filter(x => x.record_id !== r.record_id);
+        if (lastSavedRecord && lastSavedRecord.record_id === r.record_id) { lastSavedRecord = null; updateLastRecordUi(); }
+        activeDetailId = ''; document.getElementById('detailView').classList.add('hidden'); document.getElementById('galleryListView').classList.remove('hidden');
+        renderGallery(); showToast('レコードを削除しました');
+        try { await callGas({ action: 'delete', record_id: r.record_id }); } catch (_) {}
+      };
+
+      document.getElementById('detailCard').innerHTML = `<div class="collapse-bar" onclick="toggleDetailParent()"><span class="collapse-title">${detailParentOpen ? '▼ ' : '▶ '}親：${escapeHtml(deriveSubject(rootParent))}</span><span class="imp-badge">★${getImportance(rootParent)}</span></div>${detailParentOpen ? `<div style="margin-top:8px;">${renderRecordBodyHtml(rootParent)}</div>` : ''}`;
       const kids = getChildrenOf(rootParent.record_id).sort(compareRecords), panel = document.getElementById('detailChildrenPanel');
-      if (kids.length) {
-        panel.classList.remove('hidden');
-        panel.innerHTML = kids.map(k => {
-          const isOpen = detailOpenChildren.has(k.record_id);
-          return `<div class="child-item"><div class="collapse-bar" onclick="toggleDetailChild('${escapeAttr(k.record_id)}')"><span class="collapse-title">${isOpen ? '▼ ' : '▶ '}子：${escapeHtml(deriveSubject(k))}</span><span class="imp-badge">★${getImportance(k)}</span></div>${isOpen ? `<div class="child-body">${renderRecordBodyHtml(k)}</div>` : ''}</div>`;
-        }).join('');
-      } else { panel.classList.add('hidden'); panel.innerHTML = ''; }
+      if (kids.length) { panel.classList.remove('hidden'); panel.innerHTML = kids.map(k => { const isOpen = detailOpenChildren.has(k.record_id); return `<div class="child-item"><div class="collapse-bar" onclick="toggleDetailChild('${escapeAttr(k.record_id)}')"><span class="collapse-title">${isOpen ? '▼ ' : '▶ '}子：${escapeHtml(deriveSubject(k))}</span><span class="imp-badge">★${getImportance(k)}</span></div>${isOpen ? `<div class="child-body">${renderRecordBodyHtml(k)}</div>` : ''}</div>`; }).join(''); }
+      else { panel.classList.add('hidden'); panel.innerHTML = ''; }
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    document.querySelectorAll('.back-to-list-btn').forEach(btn => {
-      btn.onclick = () => { activeDetailId = ''; document.getElementById('detailView').classList.add('hidden'); document.getElementById('editCard').classList.add('hidden'); document.getElementById('galleryListView').classList.remove('hidden'); };
-    });
+    document.querySelectorAll('.back-to-list-btn').forEach(btn => { btn.onclick = () => { activeDetailId = ''; document.getElementById('detailView').classList.add('hidden'); document.getElementById('editCard').classList.add('hidden'); document.getElementById('galleryListView').classList.remove('hidden'); }; });
     document.getElementById('detailEditBtn').onclick = () => { if (activeDetailId) openEdit(activeDetailId); };
 
-    // --- 編集・追記 ---
+    // --- 編集（時系列ブロックごと編集・削除） ---
+    function renderEditTimeline() {
+      const stack = document.getElementById('editTimelineStack');
+      stack.innerHTML = editBlocks.map((b, bi) => `
+        <div class="entry-block ${b.isAppend ? 'is-append' : ''}">
+          <div class="entry-meta">${escapeHtml(b.label)}</div>
+          <textarea class="entry-textarea" data-bi="${bi}">${escapeHtml(b.body)}</textarea>
+          <div class="equal-grid">
+            ${(b.photos || []).map((p, pi) => `
+              <div class="photo-tile">
+                <img src="${escapeAttr(p.image_url)}" onclick="openEditBlockPhoto(${bi}, ${pi})" alt="" />
+                <button type="button" class="thumb-del" onclick="deleteEditBlockPhoto(${bi}, ${pi})">×</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      stack.querySelectorAll('.entry-textarea').forEach(ta => { ta.oninput = () => { const bi = parseInt(ta.dataset.bi, 10); if (editBlocks[bi]) editBlocks[bi].body = ta.value; }; });
+    }
+    window.deleteEditBlockPhoto = (bi, pi) => { if (!editBlocks[bi]) return; editBlocks[bi].photos.splice(pi, 1); renderEditTimeline(); };
+    window.openEditBlockPhoto = (bi, pi) => { const list = (editBlocks[bi] && editBlocks[bi].photos) || []; if (list.length) openLightbox(list, pi, { type: 'edit_block', bi }); };
+
     window.openEdit = async (recordId) => {
       const r = recordsCache.find(x => x.record_id === recordId); if (!r) return;
-      existingEditPhotos = (r.photos || []).map(p => ({ ...p })); editPhotos = [];
-      renderExistingEditThumbs(); renderNewThumbs('editThumbs', editPhotos, { type: 'edit_new' }); stopEditCamera(true); stopEditScreenShare();
-      document.getElementById('editRecordId').value = r.record_id;
-      document.getElementById('editGenre').value = r.genre;
-      document.getElementById('editImportance').value = String(getImportance(r));
-      document.getElementById('editSubject').value = r.summary_short || '';
-      document.getElementById('editText').value = r.text || '';
-      document.getElementById('editAppendRaw').value = '';
-      document.getElementById('editSourceUrl').value = r.source_url || '';
+      editBlocks = buildChunkedBlocks(r).map(b => ({ ...b, photos: (b.photos || []).map(p => ({ ...p })) }));
+      editPhotos = []; renderEditTimeline(); renderNewThumbs('editThumbs', editPhotos, { type: 'edit_new' });
+      stopEditCamera(true); stopEditScreenShare();
+      document.getElementById('editRecordId').value = r.record_id; document.getElementById('editGenre').value = r.genre;
+      document.getElementById('editImportance').value = String(getImportance(r)); document.getElementById('editSubject').value = r.summary_short || '';
+      document.getElementById('editAppendRaw').value = ''; document.getElementById('editSourceUrl').value = r.source_url || '';
       const isVideo = r.record_type === 'video_lesson' || !!r.source_url;
       document.getElementById('editVideoFields').classList.toggle('hidden', !isVideo);
-      document.getElementById('editCard').classList.remove('hidden');
-      document.getElementById('editCard').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('editCard').classList.remove('hidden'); document.getElementById('editCard').scrollIntoView({ behavior: 'smooth' });
       if (isVideo) await requestScreenShare(true);
     };
-    document.getElementById('closeEditBtn').onclick = () => { stopEditCamera(true); stopEditScreenShare(); boxHide('editCard'); };
+    document.getElementById('closeEditBtn').onclick = () => { stopEditCamera(true); stopEditScreenShare(); document.getElementById('editCard').classList.add('hidden'); };
     document.getElementById('saveEditBtn').onclick = async () => {
       const recordId = document.getElementById('editRecordId').value, target = recordsCache.find(x => x.record_id === recordId);
-      const baseText = document.getElementById('editText').value || '', appendRaw = (document.getElementById('editAppendRaw').value || '').trim();
+      const appendRaw = (document.getElementById('editAppendRaw').value || '').trim();
       const stamp = formatShortDate(new Date().toISOString());
-      const finalText = (appendRaw || editPhotos.length > 0) ? `${baseText.trim()}${baseText.trim() ? '\n\n' : ''}[追記 ${stamp} | 写真:${editPhotos.length}枚]\n${appendRaw}` : baseText;
+      const keepPhotos = [];
+      const textParts = editBlocks.map((b, idx) => {
+        const photos = b.photos || [];
+        photos.forEach(p => keepPhotos.push(p));
+        const body = (b.body || '').trim();
+        if (idx === 0 && !b.isAppend) return body;
+        return `[追記 ${b.label || stamp} | 写真:${photos.length}枚]\n${body}`;
+      });
+      let finalText = textParts.filter(Boolean).join('\n\n');
+      if (appendRaw || editPhotos.length > 0) finalText = `${finalText}${finalText ? '\n\n' : ''}[追記 ${stamp} | 写真:${editPhotos.length}枚]\n${appendRaw}`;
       const subject = document.getElementById('editSubject').value.trim() || deriveSubject({ text: finalText });
       const importance = parseInt(document.getElementById('editImportance').value, 10) || 3;
       const parentId = target ? getParentId(target) : '';
       try {
-        await callGas({
-          action: 'update', record_id: recordId, genre: document.getElementById('editGenre').value, importance, parent_record_id: parentId,
-          source_url: document.getElementById('editSourceUrl').value.trim(), summary_short: subject, source_title: subject,
-          text: finalText, append_raw_text: appendRaw, keep_photos: existingEditPhotos, photos: editPhotos
-        });
+        await callGas({ action: 'update', record_id: recordId, genre: document.getElementById('editGenre').value, importance, parent_record_id: parentId, source_url: document.getElementById('editSourceUrl').value.trim(), summary_short: subject, source_title: subject, text: finalText, append_raw_text: appendRaw, keep_photos: keepPhotos, photos: editPhotos });
         saveImportanceOverride(recordId, importance);
-        if (lastSavedRecord && lastSavedRecord.record_id === recordId) { lastSavedRecord.importance = importance; lastSavedRecord.text = finalText; lastSavedRecord.summary_short = subject; updateLastRecordUi(); }
-        stopEditCamera(true); stopEditScreenShare(); boxHide('editCard'); showToast('上書き保存しました');
+        stopEditCamera(true); stopEditScreenShare(); document.getElementById('editCard').classList.add('hidden'); showToast('上書き保存しました');
         await loadRecords(); openDetail(recordId, false);
       } catch (err) { showToast(err.message); }
     };
 
-    // --- ライトボックス＆手書き注釈 ---
+    // --- ライトボックス＆注釈レイヤー（重ねる方式・Undo・×削除） ---
     window.openLightboxByRecord = (recordId, idx) => { const r = recordsCache.find(x => x.record_id === recordId); if (r && r.photos && r.photos.length) openLightbox(r.photos, idx, { type: 'record', recordId }); };
+    function drawStrokesToContext(ctx, strokes, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      (strokes || []).forEach(st => {
+        if (st.type === 'text') {
+          ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = st.color; ctx.font = `bold ${st.size}px sans-serif`;
+          ctx.fillText(st.text, st.x * w, st.y * h); return;
+        }
+        if (!st.points || st.points.length < 2) return;
+        ctx.globalCompositeOperation = st.tool === 'eraser' ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = st.color; ctx.lineWidth = st.size * (st.tool === 'eraser' ? 3 : 1);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(st.points[0].x * w, st.points[0].y * h);
+        for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x * w, st.points[i].y * h);
+        ctx.stroke();
+      });
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    function syncOverlayCanvases() {
+      document.querySelectorAll('.lb-slide').forEach((slide, i) => {
+        const img = slide.querySelector('img'), canvas = slide.querySelector('.lb-overlay-canvas');
+        if (!img || !canvas || !lbPhotos[i]) return;
+        const rect = img.getBoundingClientRect();
+        canvas.style.width = rect.width + 'px'; canvas.style.height = rect.height + 'px';
+        canvas.width = Math.max(1, Math.round(rect.width)); canvas.height = Math.max(1, Math.round(rect.height));
+        drawStrokesToContext(canvas.getContext('2d'), getAnnotations(lbPhotos[i].image_url), canvas.width, canvas.height);
+      });
+    }
     function openLightbox(photos, idx, ctx = null) {
       lbPhotos = photos || []; lbIndex = Math.max(0, Math.min(idx || 0, lbPhotos.length - 1)); lbContext = ctx;
       setDrawMode(false);
-      document.getElementById('lbTrack').innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" alt="" /></div>`).join('');
+      document.getElementById('lbTrack').innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><div class="lb-stage"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" alt="" /><canvas class="lb-overlay-canvas" data-idx="${i}"></canvas></div></div>`).join('');
       document.getElementById('lightbox').classList.remove('hidden'); updateLightboxSlide(false);
+      setTimeout(syncOverlayCanvases, 60);
     }
-    function applyImageTransform() { const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`); if (img) img.style.transform = `translate(${panX}px, ${panY}px) scale(${currentScale.toFixed(2)})`; }
-    function resetZoom() { currentScale = 1; pinchStartScale = 1; panX = 0; panY = 0; document.querySelectorAll('#lbTrack img').forEach(img => { img.style.transform = 'translate(0px, 0px) scale(1)'; }); }
+    function applyImageTransform() { const stage = document.querySelectorAll('.lb-stage')[lbIndex]; if (stage) stage.style.transform = `translate(${panX}px, ${panY}px) scale(${currentScale.toFixed(2)})`; }
+    function resetZoom() { currentScale = 1; pinchStartScale = 1; panX = 0; panY = 0; document.querySelectorAll('.lb-stage').forEach(st => { st.style.transform = 'translate(0px, 0px) scale(1)'; }); }
     function updateLightboxSlide(animate = true) {
       resetZoom(); const track = document.getElementById('lbTrack'); track.classList.toggle('dragging', !animate); track.style.transform = `translateX(${-lbIndex * 100}%)`;
       document.getElementById('lbCounter').textContent = `${lbIndex + 1} / ${lbPhotos.length}`;
-      document.getElementById('lbCaption').textContent = (lbPhotos[lbIndex] && lbPhotos[lbIndex].caption) || '※ ダブルクリックで手書き注釈モード';
+      document.getElementById('lbCaption').textContent = (lbPhotos[lbIndex] && lbPhotos[lbIndex].caption) || '※ ダブルクリックで手書き注釈モード（Ctrl+Zで1手戻す）';
       document.getElementById('lbPrev').classList.toggle('hidden', lbIndex <= 0); document.getElementById('lbNext').classList.toggle('hidden', lbIndex >= lbPhotos.length - 1);
+      if (drawMode) { draftStrokes = getAnnotations(lbPhotos[lbIndex]?.image_url).map(x => ({ ...x })); undoStack = []; redrawActiveCanvas(); }
     }
 
-    const drawCanvas = document.getElementById('drawCanvas');
-    const drawCtx = drawCanvas.getContext('2d');
+    const drawCanvas = document.getElementById('drawCanvas'), drawCtx = drawCanvas.getContext('2d');
+    function redrawActiveCanvas() { drawStrokesToContext(drawCtx, draftStrokes, drawCanvas.width, drawCanvas.height); }
     function setDrawMode(on) {
       drawMode = on;
-      document.getElementById('drawToolbar').classList.toggle('hidden', !on);
-      document.getElementById('lbToggleDraw').classList.toggle('active', on);
+      document.getElementById('drawToolbar').classList.toggle('hidden', !on); document.getElementById('lbToggleDraw').classList.toggle('active', on);
       drawCanvas.classList.toggle('hidden', !on);
       if (!on) return;
-      const vp = document.getElementById('lbViewport');
-      drawCanvas.width = vp.clientWidth; drawCanvas.height = vp.clientHeight;
-      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      const vp = document.getElementById('lbViewport'); drawCanvas.width = vp.clientWidth; drawCanvas.height = vp.clientHeight;
+      draftStrokes = getAnnotations(lbPhotos[lbIndex]?.image_url).map(x => ({ ...x })); undoStack = []; redrawActiveCanvas();
+    }
+    function undoOneStep() {
+      if (drawMode && draftStrokes.length) { undoStack.push(draftStrokes.pop()); redrawActiveCanvas(); showToast('1手戻しました'); return; }
+      const url = lbPhotos[lbIndex]?.image_url; const cur = getAnnotations(url);
+      if (cur.length) { cur.pop(); setAnnotations(url, cur); syncOverlayCanvases(); showToast('注釈を1手戻しました'); }
     }
     document.getElementById('lbToggleDraw').onclick = () => setDrawMode(!drawMode);
-    document.querySelectorAll('#drawToolbar .color-dot').forEach(btn => {
-      btn.onclick = () => {
-        drawColor = btn.dataset.color; drawTool = 'pen';
-        document.querySelectorAll('#drawToolbar .color-dot').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('drawEraserBtn').classList.remove('active');
-        document.getElementById('drawTextBtn').classList.remove('active');
-      };
+    document.getElementById('lbUndoBtn').onclick = undoOneStep;
+    document.getElementById('lbDeletePhotoBtn').onclick = () => {
+      if (!lbPhotos.length) return;
+      const removed = lbPhotos.splice(lbIndex, 1)[0];
+      if (lbContext?.type === 'draft') { draftPhotos.splice(lbIndex, 1); renderNewThumbs('draftThumbs', draftPhotos, lbContext); }
+      else if (lbContext?.type === 'edit_new') { editPhotos.splice(lbIndex, 1); renderNewThumbs('editThumbs', editPhotos, lbContext); }
+      else if (lbContext?.type === 'edit_block' && editBlocks[lbContext.bi]) { editBlocks[lbContext.bi].photos.splice(lbIndex, 1); renderEditTimeline(); }
+      else if (lbContext?.type === 'record') { const rec = recordsCache.find(r => r.record_id === lbContext.recordId); if (rec?.photos) { rec.photos.splice(lbIndex, 1); openDetail(rec.record_id, false); } }
+      if (removed) setAnnotations(removed.image_url, null);
+      if (!lbPhotos.length) { setDrawMode(false); document.getElementById('lightbox').classList.add('hidden'); return; }
+      lbIndex = Math.min(lbIndex, lbPhotos.length - 1);
+      document.getElementById('lbTrack').innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><div class="lb-stage"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" alt="" /><canvas class="lb-overlay-canvas" data-idx="${i}"></canvas></div></div>`).join('');
+      updateLightboxSlide(false); setTimeout(syncOverlayCanvases, 60); showToast('画像を削除しました');
+    };
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightbox').classList.contains('hidden')) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoOneStep(); }
     });
-    document.querySelectorAll('#drawToolbar button[data-size]').forEach(btn => {
-      btn.onclick = () => {
-        drawSize = parseInt(btn.dataset.size, 10) || 5;
-        document.querySelectorAll('#drawToolbar button[data-size]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      };
-    });
-    document.getElementById('drawEraserBtn').onclick = (e) => { drawTool = 'eraser'; e.target.classList.toggle('active', true); document.getElementById('drawTextBtn').classList.remove('active'); };
-    document.getElementById('drawTextBtn').onclick = (e) => { drawTool = 'text'; e.target.classList.toggle('active', true); document.getElementById('drawEraserBtn').classList.remove('active'); };
-    document.getElementById('drawClearBtn').onclick = () => drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
 
-    function getCanvasPos(e) {
-      const rect = drawCanvas.getBoundingClientRect();
-      const t = e.touches ? e.touches[0] : e;
-      return { x: t.clientX - rect.left, y: t.clientY - rect.top };
-    }
+    document.querySelectorAll('#drawToolbar .color-dot').forEach(btn => { btn.onclick = () => { drawColor = btn.dataset.color; drawTool = 'pen'; document.querySelectorAll('#drawToolbar .color-dot').forEach(b => b.classList.remove('active')); btn.classList.add('active'); document.getElementById('drawEraserBtn').classList.remove('active'); document.getElementById('drawTextBtn').classList.remove('active'); }; });
+    document.querySelectorAll('#drawToolbar button[data-size]').forEach(btn => { btn.onclick = () => { drawSize = parseInt(btn.dataset.size, 10) || 5; document.querySelectorAll('#drawToolbar button[data-size]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }; });
+    document.getElementById('drawEraserBtn').onclick = (e) => { drawTool = 'eraser'; e.target.classList.add('active'); document.getElementById('drawTextBtn').classList.remove('active'); };
+    document.getElementById('drawTextBtn').onclick = (e) => { drawTool = 'text'; e.target.classList.add('active'); document.getElementById('drawEraserBtn').classList.remove('active'); };
+    document.getElementById('drawClearBtn').onclick = () => { draftStrokes = []; redrawActiveCanvas(); };
+
+    function getNormPos(e) { const rect = drawCanvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: (t.clientX - rect.left) / Math.max(1, rect.width), y: (t.clientY - rect.top) / Math.max(1, rect.height) }; }
     drawCanvas.addEventListener('pointerdown', (e) => {
       if (!drawMode) return;
-      const pos = getCanvasPos(e);
-      if (drawTool === 'text') {
-        const text = prompt('書き込む文字を入力してください');
-        if (text) {
-          drawCtx.globalCompositeOperation = 'source-over';
-          drawCtx.fillStyle = drawColor;
-          drawCtx.font = `bold ${Math.max(18, drawSize * 5)}px sans-serif`;
-          drawCtx.fillText(text, pos.x, pos.y);
-        }
-        return;
-      }
-      isDrawing = true; drawLastX = pos.x; drawLastY = pos.y;
+      const pos = getNormPos(e);
+      if (drawTool === 'text') { const text = prompt('書き込む文字を入力してください'); if (text) { draftStrokes.push({ type: 'text', text, color: drawColor, size: Math.max(18, drawSize * 5), x: pos.x, y: pos.y }); redrawActiveCanvas(); } return; }
+      isDrawing = true; currentStroke = { type: 'path', tool: drawTool, color: drawColor, size: drawSize, points: [pos] };
     });
     drawCanvas.addEventListener('pointermove', (e) => {
-      if (!drawMode || !isDrawing) return;
-      const pos = getCanvasPos(e);
-      drawCtx.globalCompositeOperation = drawTool === 'eraser' ? 'destination-out' : 'source-over';
-      drawCtx.strokeStyle = drawColor; drawCtx.lineWidth = drawSize * (drawTool === 'eraser' ? 3 : 1);
-      drawCtx.lineCap = 'round'; drawCtx.lineJoin = 'round';
-      drawCtx.beginPath(); drawCtx.moveTo(drawLastX, drawLastY); drawCtx.lineTo(pos.x, pos.y); drawCtx.stroke();
-      drawLastX = pos.x; drawLastY = pos.y;
+      if (!drawMode || !isDrawing || !currentStroke) return;
+      currentStroke.points.push(getNormPos(e));
+      redrawActiveCanvas(); drawStrokesToContext(drawCtx, [currentStroke], drawCanvas.width, drawCanvas.height);
     });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => drawCanvas.addEventListener(ev, () => { isDrawing = false; }));
-
-    function applyMergedImageToState(mergedUrl) {
-      const imgEl = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
-      if (lbPhotos[lbIndex]) lbPhotos[lbIndex].image_url = mergedUrl;
-      if (imgEl) imgEl.src = mergedUrl;
-      if (lbContext && lbContext.type === 'draft' && draftPhotos[lbIndex]) { draftPhotos[lbIndex].dataUrl = mergedUrl; renderNewThumbs('draftThumbs', draftPhotos, lbContext); }
-      if (lbContext && lbContext.type === 'edit_new' && editPhotos[lbIndex]) { editPhotos[lbIndex].dataUrl = mergedUrl; renderNewThumbs('editThumbs', editPhotos, lbContext); }
-      if (lbContext && lbContext.type === 'edit_existing' && existingEditPhotos[lbIndex]) { existingEditPhotos[lbIndex].image_url = mergedUrl; renderExistingEditThumbs(); }
-      if (lbContext && lbContext.type === 'record') {
-        const rec = recordsCache.find(r => r.record_id === lbContext.recordId);
-        if (rec && rec.photos && rec.photos[lbIndex]) { rec.photos[lbIndex].image_url = mergedUrl; openDetail(rec.record_id, false); }
-      }
-    }
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => drawCanvas.addEventListener(ev, () => {
+      if (isDrawing && currentStroke && currentStroke.points.length > 1) { draftStrokes.push(currentStroke); redrawActiveCanvas(); }
+      isDrawing = false; currentStroke = null;
+    }));
 
     document.getElementById('drawApplyBtn').onclick = () => {
-      const imgEl = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
-      const currentSrc = (lbPhotos[lbIndex] && lbPhotos[lbIndex].image_url) || (imgEl && imgEl.src) || '';
-      if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) {
-        showToast('画像読み込み中のため保存できませんでした');
-        return;
-      }
-      const vpRect = document.getElementById('lbViewport').getBoundingClientRect();
-      const imgRect = imgEl.getBoundingClientRect();
-      const out = document.createElement('canvas');
-      out.width = imgEl.naturalWidth;
-      out.height = imgEl.naturalHeight;
-      const octx = out.getContext('2d');
-      try {
-        octx.drawImage(imgEl, 0, 0, out.width, out.height);
-        octx.drawImage(
-          drawCanvas,
-          Math.max(0, imgRect.left - vpRect.left), Math.max(0, imgRect.top - vpRect.top),
-          Math.max(1, imgRect.width), Math.max(1, imgRect.height),
-          0, 0, out.width, out.height
-        );
-        const merged = out.toDataURL('image/jpeg', 0.85);
-        applyMergedImageToState(merged);
-        setDrawMode(false);
-        showToast('手書きを保存しました');
-      } catch (_) {
-        if (currentSrc) imgEl.src = currentSrc;
-        showToast('外部画像のため上書き合成できませんでした（元画像は保持）');
-      }
+      const url = lbPhotos[lbIndex]?.image_url; if (!url) return;
+      setAnnotations(url, draftStrokes.slice());
+      syncOverlayCanvases(); setDrawMode(false); showToast('手書き注釈を保存しました');
     };
 
     document.getElementById('lbResetZoom').onclick = resetZoom;
-    document.getElementById('lbClose').onclick = () => { setDrawMode(false); boxHide('lightbox'); };
-    document.getElementById('lbPrev').onclick = () => { if (lbIndex > 0) { setDrawMode(false); lbIndex--; updateLightboxSlide(true); } };
-    document.getElementById('lbNext').onclick = () => { if (lbIndex < lbPhotos.length - 1) { setDrawMode(false); lbIndex++; updateLightboxSlide(true); } };
+    document.getElementById('lbClose').onclick = () => { setDrawMode(false); document.getElementById('lightbox').classList.add('hidden'); };
+    document.getElementById('lbPrev').onclick = () => { if (lbIndex > 0) { setDrawMode(false); lbIndex--; updateLightboxSlide(true); setTimeout(syncOverlayCanvases, 60); } };
+    document.getElementById('lbNext').onclick = () => { if (lbIndex < lbPhotos.length - 1) { setDrawMode(false); lbIndex++; updateLightboxSlide(true); setTimeout(syncOverlayCanvases, 60); } };
     const lbViewport = document.getElementById('lbViewport');
     lbViewport.addEventListener('dblclick', () => { if (!drawMode) setDrawMode(true); });
     function getTouchDist(touches) { return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY); }
@@ -1741,7 +1422,7 @@
     lbViewport.addEventListener('touchend', (e) => {
       if (drawMode) return;
       if (e.touches.length < 2) pinchStartDist = 0; if (isPanning) { isPanning = false; return; } if (!lbDragging) return; lbDragging = false;
-      if (lbDeltaX < -55 && lbIndex < lbPhotos.length - 1) lbIndex++; else if (lbDeltaX > 55 && lbIndex > 0) lbIndex--; updateLightboxSlide(true);
+      if (lbDeltaX < -55 && lbIndex < lbPhotos.length - 1) lbIndex++; else if (lbDeltaX > 55 && lbIndex > 0) lbIndex--; updateLightboxSlide(true); setTimeout(syncOverlayCanvases, 60);
     }, { passive: true });
     lbViewport.addEventListener('mousedown', (e) => { if (drawMode || currentScale <= 1 || e.button !== 0) return; isPanning = true; panStartX = e.clientX - panX; panStartY = e.clientY - panY; });
     window.addEventListener('mousemove', (e) => { if (!isPanning) return; panX = e.clientX - panStartX; panY = e.clientY - panStartY; applyImageTransform(); });
