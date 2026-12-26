@@ -217,12 +217,20 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <input type="hidden" id="editRecordId" />
       <div class="two-col">
         <div>
-          <label>時系列の記録（各ブロックの文章と写真をそのまま編集・削除できます）</label>
+          <label>時系列の記録（空のブロックは自動除外・各ブロックで追記/保存可能）</label>
           <div class="entry-stack" id="editTimelineStack"></div>
-          <div class="entry-block is-append" style="margin-top:12px">
-            <div class="entry-meta">一番下に追加する言葉・写真・キャプチャー</div>
+          <div class="entry-block is-append" id="editAppendBox" style="margin-top:12px">
+            <div class="entry-head">
+              <span class="entry-meta">追加ブロック</span>
+              <div class="entry-actions">
+                <button type="button" class="soft" id="editCamBtn">📸 キャプチャー</button>
+                <button type="button" id="editPhotoBtn">🖼️ 写真</button>
+                <button type="button" class="soft" id="editAddBlockBtn">＋ 次のブロックへ</button>
+                <button type="button" class="primary" id="editSaveInlineBtn">上書き保存</button>
+              </div>
+            </div>
             <textarea id="editAppendRaw" placeholder="追加したい内容を入力または発話"></textarea>
-            <div class="row" style="margin-top:4px"><button type="button" class="soft" id="editCamBtn">📷 カメラ</button><button type="button" id="editPhotoBtn">🖼️ 写真選択</button><button type="button" id="editPastePhotoBtn">📋 貼付</button><input type="file" id="editPhotoInput" accept="image/*" multiple class="hidden" /></div>
+            <div class="row" style="margin-top:4px"><button type="button" id="editPastePhotoBtn">📋 貼付</button><input type="file" id="editPhotoInput" accept="image/*" multiple class="hidden" /></div>
             <div class="media-stage hidden" id="editCameraBox"><video id="editCameraVideo" autoplay playsinline muted></video><div class="camera-bar"><span id="editCameraStatus">カメラ待機中</span><div style="display:flex;gap:6px"><button type="button" class="primary" id="editShutterBtn">📸 キャプチャー</button><button type="button" id="editCloseCameraBtn" style="padding:4px 10px;font-size:12px">オフ</button></div></div></div>
             <div class="thumbs" id="editThumbs"></div>
           </div>
@@ -287,9 +295,10 @@ const writeSet=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch(
 const photoId=p=>String(p?.image_url||p?.photo_id||'').trim();
 function markPhotoDeleted(recId,p){if(!recId||!p)return;const m=readMap(K.delPh),arr=Array.isArray(m[recId])?m[recId]:[],k=photoId(p);if(k&&!arr.includes(k)){arr.push(k);m[recId]=arr;writeMap(K.delPh,m)}}
 function filterPhotos(recId,photos){const m=readMap(K.delPh),del=new Set(m[recId]||[]);return(photos||[]).filter(p=>!del.has(photoId(p)))}
+const isBlockEmpty=b=>!String(b?.body??b?.text??'').trim()&&!(b?.photos?.length);
 
 let categories=loadCats(),recordsCache=[],activeFilter='',sortMode='importance',viewMode='tree',expandedListParents=new Set(),activeDetailId='',detailParentOpen=true,detailOpenChildren=new Set();
-let dragRecId='',dragCatId='',dragX=0,seqBlocks=[{text:'',photos:[]}],activeSeqIdx=0,pendingFileSeqIdx=0,editBlocks=[],editPhotos=[],shutterLock=false;
+let dragRecId='',dragCatId='',dragX=0,seqBlocks=[{text:'',photos:[]}],activeSeqIdx=0,pendingFileSeqIdx=0,editBlocks=[],editPhotos=[],activeEditIdx=-1,shutterLock=false;
 const media={cam:{stream:null,on:false},scr:{stream:null},ecam:{stream:null,on:false},escr:{stream:null}};
 let lbPhotos=[],lbIndex=0,lbContext=null,lbStartX=0,lbDeltaX=0,lbDragging=false,pinchDist=0,pinchScale=1,scale=1,panX=0,panY=0,panSX=0,panSY=0,panning=false,lastTap=0;
 let drawMode=false,drawColor='#e63946',drawSize=5,drawTool='pen',drawing=false,stroke=null,draftStrokes=[],undoStack=[];
@@ -318,7 +327,7 @@ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('
 async function gas(payload){const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});const d=await r.json();if(!d.ok)throw new Error(d.error||'通信エラー');return d}
 const pulledLeft=(x,rect,start)=>x>0&&(x<rect.left+75||start-x>135);
 
-// --- 入力側の時系列ブロック（キャプチャー＋次のブロック＋保存を隣接配置） ---
+// --- 入力側の時系列ブロック ---
 function renderSeqBlocks(){
   const wrap=$('seqBlocks');
   wrap.innerHTML=seqBlocks.map((b,i)=>`
@@ -355,7 +364,8 @@ window.captureToSeq=i=>{
 };
 function seqToPayload(){
   const stamp=fmtDate(new Date().toISOString()),photos=[];
-  const text=seqBlocks.map((b,i)=>{
+  const nonEmpty=seqBlocks.filter(b=>!isBlockEmpty(b));
+  const text=nonEmpty.map((b,i)=>{
     (b.photos||[]).forEach(p=>photos.push(p));
     const body=(b.text||'').trim();
     if(i===0)return body;
@@ -448,7 +458,11 @@ function syncMic(){$('micStatus').innerHTML=micOn?'<span class="rec-dot"></span>
 function initSpeech(){
   if(!SR)return;try{rec=new SR();rec.lang='ja-JP';rec.continuous=true;rec.interimResults=false;
     rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;const c=t.trim();if(!c)return;
-      if(voiceEditAppend){const el=$('editAppendRaw');el.value=(el.value?el.value+' ':'')+c;return}
+      if(voiceEditAppend){
+        if(activeEditIdx>=0&&editBlocks[activeEditIdx]){editBlocks[activeEditIdx].body=(editBlocks[activeEditIdx].body?editBlocks[activeEditIdx].body+' ':'')+c;renderEditTimeline()}
+        else{const el=$('editAppendRaw');el.value=(el.value?el.value+' ':'')+c}
+        return;
+      }
       const b=seqBlocks[voiceSeqIdx]||seqBlocks[0];b.text=(b.text?b.text+' ':'')+c;const ta=document.querySelectorAll('#seqBlocks .entry-textarea')[voiceSeqIdx];if(ta)ta.value=b.text};
     rec.onend=()=>{if(micOn)try{rec.start()}catch(_){}};
     micOn=true;syncMic();rec.start()}catch(_){}
@@ -460,7 +474,7 @@ window.saveNew=async ai=>{
   const p=seqToPayload(),body=ai?$('aiText').value.trim():p.text,subj=(ai?$('aiSummary').value:$('inputSubject').value).trim()||subjectOf({text:body}),imp=+(ai?$('aiImportance').value:$('inputImportance').value)||3,genre=ai?$('aiGenre').value:$('inputGenre').value||'その他・未分類';
   const r=await gas({action:'create',record_type:$('recordType').value,genre,importance:imp,summary_short:subj,text:body,raw_text:p.text,source_url:$('sourceUrl').value.trim(),source_title:subj,photos:p.photos});
   const id=r.record_id||r.record?.record_id||'';if(id){const m=readMap(K.imp);m[id]=imp;writeMap(K.imp,m)}
-  clearDraft();toast('保存しました（次の新しい入力を開始できます）');
+  clearDraft();toast('保存しました（空ブロックは除外）');
 };
 async function loadRecords(){
   try{
@@ -497,15 +511,16 @@ function renderGallery(){
 
 function buildBlocks(r){
   const raw=String(r.text||'').trim(),re=/\[追記\s+([^\]]+?)(?:\s*\|\s*写真:(\d+)枚)?\]/g,ms=[];let m;while((m=re.exec(raw)))ms.push({i:m.index,f:m[0],stamp:m[1].trim(),cnt:m[2]?+m[2]:null});
-  const base=fmtDate(r.created_at||r.updated_at),ph=(r.photos||[]).slice();
-  if(!ms.length)return[{label:base,body:raw,isAppend:false,photos:ph}];
+  const base=fmtDate(r.created_at||r.updated_at),ph=filterPhotos(r.record_id,(r.photos||[]).slice());
+  if(!ms.length)return isBlockEmpty({body:raw,photos:ph})?[]:[{label:base,body:raw,isAppend:false,photos:ph}];
   const bs=[{label:base,body:raw.slice(0,ms[0].i).trim(),isAppend:false,cnt:null,photos:[]}];
   for(let i=0;i<ms.length;i++){const s=ms[i].i+ms[i].f.length,e=i+1<ms.length?ms[i+1].i:raw.length;bs.push({label:ms[i].stamp,body:raw.slice(s,e).trim(),isAppend:true,cnt:ms[i].cnt,photos:[]})}
   let rem=ph.slice();for(let i=bs.length-1;i>=0;i--)if(bs[i].cnt>0)bs[i].photos=rem.splice(Math.max(0,rem.length-bs[i].cnt),bs[i].cnt);
-  if(rem.length)bs[0].photos=rem.concat(bs[0].photos);return bs;
+  if(rem.length)bs[0].photos=rem.concat(bs[0].photos);
+  return bs.filter(b=>!isBlockEmpty(b));
 }
 function bodyHtml(r){
-  const all=r.photos||[],vid=ytId(r.source_url),vCard=r.source_url?`<div class="video-link-card">${vid?`<img src="https://img.youtube.com/vi/${esc(vid)}/mqdefault.jpg" />`:''}<div><div class="status">動画・Webリンク</div><a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);word-break:break-all">${esc(r.source_url)}</a></div></div>`:'';
+  const all=filterPhotos(r.record_id,r.photos||[]),vid=ytId(r.source_url),vCard=r.source_url?`<div class="video-link-card">${vid?`<img src="https://img.youtube.com/vi/${esc(vid)}/mqdefault.jpg" />`:''}<div><div class="status">動画・Webリンク</div><a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);word-break:break-all">${esc(r.source_url)}</a></div></div>`:'';
   const blocks=buildBlocks(r).map(b=>`<div class="entry-block ${b.isAppend?'is-append':''}">${b.label?`<div class="entry-meta">${esc(b.label)}</div>`:''}${b.body?`<div class="entry-text">${esc(b.body)}</div>`:''}${b.photos.length?`<div class="equal-grid">${b.photos.map(p=>`<div class="photo-tile"><img src="${esc(p.image_url)}" onclick="openLbRec('${esc(r.record_id)}',${Math.max(0,all.indexOf(p))})" /></div>`).join('')}</div>`:''}</div>`).join('');
   return`<div class="detail-top"><div class="row" style="margin:0"><span class="pill">${esc(fmtGenre(r.genre))}</span><span class="imp-badge">★${impOf(r)}</span><span class="type-badge ${isVideoRec(r)?'is-video':''}">${isVideoRec(r)?'動画':'一般'}</span></div><span class="status">${esc(fmtDate(r.created_at||r.updated_at))}</span></div><div class="detail-subject">${esc(subjectOf(r))}</div>${vCard}<div class="entry-stack">${blocks}</div>`;
 }
@@ -534,9 +549,36 @@ window.openDetail=(id,top=true)=>{
 
 function renderEditTimeline(){
   const st=$('editTimelineStack');
-  st.innerHTML=editBlocks.map((b,bi)=>`<div class="entry-block ${b.isAppend?'is-append':''}"><div class="entry-meta">${esc(b.label)}</div><textarea class="entry-textarea" data-bi="${bi}">${esc(b.body)}</textarea><div class="equal-grid">${(b.photos||[]).map((p,pi)=>`<div class="photo-tile"><img src="${esc(p.image_url)}" onclick="openLb(editBlocks[${bi}].photos,${pi},{type:'eb',bi:${bi}})" /><button type="button" class="thumb-del" onclick="delEditPhoto(${bi},${pi})">×</button></div>`).join('')}</div></div>`).join('');
-  st.querySelectorAll('.entry-textarea').forEach(ta=>ta.oninput=()=>editBlocks[+ta.dataset.bi].body=ta.value);
+  st.innerHTML=editBlocks.map((b,bi)=>`
+    <div class="entry-block ${b.isAppend?'is-append':''}">
+      <div class="entry-head">
+        <span class="entry-meta">${esc(b.label)}</span>
+        <div class="entry-actions">
+          <button type="button" class="soft" onclick="captureToEditBlock(${bi})">📸 キャプチャー</button>
+          <button type="button" onclick="pickEditBlockPhoto(${bi})">🖼️ 写真</button>
+          <button type="button" class="soft" onclick="addEditBlock()">＋ 次のブロックへ</button>
+          <button type="button" class="primary" onclick="saveEditRecord()">上書き保存</button>
+        </div>
+      </div>
+      <textarea class="entry-textarea" data-bi="${bi}"></textarea>
+      <div class="equal-grid">${(b.photos||[]).map((p,pi)=>`<div class="photo-tile"><img src="${esc(p.image_url)}" onclick="openLb(editBlocks[${bi}].photos,${pi},{type:'eb',bi:${bi}})" /><button type="button" class="thumb-del" onclick="delEditPhoto(${bi},${pi})">×</button></div>`).join('')}</div>
+    </div>
+  `).join('');
+  st.querySelectorAll('.entry-textarea').forEach((ta,bi)=>{
+    ta.value=editBlocks[bi].body||'';
+    ta.onfocus=()=>{activeEditIdx=bi;voiceEditAppend=true};
+    ta.oninput=()=>{editBlocks[bi].body=ta.value};
+  });
 }
+window.addEditBlock=()=>{editBlocks.push({label:fmtDate(new Date().toISOString()),body:'',isAppend:true,photos:[]});activeEditIdx=editBlocks.length-1;renderEditTimeline();document.querySelectorAll('#editTimelineStack .entry-textarea')[activeEditIdx]?.focus()};
+window.pickEditBlockPhoto=bi=>{activeEditIdx=bi;$('editPhotoInput').click()};
+window.captureToEditBlock=bi=>{
+  activeEditIdx=bi;
+  const b=editBlocks[bi];if(!b)return;
+  if(media.escr.stream)snapVideo('editScreenVideo',5,b.photos,'editTimelineStack',{type:'eb',bi},'editScreenStage',1024);
+  else if(media.ecam.on)snapVideo('editCameraVideo',5,b.photos,'editTimelineStack',{type:'eb',bi},'editCameraBox',800);
+  else startCam('ecam','editCameraVideo','editCameraStatus','editCloseCameraBtn','editCameraBox');
+};
 window.delEditPhoto=(bi,pi)=>{
   const id=$('editRecordId').value,removed=editBlocks[bi]?.photos.splice(pi,1)[0];
   if(removed)markPhotoDeleted(id,removed);
@@ -544,7 +586,7 @@ window.delEditPhoto=(bi,pi)=>{
 };
 window.openEdit=async id=>{
   const r=recordsCache.find(x=>x.record_id===id);if(!r)return;
-  editBlocks=buildBlocks(r).map(b=>({...b,photos:(b.photos||[]).map(p=>({...p}))}));editPhotos=[];
+  editBlocks=buildBlocks(r).map(b=>({...b,photos:(b.photos||[]).map(p=>({...p}))}));editPhotos=[];activeEditIdx=-1;
   renderEditTimeline();renderThumbs('editThumbs',editPhotos,{type:'en'});stopMedia('ecam','editCameraBox');stopMedia('escr','editScreenStage');
   $('editRecordId').value=r.record_id;$('editGenre').value=r.genre;$('editImportance').value=impOf(r);$('editSubject').value=r.summary_short||'';$('editAppendRaw').value='';$('editSourceUrl').value=r.source_url||'';
   const isVid=isVideoRec(r);$('editVideoFields').classList.toggle('hidden',!isVid);
@@ -553,7 +595,7 @@ window.openEdit=async id=>{
 };
 
 // --- ライトボックス＆注釈レイヤー ---
-window.openLbRec=(id,i)=>{const r=recordsCache.find(x=>x.record_id===id);if(r?.photos?.length)openLb(r.photos,i,{type:'rec',id})};
+window.openLbRec=(id,i)=>{const r=recordsCache.find(x=>x.record_id===id);const ph=filterPhotos(id,r?.photos||[]);if(ph.length)openLb(ph,i,{type:'rec',id})};
 const drawCv=$('drawCanvas'),drawCtx=drawCv.getContext('2d');
 function drawStrokes(ctx,ss,w,h){ctx.clearRect(0,0,w,h);(ss||[]).forEach(s=>{if(s.type==='text'){ctx.globalCompositeOperation='source-over';ctx.fillStyle=s.color;ctx.font=`bold ${s.size}px sans-serif`;ctx.fillText(s.text,s.x*w,s.y*h);return}if(!s.points||s.points.length<2)return;ctx.globalCompositeOperation=s.tool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=s.color;ctx.lineWidth=s.size*(s.tool==='eraser'?3:1);ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(s.points[0].x*w,s.points[0].y*h);for(let i=1;i<s.points.length;i++)ctx.lineTo(s.points[i].x*w,s.points[i].y*h);ctx.stroke()});ctx.globalCompositeOperation='source-over'}
 function syncOverlays(){document.querySelectorAll('.lb-slide').forEach((sl,i)=>{const img=sl.querySelector('img'),cv=sl.querySelector('.lb-overlay-canvas');if(!img||!cv||!lbPhotos[i])return;const r=img.getBoundingClientRect();cv.style.width=r.width+'px';cv.style.height=r.height+'px';cv.width=Math.max(1,Math.round(r.width));cv.height=Math.max(1,Math.round(r.height));drawStrokes(cv.getContext('2d'),getAnn(lbPhotos[i].image_url),cv.width,cv.height)})}
@@ -584,31 +626,39 @@ $('shutterBtn').onclick=()=>captureToSeq(activeSeqIdx);
 $('shareScreenBtn').onclick=()=>shareScreen('scr','screenVideo','screenStage','captureScreenBtn','stopScreenBtn');
 $('stopScreenBtn').onclick=()=>stopMedia('scr','screenStage');
 $('captureScreenBtn').onclick=()=>snapVideo('screenVideo',maxPhotos(),seqBlocks[activeSeqIdx].photos,'seqThumbs_'+activeSeqIdx,{type:'seq',i:activeSeqIdx},'screenStage',1024);
-$('editCamBtn').onclick=()=>media.ecam.on?snapVideo('editCameraVideo',5,editPhotos,'editThumbs',{type:'en'},'editCameraBox'):startCam('ecam','editCameraVideo','editCameraStatus','editCloseCameraBtn','editCameraBox');
-$('editShutterBtn').onclick=()=>snapVideo('editCameraVideo',5,editPhotos,'editThumbs',{type:'en'},'editCameraBox');
+$('editCamBtn').onclick=()=>activeEditIdx>=0?captureToEditBlock(activeEditIdx):(media.ecam.on?snapVideo('editCameraVideo',5,editPhotos,'editThumbs',{type:'en'},'editCameraBox'):startCam('ecam','editCameraVideo','editCameraStatus','editCloseCameraBtn','editCameraBox'));
+$('editShutterBtn').onclick=()=>activeEditIdx>=0?captureToEditBlock(activeEditIdx):snapVideo('editCameraVideo',5,editPhotos,'editThumbs',{type:'en'},'editCameraBox');
 $('editCloseCameraBtn').onclick=()=>stopMedia('ecam','editCameraBox');
 $('editShareScreenBtn').onclick=()=>shareScreen('escr','editScreenVideo','editScreenStage','editCaptureScreenBtn','editStopScreenBtn');
 $('editStopScreenBtn').onclick=()=>stopMedia('escr','editScreenStage');
-$('editCaptureScreenBtn').onclick=()=>snapVideo('editScreenVideo',5,editPhotos,'editThumbs',{type:'en'},'editScreenStage',1024);
-$('editPhotoBtn').onclick=()=>$('editPhotoInput').click();
-$('editPhotoInput').onchange=async e=>{const a=await Promise.all([...e.target.files].slice(0,5-editPhotos.length).map(compressBlob));editPhotos=editPhotos.concat(a).slice(0,5);renderThumbs('editThumbs',editPhotos,{type:'en'});e.target.value=''};
+$('editCaptureScreenBtn').onclick=()=>activeEditIdx>=0?captureToEditBlock(activeEditIdx):snapVideo('editScreenVideo',5,editPhotos,'editThumbs',{type:'en'},'editScreenStage',1024);
+$('editPhotoBtn').onclick=()=>{activeEditIdx=-1;$('editPhotoInput').click()};
+$('editPhotoInput').onchange=async e=>{
+  if(activeEditIdx>=0&&editBlocks[activeEditIdx]){const b=editBlocks[activeEditIdx];const a=await Promise.all([...e.target.files].slice(0,5-(b.photos||[]).length).map(compressBlob));b.photos=(b.photos||[]).concat(a).slice(0,5);renderEditTimeline()}
+  else{const a=await Promise.all([...e.target.files].slice(0,5-editPhotos.length).map(compressBlob));editPhotos=editPhotos.concat(a).slice(0,5);renderThumbs('editThumbs',editPhotos,{type:'en'})}
+  e.target.value='';
+};
 $('editPastePhotoBtn').onclick=async()=>{if(!navigator.clipboard?.read)return toast('Ctrl+V で貼り付けてください');try{for(const it of await navigator.clipboard.read()){const t=it.types.find(x=>x.startsWith('image/'));if(t&&editPhotos.length<5)editPhotos.push(await compressBlob(await it.getType(t)))}renderThumbs('editThumbs',editPhotos,{type:'en'})}catch(_){toast('Ctrl+V も試してください')}};
 window.addEventListener('paste',async e=>{const inI=!$('inputView').classList.contains('hidden'),inE=!$('editCard').classList.contains('hidden');if(!inI&&!inE)return;for(const it of e.clipboardData?.items||[])if(it.type?.startsWith('image/')){const b=it.getAsFile();if(!b)continue;const c=await compressBlob(b);if(inE&&editPhotos.length<5){editPhotos.push(c);renderThumbs('editThumbs',editPhotos,{type:'en'})}else if(inI){const sb=seqBlocks[activeSeqIdx]||seqBlocks[0];if(sb.photos.length<maxPhotos()){sb.photos.push(c);renderThumbs('seqThumbs_'+activeSeqIdx,sb.photos,{type:'seq',i:activeSeqIdx})}}}});
 $('toggleMicBtn').onclick=()=>{micOn=!micOn;syncMic();try{micOn?rec?.start():rec?.stop()}catch(_){}};
-$('editAppendRaw').onfocus=()=>voiceEditAppend=true;
+$('editAppendRaw').onfocus=()=>{activeEditIdx=-1;voiceEditAppend=true};
 $('clearDraftBtn').onclick=clearDraft;
 $('saveNewBtn').onclick=()=>saveNew(true).catch(e=>toast(e.message));
 $('aiFormatBtn').onclick=async()=>{try{toast('AIで整形中...');const p=seqToPayload();const{result}=await gas({action:'ai_format_new',record_type:$('recordType').value,source_url:$('sourceUrl').value.trim(),raw_text:p.text,photos:p.photos});const c=addCat(result.genre||$('inputGenre').value);$('aiGenre').value=c.name;$('aiImportance').value=$('inputImportance').value;$('aiSubGenre').value=result.sub_genre||'';$('aiSummary').value=result.summary_short||subjectOf({text:result.text||p.text});$('aiText').value=result.text||p.text;$('aiReviewCard').classList.remove('hidden')}catch(e){toast(e.message)}};
 document.querySelectorAll('.back-to-list-btn').forEach(b=>b.onclick=()=>{activeDetailId='';$('detailView').classList.add('hidden');$('editCard').classList.add('hidden');$('galleryListView').classList.remove('hidden')});
 $('detailEditBtn').onclick=()=>activeDetailId&&openEdit(activeDetailId);
 $('closeEditBtn').onclick=()=>{stopMedia('ecam','editCameraBox');stopMedia('escr','editScreenStage');$('editCard').classList.add('hidden')};
-$('saveEditBtn').onclick=async()=>{
+window.saveEditRecord=async()=>{
   const id=$('editRecordId').value,recObj=recordsCache.find(x=>x.record_id===id),raw=$('editAppendRaw').value.trim(),st=fmtDate(new Date().toISOString()),keep=[];
-  let txt=editBlocks.map((b,i)=>{(b.photos||[]).forEach(p=>keep.push(p));const body=(b.body||'').trim();return i===0&&!b.isAppend?body:`[追記 ${b.label||st} | 写真:${(b.photos||[]).length}枚]\n${body}`}).filter(Boolean).join('\n\n');
+  const activeBlocks=editBlocks.filter(b=>!isBlockEmpty(b));
+  let txt=activeBlocks.map((b,i)=>{(b.photos||[]).forEach(p=>keep.push(p));const body=(b.body||'').trim();return i===0&&!b.isAppend?body:`[追記 ${b.label||st} | 写真:${(b.photos||[]).length}枚]\n${body}`}).filter(Boolean).join('\n\n');
   if(raw||editPhotos.length)txt=`${txt}${txt?'\n\n':''}[追記 ${st} | 写真:${editPhotos.length}枚]\n${raw}`;
   const subj=$('editSubject').value.trim()||subjectOf({text:txt}),imp=+$('editImportance').value||3;
   try{await gas({action:'update',record_id:id,genre:$('editGenre').value,importance:imp,parent_record_id:parentId(recObj),source_url:$('editSourceUrl').value.trim(),summary_short:subj,source_title:subj,text:txt,append_raw_text:raw,keep_photos:keep,photos:editPhotos});const m=readMap(K.imp);m[id]=imp;writeMap(K.imp,m);stopMedia('ecam','editCameraBox');stopMedia('escr','editScreenStage');$('editCard').classList.add('hidden');toast('上書き保存しました');await loadRecords();openDetail(id,false)}catch(e){toast(e.message)}
 };
+$('saveEditBtn').onclick=saveEditRecord;
+$('editSaveInlineBtn').onclick=saveEditRecord;
+$('editAddBlockBtn').onclick=addEditBlock;
 $('lbToggleDraw').onclick=()=>setDraw(!drawMode);$('lbUndoBtn').onclick=undoStep;$('lbResetZoom').onclick=resetZoom;$('lbClose').onclick=()=>{setDraw(false);$('lightbox').classList.add('hidden')};
 $('lbPrev').onclick=()=>{if(lbIndex>0){setDraw(false);lbIndex--;updLb(true);setTimeout(syncOverlays,60)}};$('lbNext').onclick=()=>{if(lbIndex<lbPhotos.length-1){setDraw(false);lbIndex++;updLb(true);setTimeout(syncOverlays,60)}};
 $('lbDeletePhotoBtn').onclick=()=>{
