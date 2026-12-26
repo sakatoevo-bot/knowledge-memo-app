@@ -23,30 +23,30 @@ main{width:97vw;padding:10px 0}
 .card{padding:14px;margin-bottom:10px}
 label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-weight:600}
 select,input[type=text],input[type=url],textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:14px;background:#fff;color:var(--ink)}
-textarea{min-height:78px;resize:vertical}
-.row,.inline-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row{margin-top:8px}.inline-add{margin-top:6px}.inline-add input{flex:1;font-size:13px;padding:8px 10px}
-.two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:start}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.two-col{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;align-items:start}
 @media(max-width:980px){.two-col{grid-template-columns:1fr}}
 button{border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;background:#fff;color:var(--ink);cursor:pointer}
 button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 button.soft{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 button.danger{background:#fff5f5;color:var(--danger);border-color:#f0c2c2}
 button:disabled{opacity:.45;cursor:not-allowed}
-.media-stage{position:relative;margin-top:8px;border-radius:10px;overflow:hidden;background:#111;border:1px solid var(--border);transition:filter .12s}
+.media-stage{margin-top:8px;border-radius:10px;overflow:hidden;background:#111;border:1px solid var(--border);transition:filter .12s}
 .media-stage.flash{filter:brightness(1.65)}
-.media-stage video{width:100%;max-height:290px;display:block;object-fit:cover}
-.overlay-capture-btn{position:absolute;right:10px;bottom:10px;z-index:4;background:rgba(31,111,80,.94);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.camera-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:#1b2420;color:#fff;font-size:12px}
+.media-stage video{width:100%;max-height:270px;display:block;object-fit:cover}
+.camera-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#1b2420;color:#fff;font-size:12px;flex-wrap:wrap}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.thumb-card{width:106px;border:1px solid var(--border);border-radius:8px;padding:4px;background:#fafcfb}
+.thumb-card{width:104px;border:1px solid var(--border);border-radius:8px;padding:4px;background:#fafcfb}
 .thumb-wrap,.photo-tile{position:relative}
-.thumb-wrap img{width:96px;height:76px;object-fit:cover;border-radius:6px;cursor:pointer;display:block}
+.thumb-wrap img{width:94px;height:72px;object-fit:cover;border-radius:6px;cursor:pointer;display:block}
 .thumb-del{position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;border-radius:999px;font-size:12px;background:rgba(0,0,0,.78);color:#fff;border:0}
 .thumb-order{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.thumb-order button{padding:2px 0;font-size:12px}
-.pill,.imp-badge,.child-count-btn{display:inline-flex;align-items:center;font-size:11px;font-weight:700;border-radius:999px;white-space:nowrap}
+.pill,.imp-badge,.type-badge,.child-count-btn{display:inline-flex;align-items:center;font-size:11px;font-weight:700;border-radius:999px;white-space:nowrap}
 .pill{padding:2px 8px;background:var(--accent-soft);color:var(--accent)}
 .imp-badge{color:var(--accent);background:#f0f6f3;border:1px solid #c8dcd3;padding:2px 7px;justify-content:center}
+.type-badge{padding:2px 6px;justify-content:center;font-size:10px;border:1px solid var(--border);background:#f5f7f6;color:var(--muted)}
+.type-badge.is-video{background:#eef4ff;border-color:#c6d8ff;color:#2352b8}
 .child-count-btn{margin-left:7px;padding:1px 8px;background:var(--accent-soft);color:var(--accent);border:1px solid #b9d7c9;vertical-align:middle}
 .child-count-btn.open{background:var(--accent);color:#fff;border-color:var(--accent)}
 .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
@@ -68,7 +68,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .seg-group{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
 .seg-group button{border:0;border-radius:0;font-size:12px;padding:6px 10px;white-space:nowrap}
 .gallery-table-wrap{overflow:hidden}
-.gallery-row{display:grid;grid-template-columns:24px 78px 52px 150px minmax(180px,320px) 1fr auto;align-items:center;gap:10px;padding:6px 12px;height:54px;border-bottom:1px solid var(--border);cursor:pointer}
+.gallery-row{display:grid;grid-template-columns:24px 78px 46px 42px 140px minmax(170px,300px) 1fr auto;align-items:center;gap:8px;padding:6px 12px;height:54px;border-bottom:1px solid var(--border);cursor:pointer}
 .drag-handle{color:var(--muted);font-size:14px;cursor:grab;user-select:none;text-align:center}
 .child-mark{color:var(--accent);font-weight:700;margin-right:5px}
 .g-date{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -82,13 +82,16 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .detail-subject{font-size:18px;font-weight:700;margin-top:6px}
 .video-link-card{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:#f6faf8}
 .video-link-card img{width:176px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
-.entry-stack{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.entry-stack{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .entry-block{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;background:#fafcfb}
 .entry-block.is-append{border-left-color:#4f8a73}
-.entry-meta{font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:700;font-variant-numeric:tabular-nums}
+.entry-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.entry-actions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.entry-actions button{padding:4px 9px;font-size:12px}
+.entry-meta{font-size:11px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
 .entry-text{white-space:pre-wrap;font-size:14px;line-height:1.5}
-.entry-textarea{width:100%;min-height:68px;font-size:14px;margin-bottom:6px}
-.equal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+.entry-textarea{width:100%;min-height:66px;font-size:14px}
+.equal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:8px}
 .photo-tile img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--border);cursor:pointer;display:block}
 .photo-tile .thumb-del{top:6px;right:6px}
 .children-panel{margin-top:10px}.child-item{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:#fff;margin-bottom:8px;overflow:hidden}.child-body{padding:10px 12px;border-top:1px solid var(--border);background:#fafcfb}
@@ -110,7 +113,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .lb-prev{left:12px}.lb-next{right:12px}
 .lightbox-caption{font-size:13px;text-align:center;color:#e5ece8;min-height:22px}
 .toast{position:fixed;top:58px;left:50%;transform:translateX(-50%);background:#1b2420;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;z-index:120}
-@media(max-width:760px){main{width:100%;padding:8px}.gallery-row{grid-template-columns:20px 58px 44px 1fr auto;gap:6px;padding:6px 8px}.g-genre,.g-text{display:none}.g-thumbs img{width:36px;height:36px}}
+@media(max-width:760px){main{width:100%;padding:8px}.gallery-row{grid-template-columns:20px 56px 40px 38px 1fr auto;gap:5px;padding:6px 8px}.g-genre,.g-text{display:none}.g-thumbs img{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -132,45 +135,49 @@ button:disabled{opacity:.45;cursor:not-allowed}
           <select id="recordType"><option value="standard">通常メモ・教訓・タスク</option><option value="video_lesson">Web・動画（PC情報）</option></select>
           <label>分類カテゴリー</label>
           <select id="inputGenre"></select>
-          <div class="inline-add"><input id="quickAddCatName" placeholder="新しい分類名を追加（例：米づくり）" /><button type="button" class="soft" id="quickAddCatBtn">＋ 追加</button></div>
           <label>重要度（1〜10・初期値3）</label><select id="inputImportance"></select>
           <label>件名（任意・空なら本文から自動生成）</label><input id="inputSubject" placeholder="例：スイカ受粉メモ" />
           <div id="videoFields" class="hidden">
             <label>動画・Webリンク（URL）</label><input type="url" id="sourceUrl" placeholder="https://youtu.be/... または https://..." />
             <div class="row"><button type="button" class="soft" id="shareScreenBtn">🖥️ 画面を共有</button><button type="button" id="stopScreenBtn" disabled>共有停止</button></div>
-            <div class="media-stage hidden" id="screenStage"><video id="screenVideo" autoplay playsinline muted></video><button type="button" class="primary overlay-capture-btn" id="captureScreenBtn" disabled>📸 キャプチャー</button></div>
+            <div class="media-stage hidden" id="screenStage">
+              <video id="screenVideo" autoplay playsinline muted></video>
+              <div class="camera-bar"><span>共有画面</span><button type="button" class="primary" id="captureScreenBtn" disabled>📸 キャプチャー</button></div>
+            </div>
           </div>
-        </div>
-        <div>
           <div class="media-stage" id="cameraBox">
             <video id="cameraVideo" autoplay playsinline muted></video>
-            <button type="button" class="primary overlay-capture-btn" id="shutterBtn">📸 キャプチャー</button>
-            <div class="camera-bar"><span id="cameraStatus">カメラ待機中</span><button type="button" id="toggleCameraBtn" style="padding:4px 10px;font-size:12px;">カメラをオン</button></div>
+            <div class="camera-bar">
+              <span id="cameraStatus">カメラ待機中</span>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="primary" id="shutterBtn">📸 キャプチャー</button>
+                <button type="button" id="toggleCameraBtn" style="padding:4px 10px;font-size:12px">カメラをオン</button>
+              </div>
+            </div>
           </div>
-          <label>音声メモ</label><textarea id="rawText" placeholder="話した内容がここに入ります（誤変換のままでOK）"></textarea>
-          <label>画像を追加（通常最大3枚／Web・動画最大5枚）</label>
-          <div class="row" style="margin-top:4px">
-            <button type="button" class="soft" id="camActionBtn">📷 撮影</button><button type="button" id="pickPhotoBtn">🖼️ 写真選択</button>
-            <button type="button" id="pastePhotoBtn">📋 貼付</button><button type="button" id="clearDraftBtn" class="danger">クリア</button>
-            <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
+        </div>
+
+        <div>
+          <div class="detail-top">
+            <span class="pill">時系列ブロック（写真＋テキスト/音声）</span>
+            <button type="button" class="soft" id="aiFormatBtn">✨ AIで整形</button>
           </div>
-          <div class="thumbs" id="draftThumbs"></div>
+          <div class="entry-stack" id="seqBlocks"></div>
+          <input type="file" id="seqPhotoInput" accept="image/*" multiple class="hidden" />
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="danger" id="clearDraftBtn">すべてクリア</button>
+          </div>
         </div>
       </div>
-      <div class="row">
-        <button type="button" class="primary" id="aiFormatBtn">✨ AIで整形・ジャンル判定</button>
-        <button type="button" id="directSaveBtn">そのまま新規保存</button>
-        <button type="button" class="soft" id="appendLastSaveBtn" disabled>直前に追記保存</button>
-        <span class="status" id="lastRecordHint">直前レコード：なし</span>
-      </div>
     </div>
+
     <div class="card hidden" id="aiReviewCard">
       <span class="pill">AI下書き確認</span>
       <div class="two-col">
         <div><label>ジャンル</label><select id="aiGenre"></select><label>重要度</label><select id="aiImportance"></select><label>件名</label><input id="aiSummary" /></div>
         <div><label>サブジャンル</label><input id="aiSubGenre" /><label>整形済み本文</label><textarea id="aiText"></textarea></div>
       </div>
-      <div class="row"><button type="button" class="primary" id="saveNewBtn">新規で保存</button></div>
+      <div class="row"><button type="button" class="primary" id="saveNewBtn">この内容で保存</button></div>
     </div>
   </section>
 
@@ -199,6 +206,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
           <button type="button" class="danger hidden" id="detachParentBtn">親から解除</button>
           <button type="button" class="danger" id="deleteRecordBtn">レコード削除</button>
           <button type="button" class="primary" id="detailEditBtn">編集・追記</button>
+          <button type="button" class="back-to-list-btn">一覧表へ戻る →</button>
         </div>
       </div>
       <div class="card" id="detailCard"></div>
@@ -215,7 +223,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
             <div class="entry-meta">一番下に追加する言葉・写真・キャプチャー</div>
             <textarea id="editAppendRaw" placeholder="追加したい内容を入力または発話"></textarea>
             <div class="row" style="margin-top:4px"><button type="button" class="soft" id="editCamBtn">📷 カメラ</button><button type="button" id="editPhotoBtn">🖼️ 写真選択</button><button type="button" id="editPastePhotoBtn">📋 貼付</button><input type="file" id="editPhotoInput" accept="image/*" multiple class="hidden" /></div>
-            <div class="media-stage hidden" id="editCameraBox"><video id="editCameraVideo" autoplay playsinline muted></video><button type="button" class="primary overlay-capture-btn" id="editShutterBtn">📸 キャプチャー</button><div class="camera-bar"><span id="editCameraStatus">カメラ待機中</span><button type="button" id="editCloseCameraBtn" style="padding:4px 10px;font-size:12px;">オフ</button></div></div>
+            <div class="media-stage hidden" id="editCameraBox"><video id="editCameraVideo" autoplay playsinline muted></video><div class="camera-bar"><span id="editCameraStatus">カメラ待機中</span><div style="display:flex;gap:6px"><button type="button" class="primary" id="editShutterBtn">📸 キャプチャー</button><button type="button" id="editCloseCameraBtn" style="padding:4px 10px;font-size:12px">オフ</button></div></div></div>
             <div class="thumbs" id="editThumbs"></div>
           </div>
         </div>
@@ -224,7 +232,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
           <div id="editVideoFields" class="hidden">
             <label>動画・Webリンク（URL）</label><input type="url" id="editSourceUrl" placeholder="https://youtu.be/... または https://..." />
             <div class="row"><button type="button" class="soft" id="editShareScreenBtn">🖥️ 画面を共有</button><button type="button" id="editStopScreenBtn" disabled>共有停止</button></div>
-            <div class="media-stage hidden" id="editScreenStage"><video id="editScreenVideo" autoplay playsinline muted></video><button type="button" class="primary overlay-capture-btn" id="editCaptureScreenBtn" disabled>📸 キャプチャー</button></div>
+            <div class="media-stage hidden" id="editScreenStage"><video id="editScreenVideo" autoplay playsinline muted></video><div class="camera-bar"><span>共有画面</span><button type="button" class="primary" id="editCaptureScreenBtn" disabled>📸 キャプチャー</button></div></div>
           </div>
         </div>
       </div>
@@ -268,7 +276,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <script>
 const GAS_URL='https://script.google.com/macros/s/AKfycbzyi7p9WiZShDpju0KDFqKRF6Aum8pVKDQuZXAgZw48VK7bh3HAKT6JiiIGbbuzu5tWmg/exec';
 const DEFAULT_CATEGORIES=[{id:'c1',name:'農業',parentId:''},{id:'c2',name:'スイカの受粉日',parentId:'c1'},{id:'c3',name:'農業系の教訓',parentId:'c1'},{id:'c4',name:'米づくり',parentId:'c1'},{id:'c5',name:'農業系のやること',parentId:'c1'},{id:'c6',name:'農業資材・設備メモ',parentId:'c1'},{id:'c7',name:'普通の教訓',parentId:''},{id:'c8',name:'やること',parentId:''},{id:'c9',name:'買うもの',parentId:''},{id:'c10',name:'料理',parentId:''},{id:'c11',name:'デジタル教訓',parentId:''},{id:'c12',name:'その他・未分類',parentId:''}];
-const K={imp:'km_importance_overrides_v1',parent:'km_parent_links_v1',cat:'km_category_tree_v1',ann:'km_photo_annotations_v1',del:'km_deleted_records_v1'};
+const K={imp:'km_importance_overrides_v1',parent:'km_parent_links_v1',cat:'km_category_tree_v1',ann:'km_photo_annotations_v1',del:'km_deleted_records_v1',delPh:'km_deleted_photos_v1'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const readMap=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(_){return{}}};
@@ -276,13 +284,17 @@ const writeMap=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
 const readSet=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(_){return new Set()}};
 const writeSet=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch(_){}};
 
-let categories=loadCats(),recordsCache=[],activeFilter='',sortMode='importance',viewMode='tree',expandedListParents=new Set(),activeDetailId='',detailParentOpen=true,detailOpenChildren=new Set(),lastSavedRecord=null;
-let dragRecId='',dragCatId='',dragX=0,draftPhotos=[],editBlocks=[],editPhotos=[],shutterLock=false;
+const photoId=p=>String(p?.image_url||p?.photo_id||'').trim();
+function markPhotoDeleted(recId,p){if(!recId||!p)return;const m=readMap(K.delPh),arr=Array.isArray(m[recId])?m[recId]:[],k=photoId(p);if(k&&!arr.includes(k)){arr.push(k);m[recId]=arr;writeMap(K.delPh,m)}}
+function filterPhotos(recId,photos){const m=readMap(K.delPh),del=new Set(m[recId]||[]);return(photos||[]).filter(p=>!del.has(photoId(p)))}
+
+let categories=loadCats(),recordsCache=[],activeFilter='',sortMode='importance',viewMode='tree',expandedListParents=new Set(),activeDetailId='',detailParentOpen=true,detailOpenChildren=new Set();
+let dragRecId='',dragCatId='',dragX=0,seqBlocks=[{text:'',photos:[]}],activeSeqIdx=0,pendingFileSeqIdx=0,editBlocks=[],editPhotos=[],shutterLock=false;
 const media={cam:{stream:null,on:false},scr:{stream:null},ecam:{stream:null,on:false},escr:{stream:null}};
 let lbPhotos=[],lbIndex=0,lbContext=null,lbStartX=0,lbDeltaX=0,lbDragging=false,pinchDist=0,pinchScale=1,scale=1,panX=0,panY=0,panSX=0,panSY=0,panning=false,lastTap=0;
 let drawMode=false,drawColor='#e63946',drawSize=5,drawTool='pen',drawing=false,stroke=null,draftStrokes=[],undoStack=[];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,micOn=false,voiceTarget='rawText';
+let rec=null,micOn=false,voiceSeqIdx=0,voiceEditAppend=false;
 
 function loadCats(){try{const a=JSON.parse(localStorage.getItem(K.cat)||'null');return Array.isArray(a)&&a.length?a:DEFAULT_CATEGORIES.map(x=>({...x}))}catch(_){return DEFAULT_CATEGORIES.map(x=>({...x}))}}
 const saveCats=()=>writeMap(K.cat,categories);
@@ -299,11 +311,60 @@ const impOf=r=>{const m=readMap(K.imp);if(r?.record_id&&m[r.record_id]!==undefin
 const fmtDate=iso=>{if(!iso)return'';const d=new Date(iso);return isNaN(d)?String(iso).slice(0,10):`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const subjectOf=r=>{const s=String(r?.summary_short||'').trim();if(s)return s;const t=String(r?.text||'').replace(/\[[^\]]+\]/g,' ').replace(/\s+/g,' ').trim();if(!t)return'（無題）';const f=t.split(/[。！？\n]/)[0].trim();return f.length>28?f.slice(0,28)+'…':f};
 const ytId=u=>String(u||'').trim().match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)?.[1]||'';
+const maxPhotos=()=>$('recordType').value==='video_lesson'?5:3;
+const isVideoRec=r=>r.record_type==='video_lesson'||!!String(r.source_url||'').trim();
 
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.add('hidden'),3200)}
 async function gas(payload){const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});const d=await r.json();if(!d.ok)throw new Error(d.error||'通信エラー');return d}
 const pulledLeft=(x,rect,start)=>x>0&&(x<rect.left+75||start-x>135);
 
+// --- 入力側の時系列ブロック（キャプチャー＋次のブロック＋保存を隣接配置） ---
+function renderSeqBlocks(){
+  const wrap=$('seqBlocks');
+  wrap.innerHTML=seqBlocks.map((b,i)=>`
+    <div class="entry-block ${i>0?'is-append':''}">
+      <div class="entry-head">
+        <span class="entry-meta">ブロック ${i+1}</span>
+        <div class="entry-actions">
+          <button type="button" class="soft" onclick="captureToSeq(${i})">📸 キャプチャー</button>
+          <button type="button" onclick="pickSeqPhoto(${i})">🖼️ 写真</button>
+          <button type="button" class="soft" onclick="addSeqBlock()">＋ 次のブロックへ</button>
+          <button type="button" class="primary" onclick="saveNew(false).catch(e=>toast(e.message))">保存</button>
+          ${seqBlocks.length>1?`<button type="button" class="danger" onclick="removeSeqBlock(${i})">削除</button>`:''}
+        </div>
+      </div>
+      <textarea class="entry-textarea" data-i="${i}" placeholder="キャプチャーのすぐ下に文字・音声が入力されます"></textarea>
+      <div class="thumbs" id="seqThumbs_${i}"></div>
+    </div>
+  `).join('');
+  wrap.querySelectorAll('.entry-textarea').forEach((ta,i)=>{
+    ta.value=seqBlocks[i].text||'';
+    ta.onfocus=()=>{activeSeqIdx=i;voiceSeqIdx=i;voiceEditAppend=false};
+    ta.oninput=()=>{seqBlocks[i].text=ta.value};
+  });
+  seqBlocks.forEach((b,i)=>renderThumbs('seqThumbs_'+i,b.photos,{type:'seq',i}));
+}
+window.addSeqBlock=()=>{seqBlocks.push({text:'',photos:[]});activeSeqIdx=voiceSeqIdx=seqBlocks.length-1;renderSeqBlocks();document.querySelectorAll('#seqBlocks .entry-textarea')[activeSeqIdx]?.focus()};
+window.removeSeqBlock=i=>{seqBlocks.splice(i,1);if(!seqBlocks.length)seqBlocks=[{text:'',photos:[]}];activeSeqIdx=Math.min(activeSeqIdx,seqBlocks.length-1);renderSeqBlocks()};
+window.pickSeqPhoto=i=>{pendingFileSeqIdx=i;$('seqPhotoInput').click()};
+window.captureToSeq=i=>{
+  activeSeqIdx=i;
+  if(media.scr.stream)snapVideo('screenVideo',maxPhotos(),seqBlocks[i].photos,'seqThumbs_'+i,{type:'seq',i},'screenStage',1024);
+  else if(media.cam.on)snapVideo('cameraVideo',maxPhotos(),seqBlocks[i].photos,'seqThumbs_'+i,{type:'seq',i},'cameraBox',800);
+  else startCam('cam','cameraVideo','cameraStatus','toggleCameraBtn','cameraBox');
+};
+function seqToPayload(){
+  const stamp=fmtDate(new Date().toISOString()),photos=[];
+  const text=seqBlocks.map((b,i)=>{
+    (b.photos||[]).forEach(p=>photos.push(p));
+    const body=(b.text||'').trim();
+    if(i===0)return body;
+    return`[追記 ${stamp} | 写真:${(b.photos||[]).length}枚]\n${body}`;
+  }).filter(Boolean).join('\n\n');
+  return{text,photos};
+}
+
+// --- 分類 ---
 function bindCatDrag(wrap){
   wrap.querySelectorAll('.genre-row').forEach(row=>{
     const cid=row.dataset.cid;
@@ -326,7 +387,6 @@ function bindCatDrag(wrap){
     row.ondragend=e=>{const id=dragCatId||cid,c=catById(id),ok=pulledLeft(e.clientX,wrap.getBoundingClientRect(),dragX);wrap.querySelectorAll('.genre-row').forEach(r=>r.classList.remove('drag-over','detach-ready'));dragCatId='';if(c?.parentId&&ok){c.parentId='';categories=orderCats();saveCats();populateCats();renderGallery();toast(`「${c.name}」を親から解除しました`)}};
   });
 }
-
 async function renameCat(cid,name){
   const c=catById(cid),clean=String(name||'').trim();if(!c||!clean||c.name===clean)return;
   const oldN=c.name,oldL=catLabel(c);c.name=clean;const newL=catLabel(c);saveCats();
@@ -335,7 +395,6 @@ async function renameCat(cid,name){
   populateCats();renderGallery();toast(`「${oldN}」→「${clean}」`);
   for(const r of targets)try{await gas({action:'update',record_id:r.record_id,genre:r.genre,importance:impOf(r),parent_record_id:parentId(r),summary_short:subjectOf(r),source_title:subjectOf(r),text:r.text||''})}catch(_){}
 }
-
 function populateCats(){
   categories=orderCats();saveCats();
   const prev=$('inputGenre').value,opts=categories.map(c=>`<option value="${esc(c.name)}">${esc(catLabel(c))}</option>`).join('');
@@ -349,11 +408,10 @@ function populateCats(){
   if(sel)$('createFromGenreBtn').textContent=`＋ 新規作成（${sel.name}）`;
 }
 window.setFilter=k=>{activeFilter=k;activeDetailId='';$('detailView').classList.add('hidden');$('editCard').classList.add('hidden');$('galleryListView').classList.remove('hidden');populateCats();renderGallery()};
-
 function matchFilter(g){if(!activeFilter.startsWith('cat:'))return true;const id=activeFilter.slice(4),ids=new Set([id,...categories.filter(c=>c.parentId===id).map(c=>c.id)]),names=new Set();ids.forEach(x=>{const c=catById(x);if(c){names.add(c.name);names.add(catLabel(c))}});return names.has(String(g||'').trim())}
 const fmtGenre=g=>{const c=categories.find(x=>x.name===g||catLabel(x)===g);return c?catLabel(c):g};
 
-// --- カメラ・画面共有共通 ---
+// --- メディア ---
 function stopMedia(key,hideId){const m=media[key];m.stream?.getTracks().forEach(t=>t.stop());m.stream=null;m.on=false;if(hideId)$(hideId).classList.add('hidden')}
 async function startCam(key,vidId,statId,btnId,boxId){
   if(!navigator.mediaDevices?.getUserMedia)return;
@@ -374,11 +432,9 @@ function snapVideo(vidId,max,list,containerId,ctx,stageId,maxW=800){
   const st=$(stageId);st?.classList.add('flash');setTimeout(()=>st?.classList.remove('flash'),140);
   toast(`キャプチャーしました（${list.length}/${max}）`);
 }
-const maxDraft=()=>$('recordType').value==='video_lesson'?5:3;
-
 function compressBlob(blob){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const sc=Math.min(1,800/img.width),cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res({dataUrl:cv.toDataURL('image/jpeg',.78),taken_at:new Date().toISOString()})};img.src=r.result};r.readAsDataURL(blob)})}
 function renderThumbs(cid,list,ctx){
-  const el=$(cid);el.innerHTML='';
+  const el=$(cid);if(!el)return;el.innerHTML='';
   list.forEach((p,i)=>{const d=document.createElement('div');d.className='thumb-card';d.innerHTML=`<div class="thumb-wrap"><img src="${esc(p.dataUrl)}" /><button type="button" class="thumb-del">×</button></div><div class="thumb-order"><button type="button" class="l">←</button><button type="button" class="r">→</button></div>`;
     d.querySelector('img').onclick=()=>openLb(list.map(x=>({image_url:x.dataUrl,caption:''})),i,ctx);
     d.querySelector('.thumb-del').onclick=()=>{list.splice(i,1);renderThumbs(cid,list,ctx)};
@@ -392,39 +448,35 @@ function syncMic(){$('micStatus').innerHTML=micOn?'<span class="rec-dot"></span>
 function initSpeech(){
   if(!SR)return;try{rec=new SR();rec.lang='ja-JP';rec.continuous=true;rec.interimResults=false;
     rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;const c=t.trim();if(!c)return;
-      if(/シャッター|撮影して|写真撮って/.test(c)){snapVideo('cameraVideo',maxDraft(),draftPhotos,'draftThumbs',{type:'draft'},'cameraBox');const rest=c.replace(/シャッター|撮影して|写真撮って/g,'').trim();if(!rest)return;const el=$(voiceTarget);el.value=(el.value?el.value+' ':'')+rest;return}
-      const el=$(voiceTarget);el.value=(el.value?el.value+' ':'')+c};
+      if(voiceEditAppend){const el=$('editAppendRaw');el.value=(el.value?el.value+' ':'')+c;return}
+      const b=seqBlocks[voiceSeqIdx]||seqBlocks[0];b.text=(b.text?b.text+' ':'')+c;const ta=document.querySelectorAll('#seqBlocks .entry-textarea')[voiceSeqIdx];if(ta)ta.value=b.text};
     rec.onend=()=>{if(micOn)try{rec.start()}catch(_){}};
     micOn=true;syncMic();rec.start()}catch(_){}
 }
 
 // --- 保存・一覧・詳細・編集 ---
-function updLast(){const b=$('appendLastSaveBtn'),h=$('lastRecordHint');if(lastSavedRecord?.record_id){b.disabled=false;h.textContent=`直前：${subjectOf(lastSavedRecord)}（★${impOf(lastSavedRecord)}）`}else{b.disabled=true;h.textContent='直前レコード：なし'}}
-function clearDraft(){draftPhotos=[];renderThumbs('draftThumbs',draftPhotos,{type:'draft'});['inputSubject','rawText','sourceUrl','aiText','aiSummary'].forEach(id=>$(id).value='');$('aiReviewCard').classList.add('hidden')}
-async function saveNew(ai){
-  const raw=$('rawText').value.trim(),body=ai?$('aiText').value.trim():raw,subj=(ai?$('aiSummary').value:$('inputSubject').value).trim()||subjectOf({text:body}),imp=+$('aiImportance').value||3,genre=ai?$('aiGenre').value:$('inputGenre').value||'その他・未分類';
-  if(!ai)var imp2=+$('inputImportance').value||3;
-  const r=await gas({action:'create',record_type:$('recordType').value,genre,importance:ai?imp:imp2,summary_short:subj,text:body,raw_text:raw,source_url:$('sourceUrl').value.trim(),source_title:subj,photos:draftPhotos});
-  const id=r.record_id||r.record?.record_id||'';lastSavedRecord={record_id:id,genre,importance:ai?imp:imp2,summary_short:subj,text:body,created_at:new Date().toISOString()};
-  if(id){const m=readMap(K.imp);m[id]=ai?imp:imp2;writeMap(K.imp,m)}
-  updLast();clearDraft();toast('新規保存しました');
-}
+function clearDraft(){seqBlocks=[{text:'',photos:[]}];activeSeqIdx=voiceSeqIdx=0;['inputSubject','sourceUrl','aiText','aiSummary'].forEach(id=>$(id).value='');$('aiReviewCard').classList.add('hidden');renderSeqBlocks()}
+window.saveNew=async ai=>{
+  const p=seqToPayload(),body=ai?$('aiText').value.trim():p.text,subj=(ai?$('aiSummary').value:$('inputSubject').value).trim()||subjectOf({text:body}),imp=+(ai?$('aiImportance').value:$('inputImportance').value)||3,genre=ai?$('aiGenre').value:$('inputGenre').value||'その他・未分類';
+  const r=await gas({action:'create',record_type:$('recordType').value,genre,importance:imp,summary_short:subj,text:body,raw_text:p.text,source_url:$('sourceUrl').value.trim(),source_title:subj,photos:p.photos});
+  const id=r.record_id||r.record?.record_id||'';if(id){const m=readMap(K.imp);m[id]=imp;writeMap(K.imp,m)}
+  clearDraft();toast('保存しました（次の新しい入力を開始できます）');
+};
 async function loadRecords(){
   try{
     const d=await gas({action:'list',genre:''}),im=readMap(K.imp),pm=readMap(K.parent),del=readSet(K.del);
-    recordsCache=(d.records||[]).filter(r=>!del.has(r.record_id)).map(r=>({...r,importance:im[r.record_id]??r.importance,parent_record_id:Object.prototype.hasOwnProperty.call(pm,r.record_id)?pm[r.record_id]:(r.parent_record_id||'')}));
+    recordsCache=(d.records||[]).filter(r=>!del.has(r.record_id)).map(r=>({...r,photos:filterPhotos(r.record_id,r.photos),importance:im[r.record_id]??r.importance,parent_record_id:Object.prototype.hasOwnProperty.call(pm,r.record_id)?pm[r.record_id]:(r.parent_record_id||'')}));
     recordsCache.forEach(r=>{if(r.genre)addCat(r.genre)});
-    if(!lastSavedRecord&&recordsCache.length){lastSavedRecord=recordsCache[0];updLast()}
     populateCats();renderGallery();if(activeDetailId&&recordsCache.some(x=>x.record_id===activeDetailId))openDetail(activeDetailId,false);
   }catch(e){toast('読み込み失敗: '+e.message)}
 }
 const cmpRec=(a,b)=>sortMode==='importance'&&impOf(b)!==impOf(a)?impOf(b)-impOf(a):new Date(b.created_at||b.updated_at||0)-new Date(a.created_at||a.updated_at||0);
-
 function rowHtml(r,child,cnt){
   const ph=r.photos||[],mini=ph.slice(0,2).map(p=>`<img src="${esc(p.image_url)}" />`).join(''),more=ph.length>2?`<span class="g-more">+${ph.length-2}</span>`:'';
   const txt=String(r.text||'').replace(/\[[^\]]+\]/g,' ').replace(/\s+/g,' ').trim(),open=expandedListParents.has(r.record_id);
   const btn=!child&&viewMode==='tree'&&cnt>0?`<button type="button" class="child-count-btn ${open?'open':''}" onclick="event.stopPropagation();toggleKids('${esc(r.record_id)}')">+${cnt}</button>`:'';
-  return`<div class="gallery-row ${child?'is-child':''}" draggable="true" data-id="${esc(r.record_id)}" onclick="openDetail('${esc(r.record_id)}')"><div class="drag-handle">⋮⋮</div><div class="g-date">${esc(fmtDate(r.created_at||r.updated_at))}</div><div class="imp-badge">★${impOf(r)}</div><div class="g-genre"><span class="pill">${esc(fmtGenre(r.genre))}</span></div><div class="g-subject">${child?'<span class="child-mark">└</span>':''}${esc(subjectOf(r))}${btn}</div><div class="g-text">${esc(txt)}</div><div class="g-thumbs">${mini}${more}</div></div>`;
+  const vid=isVideoRec(r);
+  return`<div class="gallery-row ${child?'is-child':''}" draggable="true" data-id="${esc(r.record_id)}" onclick="openDetail('${esc(r.record_id)}')"><div class="drag-handle">⋮⋮</div><div class="g-date">${esc(fmtDate(r.created_at||r.updated_at))}</div><div class="imp-badge">★${impOf(r)}</div><div class="type-badge ${vid?'is-video':''}">${vid?'動画':'一般'}</div><div class="g-genre"><span class="pill">${esc(fmtGenre(r.genre))}</span></div><div class="g-subject">${child?'<span class="child-mark">└</span>':''}${esc(subjectOf(r))}${btn}</div><div class="g-text">${esc(txt)}</div><div class="g-thumbs">${mini}${more}</div></div>`;
 }
 window.toggleKids=id=>{expandedListParents.has(id)?expandedListParents.delete(id):expandedListParents.add(id);renderGallery()};
 function renderGallery(){
@@ -455,7 +507,7 @@ function buildBlocks(r){
 function bodyHtml(r){
   const all=r.photos||[],vid=ytId(r.source_url),vCard=r.source_url?`<div class="video-link-card">${vid?`<img src="https://img.youtube.com/vi/${esc(vid)}/mqdefault.jpg" />`:''}<div><div class="status">動画・Webリンク</div><a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);word-break:break-all">${esc(r.source_url)}</a></div></div>`:'';
   const blocks=buildBlocks(r).map(b=>`<div class="entry-block ${b.isAppend?'is-append':''}">${b.label?`<div class="entry-meta">${esc(b.label)}</div>`:''}${b.body?`<div class="entry-text">${esc(b.body)}</div>`:''}${b.photos.length?`<div class="equal-grid">${b.photos.map(p=>`<div class="photo-tile"><img src="${esc(p.image_url)}" onclick="openLbRec('${esc(r.record_id)}',${Math.max(0,all.indexOf(p))})" /></div>`).join('')}</div>`:''}</div>`).join('');
-  return`<div class="detail-top"><div class="row" style="margin:0"><span class="pill">${esc(fmtGenre(r.genre))}</span><span class="imp-badge">★${impOf(r)}</span></div><span class="status">${esc(fmtDate(r.created_at||r.updated_at))}</span></div><div class="detail-subject">${esc(subjectOf(r))}</div>${vCard}<div class="entry-stack">${blocks}</div>`;
+  return`<div class="detail-top"><div class="row" style="margin:0"><span class="pill">${esc(fmtGenre(r.genre))}</span><span class="imp-badge">★${impOf(r)}</span><span class="type-badge ${isVideoRec(r)?'is-video':''}">${isVideoRec(r)?'動画':'一般'}</span></div><span class="status">${esc(fmtDate(r.created_at||r.updated_at))}</span></div><div class="detail-subject">${esc(subjectOf(r))}</div>${vCard}<div class="entry-stack">${blocks}</div>`;
 }
 window.toggleDP=()=>{detailParentOpen=!detailParentOpen;if(activeDetailId)openDetail(activeDetailId,false)};
 window.toggleDC=id=>{detailOpenChildren.has(id)?detailOpenChildren.delete(id):detailOpenChildren.add(id);if(activeDetailId)openDetail(activeDetailId,false)};
@@ -482,15 +534,20 @@ window.openDetail=(id,top=true)=>{
 
 function renderEditTimeline(){
   const st=$('editTimelineStack');
-  st.innerHTML=editBlocks.map((b,bi)=>`<div class="entry-block ${b.isAppend?'is-append':''}"><div class="entry-meta">${esc(b.label)}</div><textarea class="entry-textarea" data-bi="${bi}">${esc(b.body)}</textarea><div class="equal-grid">${(b.photos||[]).map((p,pi)=>`<div class="photo-tile"><img src="${esc(p.image_url)}" onclick="openLb(editBlocks[${bi}].photos,${pi},{type:'eb',bi:${bi}})" /><button type="button" class="thumb-del" onclick="editBlocks[${bi}].photos.splice(${pi},1);renderEditTimeline()">×</button></div>`).join('')}</div></div>`).join('');
+  st.innerHTML=editBlocks.map((b,bi)=>`<div class="entry-block ${b.isAppend?'is-append':''}"><div class="entry-meta">${esc(b.label)}</div><textarea class="entry-textarea" data-bi="${bi}">${esc(b.body)}</textarea><div class="equal-grid">${(b.photos||[]).map((p,pi)=>`<div class="photo-tile"><img src="${esc(p.image_url)}" onclick="openLb(editBlocks[${bi}].photos,${pi},{type:'eb',bi:${bi}})" /><button type="button" class="thumb-del" onclick="delEditPhoto(${bi},${pi})">×</button></div>`).join('')}</div></div>`).join('');
   st.querySelectorAll('.entry-textarea').forEach(ta=>ta.oninput=()=>editBlocks[+ta.dataset.bi].body=ta.value);
 }
+window.delEditPhoto=(bi,pi)=>{
+  const id=$('editRecordId').value,removed=editBlocks[bi]?.photos.splice(pi,1)[0];
+  if(removed)markPhotoDeleted(id,removed);
+  renderEditTimeline();
+};
 window.openEdit=async id=>{
   const r=recordsCache.find(x=>x.record_id===id);if(!r)return;
   editBlocks=buildBlocks(r).map(b=>({...b,photos:(b.photos||[]).map(p=>({...p}))}));editPhotos=[];
   renderEditTimeline();renderThumbs('editThumbs',editPhotos,{type:'en'});stopMedia('ecam','editCameraBox');stopMedia('escr','editScreenStage');
   $('editRecordId').value=r.record_id;$('editGenre').value=r.genre;$('editImportance').value=impOf(r);$('editSubject').value=r.summary_short||'';$('editAppendRaw').value='';$('editSourceUrl').value=r.source_url||'';
-  const isVid=r.record_type==='video_lesson'||!!r.source_url;$('editVideoFields').classList.toggle('hidden',!isVid);
+  const isVid=isVideoRec(r);$('editVideoFields').classList.toggle('hidden',!isVid);
   $('editCard').classList.remove('hidden');$('editCard').scrollIntoView({behavior:'smooth'});
   if(isVid)await shareScreen('escr','editScreenVideo','editScreenStage','editCaptureScreenBtn','editStopScreenBtn');
 };
@@ -514,8 +571,8 @@ drawCv.onpointermove=e=>{if(!drawMode||!drawing||!stroke)return;stroke.points.pu
 $('tabInput').onclick=()=>{$('inputView').classList.remove('hidden');$('browseView').classList.add('hidden');$('tabInput').classList.add('active');$('tabBrowse').classList.remove('active');stopMedia('ecam','editCameraBox');stopMedia('escr','editScreenStage');if($('recordType').value!=='video_lesson')startCam('cam','cameraVideo','cameraStatus','toggleCameraBtn','cameraBox')};
 $('tabBrowse').onclick=()=>{$('inputView').classList.add('hidden');$('browseView').classList.remove('hidden');$('tabBrowse').classList.add('active');$('tabInput').classList.remove('active');stopMedia('cam');stopMedia('scr','screenStage');loadRecords()};
 $('recordType').onchange=async e=>{const v=e.target.value==='video_lesson';$('videoFields').classList.toggle('hidden',!v);if(v){stopMedia('cam');await shareScreen('scr','screenVideo','screenStage','captureScreenBtn','stopScreenBtn')}else{stopMedia('scr','screenStage');startCam('cam','cameraVideo','cameraStatus','toggleCameraBtn','cameraBox')}};
+$('seqPhotoInput').onchange=async e=>{const b=seqBlocks[pendingFileSeqIdx]||seqBlocks[0];const a=await Promise.all([...e.target.files].slice(0,maxPhotos()-b.photos.length).map(compressBlob));b.photos=b.photos.concat(a).slice(0,maxPhotos());renderThumbs('seqThumbs_'+pendingFileSeqIdx,b.photos,{type:'seq',i:pendingFileSeqIdx});e.target.value=''};
 $('toggleGenreMgrBtn').onclick=()=>$('genreManager').classList.toggle('hidden');
-$('quickAddCatBtn').onclick=()=>{const c=addCat($('quickAddCatName').value);if(c){$('inputGenre').value=c.name;$('quickAddCatName').value='';toast(`追加：${c.name}`)}};
 $('addCatBtn').onclick=()=>{const c=addCat($('newCatName').value);if(c){$('newCatName').value='';toast(`追加：${c.name}`)}};
 $('createFromGenreBtn').onclick=()=>{const sel=catById(activeFilter.slice(4));if(!sel)return;clearDraft();$('recordType').value='standard';$('videoFields').classList.add('hidden');$('inputGenre').value=sel.name;$('tabInput').click()};
 $('modeTreeBtn').onclick=()=>{viewMode='tree';$('modeTreeBtn').classList.add('primary');$('modeFlatBtn').classList.remove('primary');renderGallery()};
@@ -523,31 +580,25 @@ $('modeFlatBtn').onclick=()=>{viewMode='flat';$('modeFlatBtn').classList.add('pr
 $('sortImportanceBtn').onclick=()=>{sortMode='importance';$('sortImportanceBtn').classList.add('primary');$('sortDateBtn').classList.remove('primary');renderGallery()};
 $('sortDateBtn').onclick=()=>{sortMode='date';$('sortDateBtn').classList.add('primary');$('sortImportanceBtn').classList.remove('primary');renderGallery()};
 $('toggleCameraBtn').onclick=()=>media.cam.on?stopMedia('cam'):startCam('cam','cameraVideo','cameraStatus','toggleCameraBtn','cameraBox');
-$('shutterBtn').onclick=$('camActionBtn').onclick=()=>media.cam.on?snapVideo('cameraVideo',maxDraft(),draftPhotos,'draftThumbs',{type:'draft'},'cameraBox'):startCam('cam','cameraVideo','cameraStatus','toggleCameraBtn','cameraBox');
+$('shutterBtn').onclick=()=>captureToSeq(activeSeqIdx);
 $('shareScreenBtn').onclick=()=>shareScreen('scr','screenVideo','screenStage','captureScreenBtn','stopScreenBtn');
 $('stopScreenBtn').onclick=()=>stopMedia('scr','screenStage');
-$('captureScreenBtn').onclick=()=>snapVideo('screenVideo',maxDraft(),draftPhotos,'draftThumbs',{type:'draft'},'screenStage',1024);
+$('captureScreenBtn').onclick=()=>snapVideo('screenVideo',maxPhotos(),seqBlocks[activeSeqIdx].photos,'seqThumbs_'+activeSeqIdx,{type:'seq',i:activeSeqIdx},'screenStage',1024);
 $('editCamBtn').onclick=()=>media.ecam.on?snapVideo('editCameraVideo',5,editPhotos,'editThumbs',{type:'en'},'editCameraBox'):startCam('ecam','editCameraVideo','editCameraStatus','editCloseCameraBtn','editCameraBox');
 $('editShutterBtn').onclick=()=>snapVideo('editCameraVideo',5,editPhotos,'editThumbs',{type:'en'},'editCameraBox');
 $('editCloseCameraBtn').onclick=()=>stopMedia('ecam','editCameraBox');
 $('editShareScreenBtn').onclick=()=>shareScreen('escr','editScreenVideo','editScreenStage','editCaptureScreenBtn','editStopScreenBtn');
 $('editStopScreenBtn').onclick=()=>stopMedia('escr','editScreenStage');
 $('editCaptureScreenBtn').onclick=()=>snapVideo('editScreenVideo',5,editPhotos,'editThumbs',{type:'en'},'editScreenStage',1024);
-$('pickPhotoBtn').onclick=()=>$('photoInput').click();
-$('photoInput').onchange=async e=>{const a=await Promise.all([...e.target.files].slice(0,maxDraft()-draftPhotos.length).map(compressBlob));draftPhotos=draftPhotos.concat(a).slice(0,maxDraft());renderThumbs('draftThumbs',draftPhotos,{type:'draft'});e.target.value=''};
 $('editPhotoBtn').onclick=()=>$('editPhotoInput').click();
 $('editPhotoInput').onchange=async e=>{const a=await Promise.all([...e.target.files].slice(0,5-editPhotos.length).map(compressBlob));editPhotos=editPhotos.concat(a).slice(0,5);renderThumbs('editThumbs',editPhotos,{type:'en'});e.target.value=''};
-async function pasteImgs(list,max,cid,ctx){if(!navigator.clipboard?.read)return toast('Ctrl+V で貼り付けてください');try{for(const it of await navigator.clipboard.read()){const t=it.types.find(x=>x.startsWith('image/'));if(t&&list.length<max)list.push(await compressBlob(await it.getType(t)))}renderThumbs(cid,list,ctx)}catch(_){toast('Ctrl+V も試してください')}}
-$('pastePhotoBtn').onclick=()=>pasteImgs(draftPhotos,maxDraft(),'draftThumbs',{type:'draft'});
-$('editPastePhotoBtn').onclick=()=>pasteImgs(editPhotos,5,'editThumbs',{type:'en'});
-window.addEventListener('paste',async e=>{const inI=!$('inputView').classList.contains('hidden'),inE=!$('editCard').classList.contains('hidden');if(!inI&&!inE)return;const list=inE?editPhotos:draftPhotos,max=inE?5:maxDraft();for(const it of e.clipboardData?.items||[])if(it.type?.startsWith('image/')&&list.length<max){const b=it.getAsFile();if(b)list.push(await compressBlob(b))}renderThumbs(inE?'editThumbs':'draftThumbs',list,inE?{type:'en'}:{type:'draft'})});
+$('editPastePhotoBtn').onclick=async()=>{if(!navigator.clipboard?.read)return toast('Ctrl+V で貼り付けてください');try{for(const it of await navigator.clipboard.read()){const t=it.types.find(x=>x.startsWith('image/'));if(t&&editPhotos.length<5)editPhotos.push(await compressBlob(await it.getType(t)))}renderThumbs('editThumbs',editPhotos,{type:'en'})}catch(_){toast('Ctrl+V も試してください')}};
+window.addEventListener('paste',async e=>{const inI=!$('inputView').classList.contains('hidden'),inE=!$('editCard').classList.contains('hidden');if(!inI&&!inE)return;for(const it of e.clipboardData?.items||[])if(it.type?.startsWith('image/')){const b=it.getAsFile();if(!b)continue;const c=await compressBlob(b);if(inE&&editPhotos.length<5){editPhotos.push(c);renderThumbs('editThumbs',editPhotos,{type:'en'})}else if(inI){const sb=seqBlocks[activeSeqIdx]||seqBlocks[0];if(sb.photos.length<maxPhotos()){sb.photos.push(c);renderThumbs('seqThumbs_'+activeSeqIdx,sb.photos,{type:'seq',i:activeSeqIdx})}}}});
 $('toggleMicBtn').onclick=()=>{micOn=!micOn;syncMic();try{micOn?rec?.start():rec?.stop()}catch(_){}};
-$('rawText').onfocus=()=>voiceTarget='rawText';$('editAppendRaw').onfocus=()=>voiceTarget='editAppendRaw';
+$('editAppendRaw').onfocus=()=>voiceEditAppend=true;
 $('clearDraftBtn').onclick=clearDraft;
-$('directSaveBtn').onclick=()=>saveNew(false).catch(e=>toast(e.message));
 $('saveNewBtn').onclick=()=>saveNew(true).catch(e=>toast(e.message));
-$('aiFormatBtn').onclick=async()=>{try{toast('AIで整形中...');const{result}=await gas({action:'ai_format_new',record_type:$('recordType').value,source_url:$('sourceUrl').value.trim(),raw_text:$('rawText').value.trim(),photos:draftPhotos});const c=addCat(result.genre||$('inputGenre').value);$('aiGenre').value=c.name;$('aiImportance').value=$('inputImportance').value;$('aiSubGenre').value=result.sub_genre||'';$('aiSummary').value=result.summary_short||subjectOf({text:result.text||$('rawText').value});$('aiText').value=result.text||$('rawText').value;$('aiReviewCard').classList.remove('hidden')}catch(e){toast(e.message)}};
-$('appendLastSaveBtn').onclick=async()=>{if(!lastSavedRecord?.record_id)return;const raw=$('rawText').value.trim(),imp=+$('inputImportance').value||impOf(lastSavedRecord),st=fmtDate(new Date().toISOString()),txt=(raw||draftPhotos.length)?`${(lastSavedRecord.text||'').trim()}${(lastSavedRecord.text||'').trim()?'\n\n':''}[追記 ${st} | 写真:${draftPhotos.length}枚]\n${raw}`:lastSavedRecord.text||'';await gas({action:'update',record_id:lastSavedRecord.record_id,genre:lastSavedRecord.genre||'その他・未分類',importance:imp,summary_short:subjectOf(lastSavedRecord),text:txt,append_raw_text:raw,photos:draftPhotos});lastSavedRecord.text=txt;lastSavedRecord.importance=imp;updLast();clearDraft();toast('追記保存しました')};
+$('aiFormatBtn').onclick=async()=>{try{toast('AIで整形中...');const p=seqToPayload();const{result}=await gas({action:'ai_format_new',record_type:$('recordType').value,source_url:$('sourceUrl').value.trim(),raw_text:p.text,photos:p.photos});const c=addCat(result.genre||$('inputGenre').value);$('aiGenre').value=c.name;$('aiImportance').value=$('inputImportance').value;$('aiSubGenre').value=result.sub_genre||'';$('aiSummary').value=result.summary_short||subjectOf({text:result.text||p.text});$('aiText').value=result.text||p.text;$('aiReviewCard').classList.remove('hidden')}catch(e){toast(e.message)}};
 document.querySelectorAll('.back-to-list-btn').forEach(b=>b.onclick=()=>{activeDetailId='';$('detailView').classList.add('hidden');$('editCard').classList.add('hidden');$('galleryListView').classList.remove('hidden')});
 $('detailEditBtn').onclick=()=>activeDetailId&&openEdit(activeDetailId);
 $('closeEditBtn').onclick=()=>{stopMedia('ecam','editCameraBox');stopMedia('escr','editScreenStage');$('editCard').classList.add('hidden')};
@@ -560,7 +611,17 @@ $('saveEditBtn').onclick=async()=>{
 };
 $('lbToggleDraw').onclick=()=>setDraw(!drawMode);$('lbUndoBtn').onclick=undoStep;$('lbResetZoom').onclick=resetZoom;$('lbClose').onclick=()=>{setDraw(false);$('lightbox').classList.add('hidden')};
 $('lbPrev').onclick=()=>{if(lbIndex>0){setDraw(false);lbIndex--;updLb(true);setTimeout(syncOverlays,60)}};$('lbNext').onclick=()=>{if(lbIndex<lbPhotos.length-1){setDraw(false);lbIndex++;updLb(true);setTimeout(syncOverlays,60)}};
-$('lbDeletePhotoBtn').onclick=()=>{if(!lbPhotos.length)return;const rem=lbPhotos.splice(lbIndex,1)[0];if(lbContext?.type==='draft'){draftPhotos.splice(lbIndex,1);renderThumbs('draftThumbs',draftPhotos,lbContext)}else if(lbContext?.type==='en'){editPhotos.splice(lbIndex,1);renderThumbs('editThumbs',editPhotos,lbContext)}else if(lbContext?.type==='eb'){editBlocks[lbContext.bi].photos.splice(lbIndex,1);renderEditTimeline()}else if(lbContext?.type==='rec'){const r=recordsCache.find(x=>x.record_id===lbContext.id);if(r?.photos){r.photos.splice(lbIndex,1);openDetail(r.record_id,false)}}if(rem)setAnn(rem.image_url,null);if(!lbPhotos.length){setDraw(false);$('lightbox').classList.add('hidden');return}lbIndex=Math.min(lbIndex,lbPhotos.length-1);openLb(lbPhotos,lbIndex,lbContext);toast('画像を削除しました')};
+$('lbDeletePhotoBtn').onclick=()=>{
+  if(!lbPhotos.length)return;
+  const rem=lbPhotos.splice(lbIndex,1)[0];
+  if(lbContext?.type==='seq'){seqBlocks[lbContext.i].photos.splice(lbIndex,1);renderThumbs('seqThumbs_'+lbContext.i,seqBlocks[lbContext.i].photos,lbContext)}
+  else if(lbContext?.type==='en'){editPhotos.splice(lbIndex,1);renderThumbs('editThumbs',editPhotos,lbContext)}
+  else if(lbContext?.type==='eb'){markPhotoDeleted($('editRecordId').value,rem);editBlocks[lbContext.bi].photos.splice(lbIndex,1);renderEditTimeline()}
+  else if(lbContext?.type==='rec'){markPhotoDeleted(lbContext.id,rem);const r=recordsCache.find(x=>x.record_id===lbContext.id);if(r?.photos){r.photos.splice(lbIndex,1);openDetail(r.record_id,false)}}
+  if(rem)setAnn(rem.image_url,null);
+  if(!lbPhotos.length){setDraw(false);$('lightbox').classList.add('hidden');return}
+  lbIndex=Math.min(lbIndex,lbPhotos.length-1);openLb(lbPhotos,lbIndex,lbContext);toast('画像を削除しました');
+};
 $('drawApplyBtn').onclick=()=>{const u=lbPhotos[lbIndex]?.image_url;if(!u)return;setAnn(u,draftStrokes.slice());syncOverlays();setDraw(false);toast('手書き注釈を保存しました')};
 $('drawClearBtn').onclick=()=>{draftStrokes=[];drawStrokes(drawCtx,draftStrokes,drawCv.width,drawCv.height)};
 $('drawEraserBtn').onclick=e=>{drawTool='eraser';e.target.classList.add('active');$('drawTextBtn').classList.remove('active')};
@@ -578,7 +639,7 @@ window.addEventListener('mouseup',()=>panning=false);
 
 const impOpts=Array.from({length:10},(_,i)=>`<option value="${i+1}" ${i+1===3?'selected':''}>重要度 ${i+1}</option>`).join('');
 ['inputImportance','aiImportance','editImportance'].forEach(id=>$(id).innerHTML=impOpts);
-populateCats();updLast();syncMic();initSpeech();startCam('cam','cameraVideo','cameraStatus','toggleCameraBtn','cameraBox');
+populateCats();renderSeqBlocks();syncMic();initSpeech();startCam('cam','cameraVideo','cameraStatus','toggleCameraBtn','cameraBox');
 </script>
 </body>
 </html>
