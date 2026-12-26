@@ -235,7 +235,7 @@
       border-color: var(--accent);
     }
 
-    /* 1つの箱で並べる分類編集パネル */
+    /* 分類編集：1つの箱（クリックで絞り込み・ダブルクリックで名称変更・ドラッグで順番入替/子化/左解除） */
     .genre-single-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -262,7 +262,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
       font-weight: 600;
@@ -270,7 +270,10 @@
       transition: background 0.12s ease, box-shadow 0.12s ease;
     }
     .genre-row:last-child { border-bottom: 0; }
+    .genre-row:hover { background: #f3f8f5; }
+    .genre-row.active { background: var(--accent-soft); color: var(--accent); }
     .genre-row.is-child { padding-left: 34px; background: #f7faf8; }
+    .genre-row.is-child.active { background: #d9ece2; }
     .genre-row.drag-over { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
     .genre-row.detach-ready { background: #fff3f3; box-shadow: inset 0 0 0 2px var(--danger); }
 
@@ -575,12 +578,12 @@
         </div>
       </div>
 
-      <!-- 分類編集：1つの箱（ドラッグで子化／左へドラッグして解除） -->
+      <!-- 分類編集：1つの箱（クリックで絞り込み・ダブルクリックで名称変更・ドラッグで順番入替/子化/左解除） -->
       <div class="genre-single-box hidden" id="genreManager">
         <div class="genre-single-top">
           <input type="text" id="newCatName" placeholder="新しい分類名（例：米づくり）" />
           <button type="button" class="primary" id="addCatBtn">追加</button>
-          <span class="status">※ ドラッグして親に重ねると子化／子の行を左へドラッグして振り切ると親から解除</span>
+          <span class="status">※ クリックで絞り込み／ダブルクリックで名称変更／ドラッグで順番入替・親に重ねて子化／左へ引き抜いて解除</span>
         </div>
         <div class="genre-single-list" id="genreSingleList"></div>
       </div>
@@ -676,8 +679,7 @@
         <button type="button" class="color-dot active" data-color="#e63946" style="background:#e63946;" title="赤"></button>
         <button type="button" class="color-dot" data-color="#ffb703" style="background:#ffb703;" title="黄"></button>
         <button type="button" class="color-dot" data-color="#2a9d8f" style="background:#2a9d8f;" title="緑"></button>
-        <button type="button" class="color-dot" data-color="#1d3557" style="background:#1d3557;" title="青"></button>
-        <button type="button" class="color-dot" data-color="#6c757d" style="background:#6c757d;" title="グレー"></button>
+        <button type="button" class="color-dot" data-color="#2b8cbe" style="background:#2b8cbe;" title="青"></button>
         <button type="button" class="color-dot" data-color="#cfd4da" style="background:#cfd4da;" title="薄いグレー"></button>
         <button type="button" class="color-dot" data-color="#111111" style="background:#111111;" title="黒"></button>
         <button type="button" data-size="2">細</button>
@@ -749,7 +751,6 @@
     let editCameraOn = false;
     let shutterLock = false;
 
-    // ライトボックス＆手書き状態
     let lbPhotos = [];
     let lbIndex = 0;
     let lbContext = null;
@@ -760,7 +761,7 @@
     let drawMode = false;
     let drawColor = '#e63946';
     let drawSize = 5;
-    let drawTool = 'pen'; // 'pen' | 'eraser' | 'text'
+    let drawTool = 'pen';
     let isDrawing = false;
     let drawLastX = 0, drawLastY = 0;
 
@@ -880,29 +881,66 @@
       btn.classList.remove('hidden'); btn.textContent = `＋ 新規作成（${cat.name}）`;
     }
 
+    async function renameCategoryAndRecords(catId, newName) {
+      const cat = getCategoryById(catId);
+      const clean = String(newName || '').trim();
+      if (!cat || !clean || cat.name === clean) return;
+      const oldName = cat.name;
+      const oldLabel = getCategoryLabel(cat);
+      cat.name = clean;
+      const newLabel = getCategoryLabel(cat);
+      saveCategories();
+
+      const targets = recordsCache.filter(r => r.genre === oldName || r.genre === oldLabel);
+      targets.forEach(r => { r.genre = r.genre === oldLabel ? newLabel : clean; });
+      populateGenreSelects();
+      renderGallery();
+      showToast(`「${oldName}」を「${clean}」に変更しました`);
+
+      for (const r of targets) {
+        try {
+          await callGas({
+            action: 'update', record_id: r.record_id, genre: r.genre, importance: getImportance(r),
+            parent_record_id: getParentId(r), summary_short: r.summary_short || deriveSubject(r),
+            source_title: r.summary_short || deriveSubject(r), text: r.text || ''
+          });
+        } catch (_) {}
+      }
+    }
+
     function renderGenreSingleList() {
       const listEl = document.getElementById('genreSingleList');
       const ordered = getOrderedCategories(categories);
       listEl.innerHTML = ordered.map(c => {
         const isChild = !!c.parentId;
         const parent = isChild ? getCategoryById(c.parentId) : null;
+        const isActive = activeFilter === 'cat:' + c.id;
         return `
-          <div class="genre-row ${isChild ? 'is-child' : ''}" draggable="true" data-cid="${escapeAttr(c.id)}">
+          <div class="genre-row ${isChild ? 'is-child' : ''} ${isActive ? 'active' : ''}" draggable="true" data-cid="${escapeAttr(c.id)}">
             <div>
               <span class="drag-handle">⋮⋮</span>
               ${isChild ? '<span class="child-mark">└</span>' : ''}
-              <span>${escapeHtml(c.name)}</span>
+              <span class="cat-name-text">${escapeHtml(c.name)}</span>
               ${parent ? `<span class="status" style="margin-left:8px;">親: ${escapeHtml(parent.name)}</span>` : ''}
             </div>
-            <button type="button" class="genre-chip ${activeFilter === 'cat:' + c.id ? 'active' : ''}" onclick="setGenreFilter('cat:${escapeAttr(c.id)}')">絞り込み</button>
+            <span class="status">ダブルクリックで名称変更</span>
           </div>
         `;
       }).join('');
 
       const rows = listEl.querySelectorAll('.genre-row');
       rows.forEach(row => {
+        const cid = row.dataset.cid || '';
+        row.addEventListener('click', () => setGenreFilter('cat:' + cid));
+        row.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          const cat = getCategoryById(cid);
+          if (!cat) return;
+          const next = prompt('分類名を変更してください（紐づくレコードも連動します）', cat.name);
+          if (next !== null) renameCategoryAndRecords(cid, next);
+        });
         row.addEventListener('dragstart', (e) => {
-          draggedCategoryId = row.dataset.cid || '';
+          draggedCategoryId = cid;
           dragStartX = e.clientX || 0;
           if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', draggedCategoryId); }
         });
@@ -914,24 +952,42 @@
           row.classList.toggle('detach-ready', !!(cat && cat.parentId && pulledLeft));
         });
         row.addEventListener('dragover', (e) => {
-          const targetId = row.dataset.cid || '';
-          const child = getCategoryById(draggedCategoryId), target = getCategoryById(targetId);
-          if (!child || !target || child.id === target.id || target.parentId) return;
+          const src = getCategoryById(draggedCategoryId), target = getCategoryById(cid);
+          if (!src || !target || src.id === target.id) return;
           e.preventDefault(); row.classList.add('drag-over');
         });
         row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
         row.addEventListener('drop', (e) => {
-          const targetId = row.dataset.cid || '';
-          const child = getCategoryById(draggedCategoryId), target = getCategoryById(targetId);
+          const src = getCategoryById(draggedCategoryId), target = getCategoryById(cid);
           row.classList.remove('drag-over', 'detach-ready'); draggedCategoryId = '';
-          if (!child || !target || child.id === target.id || target.parentId) return;
+          if (!src || !target || src.id === target.id) return;
           e.preventDefault(); e.stopPropagation();
-          child.parentId = target.id;
-          categories = getOrderedCategories(categories); saveCategories(); populateGenreSelects(); renderGallery();
-          showToast(`「${child.name}」を「${target.name}」の子分類にしました`);
+
+          const hasKids = categories.some(x => x.parentId === src.id);
+          if (!target.parentId && !hasKids && src.parentId !== target.id) {
+            src.parentId = target.id;
+            categories = getOrderedCategories(categories);
+            saveCategories(); populateGenreSelects(); renderGallery();
+            showToast(`「${src.name}」を「${target.name}」の子分類にしました`);
+            return;
+          }
+
+          const moveIds = (!src.parentId) ? [src.id, ...categories.filter(x => x.parentId === src.id).map(x => x.id)] : [src.id];
+          const moveSet = new Set(moveIds);
+          const remaining = categories.filter(x => !moveSet.has(x.id));
+          const moving = categories.filter(x => moveSet.has(x.id));
+          let idx = remaining.findIndex(x => x.id === target.id);
+          if (idx < 0) idx = remaining.length;
+          if (target.parentId && src.parentId !== target.parentId) {
+            while (idx < remaining.length && remaining[idx].parentId === target.parentId) idx++;
+          }
+          remaining.splice(idx, 0, ...moving);
+          categories = getOrderedCategories(remaining);
+          saveCategories(); populateGenreSelects(); renderGallery();
+          showToast('分類の順番を変更しました');
         });
         row.addEventListener('dragend', (e) => {
-          const id = draggedCategoryId || row.dataset.cid || '';
+          const id = draggedCategoryId || cid;
           const cat = getCategoryById(id);
           const listRect = listEl.getBoundingClientRect();
           const pulledLeft = e.clientX > 0 && ((e.clientX < listRect.left + 70) || ((dragStartX - e.clientX) > 130));
@@ -939,7 +995,8 @@
           draggedCategoryId = '';
           if (cat && cat.parentId && pulledLeft) {
             cat.parentId = '';
-            categories = getOrderedCategories(categories); saveCategories(); populateGenreSelects(); renderGallery();
+            categories = getOrderedCategories(categories);
+            saveCategories(); populateGenreSelects(); renderGallery();
             showToast(`「${cat.name}」を親から解除しました`);
           }
         });
@@ -1540,7 +1597,7 @@
     function openLightbox(photos, idx, ctx = null) {
       lbPhotos = photos || []; lbIndex = Math.max(0, Math.min(idx || 0, lbPhotos.length - 1)); lbContext = ctx;
       setDrawMode(false);
-      document.getElementById('lbTrack').innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" crossorigin="anonymous" alt="" /></div>`).join('');
+      document.getElementById('lbTrack').innerHTML = lbPhotos.map((p, i) => `<div class="lb-slide"><img data-idx="${i}" src="${escapeAttr(p.image_url)}" alt="" /></div>`).join('');
       document.getElementById('lightbox').classList.remove('hidden'); updateLightboxSlide(false);
     }
     function applyImageTransform() { const img = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`); if (img) img.style.transform = `translate(${panX}px, ${panY}px) scale(${currentScale.toFixed(2)})`; }
@@ -1631,14 +1688,19 @@
 
     document.getElementById('drawApplyBtn').onclick = () => {
       const imgEl = document.querySelector(`#lbTrack img[data-idx="${lbIndex}"]`);
+      const currentSrc = (lbPhotos[lbIndex] && lbPhotos[lbIndex].image_url) || (imgEl && imgEl.src) || '';
+      if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) {
+        showToast('画像読み込み中のため保存できませんでした');
+        return;
+      }
       const vpRect = document.getElementById('lbViewport').getBoundingClientRect();
-      const imgRect = imgEl ? imgEl.getBoundingClientRect() : vpRect;
+      const imgRect = imgEl.getBoundingClientRect();
       const out = document.createElement('canvas');
-      out.width = (imgEl && imgEl.naturalWidth) ? imgEl.naturalWidth : Math.max(1, Math.round(imgRect.width));
-      out.height = (imgEl && imgEl.naturalHeight) ? imgEl.naturalHeight : Math.max(1, Math.round(imgRect.height));
+      out.width = imgEl.naturalWidth;
+      out.height = imgEl.naturalHeight;
       const octx = out.getContext('2d');
       try {
-        if (imgEl && imgEl.complete) octx.drawImage(imgEl, 0, 0, out.width, out.height);
+        octx.drawImage(imgEl, 0, 0, out.width, out.height);
         octx.drawImage(
           drawCanvas,
           Math.max(0, imgRect.left - vpRect.left), Math.max(0, imgRect.top - vpRect.top),
@@ -1650,19 +1712,8 @@
         setDrawMode(false);
         showToast('手書きを保存しました');
       } catch (_) {
-        // 外部URLでCORS制限がかかる場合は描画レイヤーだけでも保存
-        try {
-          const overlayOnly = document.createElement('canvas');
-          overlayOnly.width = drawCanvas.width; overlayOnly.height = drawCanvas.height;
-          overlayOnly.getContext('2d').drawImage(drawCanvas, 0, 0);
-          const memoUrl = overlayOnly.toDataURL('image/png');
-          if (lbPhotos[lbIndex]) lbPhotos[lbIndex].caption = '手書きメモあり';
-          document.getElementById('lbCaption').textContent = '※ 外部画像のためメモを保持しました（' + memoUrl.slice(0, 24) + '...）';
-          setDrawMode(false);
-          showToast('メモを保存しました');
-        } catch (err) {
-          showToast('保存に失敗しました: ' + err.message);
-        }
+        if (currentSrc) imgEl.src = currentSrc;
+        showToast('外部画像のため上書き合成できませんでした（元画像は保持）');
       }
     };
 
